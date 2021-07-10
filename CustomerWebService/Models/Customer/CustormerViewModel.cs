@@ -1,0 +1,20 @@
+﻿namespace CustomerWebService.Models.Customer
+{
+    public class CustomerViewModel
+    {
+        public int? CustomerId { get; set;}        
+        public string Name { get; set; }
+        public string LastName { get; set; }
+        public string RegNumber { get; set; }
+        public string EconomicCode { get; set; }
+        public int CustomerTypeId { get; set; }        
+        public string RealLegal { get; set; }
+        public int RealLegalId { get; set; }
+        public string RegLocation { get; set;}
+        public string StabDate { get; set; }
+        public string MainActDescr { get; set; }
+        public string IndustryAct { get; set; }
+        public int StaffNo { get; set; }
+        public string CEOName { get; set; }
+    }
+}

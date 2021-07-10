@@ -1,0 +1,280 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Linq;
+using System.Security.Claims;
+using System.Web.Http;
+using System.Data.Entity.Validation;
+using UserWebService.Models;
+using CustomerWebService.Models.Customer;
+
+namespace CustomerWebService.Controllers
+{
+    public class CustomerController : ApiController
+    {
+        //Example: http://localhost:4095/api/customer/get
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomer> Get()
+        {
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomers.ToList().OrderBy(o => o.Name);
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/getDrpCusCont
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwDrpCusForContact> GetDrpCusCont()
+        {
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwDrpCusForContacts.ToList().OrderBy(o => o.Name);
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/getDrpCusContract
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwDrpCusForContract> GetDrpCusContract()
+        {
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwDrpCusForContracts.ToList().OrderBy(o => o.Name);
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/GetContCus
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwContactCu> GetContCus()
+        {
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwContactCus.ToList();
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/GetContractCus
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwContractCu> GetContractCus()
+        {
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwContractCus.ToList();
+                return a;
+            }
+        }        
+
+        //Example: http://localhost:4095/api/customer/GetByName/abc
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<Customer> GetBySiteNo(string id)
+        {
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                IEnumerable<Customer> a = entities.Customers.Where(e => e.Name == id).ToList();
+                return entities.Customers.Where(e=>e.Name == id).ToList();
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/get/1,11,,,
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        //public List<Customer> Get(string id)
+        //{
+        //    var identity = (ClaimsIdentity)User.Identity;
+
+        //    //s pattern { s: SiteId + "," + EquipmentNo + "," + EquipmentName + "," + Man + "," + Model };
+        //    string s = id.Replace('$', '.');
+        //    using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+        //    {
+        //        try
+        //        {
+        //            var SiteId = Convert.ToInt32(s.Split(',')[0]);
+        //            Int64 EquipmentNo = 0;
+        //            if (s.Split(',')[1] != "")
+        //                EquipmentNo = Convert.ToInt64(s.Split(',')[1]);
+        //            var EquipmentName = s.Split(',')[2];
+        //            var Man = s.Split(',')[3];
+        //            var Model = s.Split(',')[4];
+        //            List<Customer> eq = entities.Customers.ToList();
+        //            //if (s.Split(',')[0] != "" & s.Split(',')[0] != "0")
+        //            //    eq = eq.Where(x => x.SiteNo == SiteId).ToList();
+        //            //if (s.Split(',')[1] != "")
+        //            //    eq = eq.Where(x => x.EquipmentNo == EquipmentNo).ToList();
+        //            //if (EquipmentName != "")
+        //            //    eq = eq.Where(x => x.EquipmentName.IndexOf(EquipmentName, StringComparison.InvariantCultureIgnoreCase) != -1).ToList(); // implementing LIKE and ignoring case sensetivity
+        //            //if (Man != "")
+        //            //{
+        //            //    eq = eq.Where(x => x.Manufacturer != null).ToList();
+        //            //    eq = eq.Where(x => x.Manufacturer.IndexOf(Man, StringComparison.InvariantCultureIgnoreCase) != -1).ToList();
+        //            //}
+        //            //if (Model != "")
+        //            //{
+        //            //    eq = eq.Where(x => x.ModelNo != null).ToList();
+        //            //    eq = eq.Where(x => x.ModelNo.IndexOf(Model, StringComparison.InvariantCultureIgnoreCase) != -1).ToList();
+        //            //}
+        //            return eq;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            return null;
+        //        }
+        //    }
+        //}
+
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        ///http://localhost:4095/api/customer/InsertCustomer
+        public string InsertCustomer(List<CustomerViewModel> Custom)
+        {
+            if (!ModelState.IsValid)
+            {
+                return "Error in input data";
+            }
+
+            string outputs = "";
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    var entity = new Customer();
+                    entity.CustomerId = Convert.ToInt32(Custom.First().CustomerId);                    
+                    entity.Name = Custom.First().Name;
+                    entity.LastName = Custom.First().LastName;
+                    entity.RegNumber = Custom.First().RegNumber;
+                    entity.EconomicCode = Custom.First().EconomicCode;
+                    if (Custom.First().CustomerTypeId == 0)
+                        entity.CustomerTypeId = 1;
+                    else
+                        entity.CustomerTypeId = Custom.First().CustomerTypeId;
+                    entity.RealLegalId = Custom.First().RealLegalId;
+                    entity.RegLocation = Custom.First().RegLocation;
+                    entity.StabDate = Custom.First().StabDate;
+                    entity.StaffNo = Custom.First().StaffNo;
+                    entity.CEOName = Custom.First().CEOName;
+                    entity.MainActDescr = Custom.First().MainActDescr;
+                    entity.IndustryAct = Custom.First().IndustryAct;
+
+                    entities.Customers.Add(entity);
+                    entities.SaveChanges();
+                    Custom.First().CustomerId = (int)entity.CustomerId; //Very very very important, if this is not, each save changes will create new recored again again and again, even update a record will update it and hit save changes button after it will create a new record, This events will occur even there is no contro on duplication.
+                    outputs = "Inserted";
+                }
+                catch (DbEntityValidationException ex)
+                {
+                    if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                        outputs = "duplicate";
+                    else
+                        outputs = ex.Message;
+                }
+                //entities.tblEquipments.
+            }
+            //db.PersonalDetails.Add(personaldetails);
+            //db.SaveChanges();            
+            return outputs;
+        }
+
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string UpdateCustomer(List<CustomerViewModel> Custom)
+        {
+            if (!ModelState.IsValid)
+            {
+                return "Error in input data";
+            }
+            //Custom = Custom.Where(x => x.CustomerId == Custom.First().CustomerId).ToList();
+            
+            string outputs = "";
+            BCR_CustomerEnt ent = new BCR_CustomerEnt();
+            var nif = Custom.First().CustomerId;
+            var a = ent.Customers.FirstOrDefault(f => f.CustomerId == nif);
+            if (a != null)
+                if (a.CustomerId != Custom.First().CustomerId)
+                    outputs = "duplicate";
+
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {                
+                if (outputs != "duplicate")
+                    try
+                    {
+                        var entity = new Customer();
+                        entity.CustomerId = Convert.ToInt32(Custom.First().CustomerId);                        
+                        entity.Name = Custom.First().Name;
+                        entity.LastName = Custom.First().LastName;
+                        entity.RegNumber = Custom.First().RegNumber;
+                        entity.EconomicCode = Custom.First().EconomicCode;
+                        entity.CustomerTypeId = Custom.First().CustomerTypeId;
+                        entity.RealLegalId = Custom.First().RealLegalId;
+                        entity.RegLocation = Custom.First().RegLocation;
+                        entity.StabDate = Custom.First().StabDate;
+                        entity.StaffNo = Custom.First().StaffNo;
+                        entity.CEOName = Custom.First().CEOName;
+                        entity.MainActDescr = Custom.First().MainActDescr;
+                        entity.IndustryAct = Custom.First().IndustryAct;
+
+                        entities.Customers.Attach(entity);
+                        entities.Entry(entity).State = EntityState.Modified;
+                        entities.SaveChanges();
+                        outputs = "Updated";
+                    }
+                    catch (Exception ex)
+                    {
+                        if (ex.InnerException.InnerException != null)
+                            if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                                outputs = "duplicate";
+                            else
+                                outputs = ex.Message;
+                    }
+                //entities.tblEquipments.
+            }
+            //db.PersonalDetails.Add(personaldetails);
+            //db.SaveChanges();            
+            return outputs;
+        }
+
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string DestroyCustomer(List<CustomerViewModel> Custom)
+        {
+            if (!ModelState.IsValid)
+            {
+                return "Error in input data";
+            }
+
+            string outputs = "";
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    var entity = new Customer();
+                    
+                    entity.CustomerId = Convert.ToInt32(Custom.First().CustomerId);
+                                        
+                    entities.Customers.Attach(entity);
+                    entities.Customers.Remove(entity);                    
+                    entities.SaveChanges();
+                    outputs = "Deleted";
+                }
+                catch (Exception ex)
+                {                    
+                    outputs = ex.InnerException.InnerException.Message;
+                }                
+            }            
+            return outputs;
+        }
+    }
+}

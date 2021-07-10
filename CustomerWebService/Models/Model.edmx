@@ -1,0 +1,861 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Contact">
+          <Key>
+            <PropertyRef Name="ContactId" />
+          </Key>
+          <Property Name="ContactId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="ContactTypeId" Type="int" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="250" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="WebSite" Type="nvarchar" MaxLength="100" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="Represent" Type="nvarchar" MaxLength="50" />
+          <Property Name="RepMobileNo" Type="nvarchar" MaxLength="12" />
+          <Property Name="PostCode" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ContactType">
+          <Key>
+            <PropertyRef Name="ContactTypeId" />
+          </Key>
+          <Property Name="ContactTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="Customer">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+          </Key>
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="RegNumber" Type="nvarchar" MaxLength="6" />
+          <Property Name="EconomicCode" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="CustomerTypeId" Type="int" Nullable="false" />
+          <Property Name="RealLegalId" Type="int" Nullable="false" />
+          <Property Name="RegLocation" Type="nvarchar" MaxLength="50" />
+          <Property Name="StabDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="MainActDescr" Type="nvarchar" MaxLength="250" />
+          <Property Name="IndustryAct" Type="nvarchar" MaxLength="50" />
+          <Property Name="StaffNo" Type="int" />
+          <Property Name="CEOName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="CustomerType">
+          <Key>
+            <PropertyRef Name="CustomerTypeId" />
+          </Key>
+          <Property Name="CustomerTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="RealLegal">
+          <Key>
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="RealLegalId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RealLegal" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Shareholders">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerId" Type="bigint" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="StockPercent" Type="int" />
+        </EntityType>
+        <EntityType Name="SignatureOwners">
+          <Key>
+            <PropertyRef Name="NationalCode" />
+          </Key>
+          <Property Name="NationalCode" Type="bigint" Nullable="false" />
+          <Property Name="CustomerId" Type="bigint" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Position" Type="nvarchar" MaxLength="50" />
+          <Property Name="OfficialNewsNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="OfficialNewsDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="RatingSign" Type="bit" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwContact' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwContact">
+          <Key>
+            <PropertyRef Name="ContactId" />
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="ContactTypeId" />
+            <PropertyRef Name="Phone" />
+          </Key>
+          <Property Name="ContactId" Type="int" Nullable="false" />
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="ContactTypeId" Type="int" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="250" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="WebSite" Type="nvarchar" MaxLength="100" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="Represent" Type="nvarchar" MaxLength="50" />
+          <Property Name="RepMobileNo" Type="nvarchar" MaxLength="12" />
+          <Property Name="PostCode" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwContactCus' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwContactCus">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+          </Key>
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwContractCus' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwContractCus">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+          </Key>
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwCustomer' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwCustomer">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="EconomicCode" />
+            <PropertyRef Name="CustomerTypeId" />
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="RegNumber" Type="nvarchar" MaxLength="6" />
+          <Property Name="EconomicCode" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="CustomerTypeId" Type="int" Nullable="false" />
+          <Property Name="RealLegalId" Type="int" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" />
+          <Property Name="RealLegal" Type="nvarchar" MaxLength="50" />
+          <Property Name="RegLocation" Type="nvarchar" MaxLength="50" />
+          <Property Name="StabDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="MainActDescr" Type="nvarchar" MaxLength="250" />
+          <Property Name="IndustryAct" Type="nvarchar" MaxLength="50" />
+          <Property Name="StaffNo" Type="int" />
+          <Property Name="CEOName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContact' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwDrpCusForContact">
+          <Key>
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="EconomicCode" />
+            <PropertyRef Name="CustomerTypeId" />
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="RegNumber" Type="nvarchar" MaxLength="6" />
+          <Property Name="EconomicCode" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="CustomerTypeId" Type="int" Nullable="false" />
+          <Property Name="RealLegalId" Type="int" Nullable="false" />
+          <Property Name="RegLocation" Type="nvarchar" MaxLength="50" />
+          <Property Name="StabDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="MainActDescr" Type="nvarchar" MaxLength="250" />
+          <Property Name="IndustryAct" Type="nvarchar" MaxLength="50" />
+          <Property Name="StaffNo" Type="int" />
+          <Property Name="CEOName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwDrpCusForContract">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="RealLegalId" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Contact_ContactType">
+          <End Role="ContactType" Type="Self.ContactType" Multiplicity="1" />
+          <End Role="Contact" Type="Self.Contact" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ContactType">
+              <PropertyRef Name="ContactTypeId" />
+            </Principal>
+            <Dependent Role="Contact">
+              <PropertyRef Name="ContactTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contact_Customer">
+          <End Role="Customer" Type="Self.Customer" Multiplicity="1" />
+          <End Role="Contact" Type="Self.Contact" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="Contact">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Customer_CustomerType">
+          <End Role="CustomerType" Type="Self.CustomerType" Multiplicity="1" />
+          <End Role="Customer" Type="Self.Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerType">
+              <PropertyRef Name="CustomerTypeId" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="CustomerTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Customer_RealLegal">
+          <End Role="RealLegal" Type="Self.RealLegal" Multiplicity="1" />
+          <End Role="Customer" Type="Self.Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RealLegal">
+              <PropertyRef Name="RealLegalId" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="RealLegalId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Shareholders_Customer">
+          <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+          <End Role="Shareholders" Type="Self.Shareholders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="Shareholders">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SignatureOwners_Customer">
+          <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+          <End Role="SignatureOwners" Type="Self.SignatureOwners" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="SignatureOwners">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ModelStoreContainer">
+          <EntitySet Name="Contact" EntityType="Self.Contact" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ContactType" EntityType="Self.ContactType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerType" EntityType="Self.CustomerType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RealLegal" EntityType="Self.RealLegal" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Shareholders" EntityType="Self.Shareholders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SignatureOwners" EntityType="Self.SignatureOwners" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="vwContact" EntityType="Self.vwContact" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwContact].[ContactId] AS [ContactId], 
+    [vwContact].[CustomerId] AS [CustomerId], 
+    [vwContact].[ContactTypeId] AS [ContactTypeId], 
+    [vwContact].[Address] AS [Address], 
+    [vwContact].[Phone] AS [Phone], 
+    [vwContact].[WebSite] AS [WebSite], 
+    [vwContact].[Email] AS [Email], 
+    [vwContact].[Represent] AS [Represent], 
+    [vwContact].[RepMobileNo] AS [RepMobileNo], 
+    [vwContact].[PostCode] AS [PostCode]
+    FROM [dbo].[vwContact] AS [vwContact]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwContactCus" EntityType="Self.vwContactCus" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwContactCus].[CustomerId] AS [CustomerId], 
+    [vwContactCus].[Name] AS [Name], 
+    [vwContactCus].[LastName] AS [LastName]
+    FROM [dbo].[vwContactCus] AS [vwContactCus]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwContractCus" EntityType="Self.vwContractCus" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwContractCus].[CustomerId] AS [CustomerId], 
+    [vwContractCus].[Name] AS [Name], 
+    [vwContractCus].[LastName] AS [LastName]
+    FROM [dbo].[vwContractCus] AS [vwContractCus]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwCustomer" EntityType="Self.vwCustomer" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwCustomer].[CustomerId] AS [CustomerId], 
+    [vwCustomer].[Name] AS [Name], 
+    [vwCustomer].[LastName] AS [LastName], 
+    [vwCustomer].[RegNumber] AS [RegNumber], 
+    [vwCustomer].[EconomicCode] AS [EconomicCode], 
+    [vwCustomer].[CustomerTypeId] AS [CustomerTypeId], 
+    [vwCustomer].[RealLegalId] AS [RealLegalId], 
+    [vwCustomer].[Type] AS [Type], 
+    [vwCustomer].[RealLegal] AS [RealLegal], 
+    [vwCustomer].[RegLocation] AS [RegLocation], 
+    [vwCustomer].[StabDate] AS [StabDate], 
+    [vwCustomer].[MainActDescr] AS [MainActDescr], 
+    [vwCustomer].[IndustryAct] AS [IndustryAct], 
+    [vwCustomer].[StaffNo] AS [StaffNo], 
+    [vwCustomer].[CEOName] AS [CEOName]
+    FROM [dbo].[vwCustomer] AS [vwCustomer]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwDrpCusForContact" EntityType="Self.vwDrpCusForContact" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwDrpCusForContact].[Name] AS [Name], 
+    [vwDrpCusForContact].[CustomerId] AS [CustomerId], 
+    [vwDrpCusForContact].[LastName] AS [LastName], 
+    [vwDrpCusForContact].[RegNumber] AS [RegNumber], 
+    [vwDrpCusForContact].[EconomicCode] AS [EconomicCode], 
+    [vwDrpCusForContact].[CustomerTypeId] AS [CustomerTypeId], 
+    [vwDrpCusForContact].[RealLegalId] AS [RealLegalId], 
+    [vwDrpCusForContact].[RegLocation] AS [RegLocation], 
+    [vwDrpCusForContact].[StabDate] AS [StabDate], 
+    [vwDrpCusForContact].[MainActDescr] AS [MainActDescr], 
+    [vwDrpCusForContact].[IndustryAct] AS [IndustryAct], 
+    [vwDrpCusForContact].[StaffNo] AS [StaffNo], 
+    [vwDrpCusForContact].[CEOName] AS [CEOName]
+    FROM [dbo].[vwDrpCusForContact] AS [vwDrpCusForContact]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwDrpCusForContract" EntityType="Self.vwDrpCusForContract" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwDrpCusForContract].[CustomerId] AS [CustomerId], 
+    [vwDrpCusForContract].[Name] AS [Name], 
+    [vwDrpCusForContract].[LastName] AS [LastName], 
+    [vwDrpCusForContract].[RealLegalId] AS [RealLegalId]
+    FROM [dbo].[vwDrpCusForContract] AS [vwDrpCusForContract]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_Contact_ContactType" Association="Self.FK_Contact_ContactType">
+            <End Role="ContactType" EntitySet="ContactType" />
+            <End Role="Contact" EntitySet="Contact" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contact_Customer" Association="Self.FK_Contact_Customer">
+            <End Role="Customer" EntitySet="Customer" />
+            <End Role="Contact" EntitySet="Contact" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Customer_CustomerType" Association="Self.FK_Customer_CustomerType">
+            <End Role="CustomerType" EntitySet="CustomerType" />
+            <End Role="Customer" EntitySet="Customer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Customer_RealLegal" Association="Self.FK_Customer_RealLegal">
+            <End Role="RealLegal" EntitySet="RealLegal" />
+            <End Role="Customer" EntitySet="Customer" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Shareholders_Customer" Association="Self.FK_Shareholders_Customer">
+            <End Role="Customer" EntitySet="Customer" />
+            <End Role="Shareholders" EntitySet="Shareholders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SignatureOwners_Customer" Association="Self.FK_SignatureOwners_Customer">
+            <End Role="Customer" EntitySet="Customer" />
+            <End Role="SignatureOwners" EntitySet="SignatureOwners" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="BCR_CustomerEnt" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Contacts" EntityType="Model.Contact" />
+          <EntitySet Name="ContactTypes" EntityType="Model.ContactType" />
+          <EntitySet Name="Customers" EntityType="Model.Customer" />
+          <EntitySet Name="CustomerTypes" EntityType="Model.CustomerType" />
+          <EntitySet Name="RealLegals" EntityType="Model.RealLegal" />
+          <EntitySet Name="Shareholders" EntityType="Model.Shareholder" />
+          <EntitySet Name="SignatureOwners" EntityType="Model.SignatureOwner" />
+          <AssociationSet Name="FK_Contact_ContactType" Association="Model.FK_Contact_ContactType">
+            <End Role="ContactType" EntitySet="ContactTypes" />
+            <End Role="Contact" EntitySet="Contacts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contact_Customer" Association="Model.FK_Contact_Customer">
+            <End Role="Customer" EntitySet="Customers" />
+            <End Role="Contact" EntitySet="Contacts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Customer_CustomerType" Association="Model.FK_Customer_CustomerType">
+            <End Role="CustomerType" EntitySet="CustomerTypes" />
+            <End Role="Customer" EntitySet="Customers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Customer_RealLegal" Association="Model.FK_Customer_RealLegal">
+            <End Role="RealLegal" EntitySet="RealLegals" />
+            <End Role="Customer" EntitySet="Customers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Shareholders_Customer" Association="Model.FK_Shareholders_Customer">
+            <End Role="Customer" EntitySet="Customers" />
+            <End Role="Shareholder" EntitySet="Shareholders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SignatureOwners_Customer" Association="Model.FK_SignatureOwners_Customer">
+            <End Role="Customer" EntitySet="Customers" />
+            <End Role="SignatureOwner" EntitySet="SignatureOwners" />
+          </AssociationSet>
+          <EntitySet Name="vwContacts" EntityType="Model.vwContact" />
+          <EntitySet Name="vwContactCus" EntityType="Model.vwContactCu" />
+          <EntitySet Name="vwContractCus" EntityType="Model.vwContractCu" />
+          <EntitySet Name="vwCustomers" EntityType="Model.vwCustomer" />
+          <EntitySet Name="vwDrpCusForContacts" EntityType="Model.vwDrpCusForContact" />
+          <EntitySet Name="vwDrpCusForContracts" EntityType="Model.vwDrpCusForContract" />
+        </EntityContainer>
+        <EntityType Name="Contact">
+          <Key>
+            <PropertyRef Name="ContactId" />
+          </Key>
+          <Property Name="ContactId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="ContactTypeId" Type="Int32" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="WebSite" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Represent" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RepMobileNo" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="PostCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ContactType" Relationship="Model.FK_Contact_ContactType" FromRole="Contact" ToRole="ContactType" />
+          <NavigationProperty Name="Customer" Relationship="Model.FK_Contact_Customer" FromRole="Contact" ToRole="Customer" />
+        </EntityType>
+        <EntityType Name="ContactType">
+          <Key>
+            <PropertyRef Name="ContactTypeId" />
+          </Key>
+          <Property Name="ContactTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Type" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Contacts" Relationship="Model.FK_Contact_ContactType" FromRole="ContactType" ToRole="Contact" />
+        </EntityType>
+        <EntityType Name="Customer">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+          </Key>
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RegNumber" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
+          <Property Name="EconomicCode" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerTypeId" Type="Int32" Nullable="false" />
+          <Property Name="RealLegalId" Type="Int32" Nullable="false" />
+          <Property Name="RegLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StabDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="MainActDescr" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IndustryAct" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StaffNo" Type="Int32" />
+          <Property Name="CEOName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Contacts" Relationship="Model.FK_Contact_Customer" FromRole="Customer" ToRole="Contact" />
+          <NavigationProperty Name="CustomerType" Relationship="Model.FK_Customer_CustomerType" FromRole="Customer" ToRole="CustomerType" />
+          <NavigationProperty Name="RealLegal" Relationship="Model.FK_Customer_RealLegal" FromRole="Customer" ToRole="RealLegal" />
+          <NavigationProperty Name="Shareholders" Relationship="Model.FK_Shareholders_Customer" FromRole="Customer" ToRole="Shareholder" />
+          <NavigationProperty Name="SignatureOwners" Relationship="Model.FK_SignatureOwners_Customer" FromRole="Customer" ToRole="SignatureOwner" />
+        </EntityType>
+        <EntityType Name="CustomerType">
+          <Key>
+            <PropertyRef Name="CustomerTypeId" />
+          </Key>
+          <Property Name="CustomerTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Type" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Customers" Relationship="Model.FK_Customer_CustomerType" FromRole="CustomerType" ToRole="Customer" />
+        </EntityType>
+        <EntityType Name="RealLegal">
+          <Key>
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="RealLegalId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RealLegal1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Customers" Relationship="Model.FK_Customer_RealLegal" FromRole="RealLegal" ToRole="Customer" />
+        </EntityType>
+        <EntityType Name="Shareholder">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerId" Type="Int64" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StockPercent" Type="Int32" />
+          <NavigationProperty Name="Customer" Relationship="Model.FK_Shareholders_Customer" FromRole="Shareholder" ToRole="Customer" />
+        </EntityType>
+        <EntityType Name="SignatureOwner">
+          <Key>
+            <PropertyRef Name="NationalCode" />
+          </Key>
+          <Property Name="NationalCode" Type="Int64" Nullable="false" />
+          <Property Name="CustomerId" Type="Int64" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Position" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OfficialNewsNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OfficialNewsDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="RatingSign" Type="Boolean" />
+          <NavigationProperty Name="Customer" Relationship="Model.FK_SignatureOwners_Customer" FromRole="SignatureOwner" ToRole="Customer" />
+        </EntityType>
+        <Association Name="FK_Contact_ContactType">
+          <End Type="Model.ContactType" Role="ContactType" Multiplicity="1" />
+          <End Type="Model.Contact" Role="Contact" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ContactType">
+              <PropertyRef Name="ContactTypeId" />
+            </Principal>
+            <Dependent Role="Contact">
+              <PropertyRef Name="ContactTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contact_Customer">
+          <End Type="Model.Customer" Role="Customer" Multiplicity="1" />
+          <End Type="Model.Contact" Role="Contact" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="Contact">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Customer_CustomerType">
+          <End Type="Model.CustomerType" Role="CustomerType" Multiplicity="1" />
+          <End Type="Model.Customer" Role="Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerType">
+              <PropertyRef Name="CustomerTypeId" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="CustomerTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Customer_RealLegal">
+          <End Type="Model.RealLegal" Role="RealLegal" Multiplicity="1" />
+          <End Type="Model.Customer" Role="Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RealLegal">
+              <PropertyRef Name="RealLegalId" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="RealLegalId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Shareholders_Customer">
+          <End Type="Model.Customer" Role="Customer" Multiplicity="0..1" />
+          <End Type="Model.Shareholder" Role="Shareholder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="Shareholder">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SignatureOwners_Customer">
+          <End Type="Model.Customer" Role="Customer" Multiplicity="0..1" />
+          <End Type="Model.SignatureOwner" Role="SignatureOwner" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="SignatureOwner">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="vwContact">
+          <Key>
+            <PropertyRef Name="ContactId" />
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="ContactTypeId" />
+            <PropertyRef Name="Phone" />
+          </Key>
+          <Property Name="ContactId" Type="Int32" Nullable="false" />
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="ContactTypeId" Type="Int32" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Phone" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="WebSite" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Represent" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RepMobileNo" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="PostCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwContactCu">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+          </Key>
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwContractCu">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+          </Key>
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwCustomer">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="EconomicCode" />
+            <PropertyRef Name="CustomerTypeId" />
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RegNumber" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
+          <Property Name="EconomicCode" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerTypeId" Type="Int32" Nullable="false" />
+          <Property Name="RealLegalId" Type="Int32" Nullable="false" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RealLegal" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RegLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StabDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="MainActDescr" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IndustryAct" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StaffNo" Type="Int32" />
+          <Property Name="CEOName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwDrpCusForContact">
+          <Key>
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="EconomicCode" />
+            <PropertyRef Name="CustomerTypeId" />
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RegNumber" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
+          <Property Name="EconomicCode" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerTypeId" Type="Int32" Nullable="false" />
+          <Property Name="RealLegalId" Type="Int32" Nullable="false" />
+          <Property Name="RegLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StabDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="MainActDescr" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IndustryAct" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StaffNo" Type="Int32" />
+          <Property Name="CEOName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwDrpCusForContract">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RealLegalId" Type="Int32" Nullable="false" />
+        </EntityType>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ModelStoreContainer" CdmEntityContainer="BCR_CustomerEnt">
+          <EntitySetMapping Name="Contacts">
+            <EntityTypeMapping TypeName="Model.Contact">
+              <MappingFragment StoreEntitySet="Contact">
+                <ScalarProperty Name="PostCode" ColumnName="PostCode" />
+                <ScalarProperty Name="RepMobileNo" ColumnName="RepMobileNo" />
+                <ScalarProperty Name="Represent" ColumnName="Represent" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="WebSite" ColumnName="WebSite" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="ContactTypeId" ColumnName="ContactTypeId" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="ContactId" ColumnName="ContactId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ContactTypes">
+            <EntityTypeMapping TypeName="Model.ContactType">
+              <MappingFragment StoreEntitySet="ContactType">
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="ContactTypeId" ColumnName="ContactTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Customers">
+            <EntityTypeMapping TypeName="Model.Customer">
+              <MappingFragment StoreEntitySet="Customer">
+                <ScalarProperty Name="CEOName" ColumnName="CEOName" />
+                <ScalarProperty Name="StaffNo" ColumnName="StaffNo" />
+                <ScalarProperty Name="IndustryAct" ColumnName="IndustryAct" />
+                <ScalarProperty Name="MainActDescr" ColumnName="MainActDescr" />
+                <ScalarProperty Name="StabDate" ColumnName="StabDate" />
+                <ScalarProperty Name="RegLocation" ColumnName="RegLocation" />
+                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
+                <ScalarProperty Name="CustomerTypeId" ColumnName="CustomerTypeId" />
+                <ScalarProperty Name="EconomicCode" ColumnName="EconomicCode" />
+                <ScalarProperty Name="RegNumber" ColumnName="RegNumber" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerTypes">
+            <EntityTypeMapping TypeName="Model.CustomerType">
+              <MappingFragment StoreEntitySet="CustomerType">
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="CustomerTypeId" ColumnName="CustomerTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RealLegals">
+            <EntityTypeMapping TypeName="Model.RealLegal">
+              <MappingFragment StoreEntitySet="RealLegal">
+                <ScalarProperty Name="RealLegal1" ColumnName="RealLegal" />
+                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Shareholders">
+            <EntityTypeMapping TypeName="Model.Shareholder">
+              <MappingFragment StoreEntitySet="Shareholders">
+                <ScalarProperty Name="StockPercent" ColumnName="StockPercent" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SignatureOwners">
+            <EntityTypeMapping TypeName="Model.SignatureOwner">
+              <MappingFragment StoreEntitySet="SignatureOwners">
+                <ScalarProperty Name="RatingSign" ColumnName="RatingSign" />
+                <ScalarProperty Name="OfficialNewsDate" ColumnName="OfficialNewsDate" />
+                <ScalarProperty Name="OfficialNewsNo" ColumnName="OfficialNewsNo" />
+                <ScalarProperty Name="Position" ColumnName="Position" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="NationalCode" ColumnName="NationalCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwContacts">
+            <EntityTypeMapping TypeName="Model.vwContact">
+              <MappingFragment StoreEntitySet="vwContact">
+                <ScalarProperty Name="PostCode" ColumnName="PostCode" />
+                <ScalarProperty Name="RepMobileNo" ColumnName="RepMobileNo" />
+                <ScalarProperty Name="Represent" ColumnName="Represent" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="WebSite" ColumnName="WebSite" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="ContactTypeId" ColumnName="ContactTypeId" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="ContactId" ColumnName="ContactId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwContactCus">
+            <EntityTypeMapping TypeName="Model.vwContactCu">
+              <MappingFragment StoreEntitySet="vwContactCus">
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwContractCus">
+            <EntityTypeMapping TypeName="Model.vwContractCu">
+              <MappingFragment StoreEntitySet="vwContractCus">
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomers">
+            <EntityTypeMapping TypeName="Model.vwCustomer">
+              <MappingFragment StoreEntitySet="vwCustomer">
+                <ScalarProperty Name="CEOName" ColumnName="CEOName" />
+                <ScalarProperty Name="StaffNo" ColumnName="StaffNo" />
+                <ScalarProperty Name="IndustryAct" ColumnName="IndustryAct" />
+                <ScalarProperty Name="MainActDescr" ColumnName="MainActDescr" />
+                <ScalarProperty Name="StabDate" ColumnName="StabDate" />
+                <ScalarProperty Name="RegLocation" ColumnName="RegLocation" />
+                <ScalarProperty Name="RealLegal" ColumnName="RealLegal" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
+                <ScalarProperty Name="CustomerTypeId" ColumnName="CustomerTypeId" />
+                <ScalarProperty Name="EconomicCode" ColumnName="EconomicCode" />
+                <ScalarProperty Name="RegNumber" ColumnName="RegNumber" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwDrpCusForContacts">
+            <EntityTypeMapping TypeName="Model.vwDrpCusForContact">
+              <MappingFragment StoreEntitySet="vwDrpCusForContact">
+                <ScalarProperty Name="CEOName" ColumnName="CEOName" />
+                <ScalarProperty Name="StaffNo" ColumnName="StaffNo" />
+                <ScalarProperty Name="IndustryAct" ColumnName="IndustryAct" />
+                <ScalarProperty Name="MainActDescr" ColumnName="MainActDescr" />
+                <ScalarProperty Name="StabDate" ColumnName="StabDate" />
+                <ScalarProperty Name="RegLocation" ColumnName="RegLocation" />
+                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
+                <ScalarProperty Name="CustomerTypeId" ColumnName="CustomerTypeId" />
+                <ScalarProperty Name="EconomicCode" ColumnName="EconomicCode" />
+                <ScalarProperty Name="RegNumber" ColumnName="RegNumber" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwDrpCusForContracts">
+            <EntityTypeMapping TypeName="Model.vwDrpCusForContract">
+              <MappingFragment StoreEntitySet="vwDrpCusForContract">
+                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
