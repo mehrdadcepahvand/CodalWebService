@@ -16,5 +16,6 @@
         public string IndustryAct { get; set; }
         public int StaffNo { get; set; }
         public string CEOName { get; set; }
+        public string InterestStatus { get; set; }
     }
 }

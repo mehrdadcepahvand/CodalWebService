@@ -44,6 +44,8 @@
           <Property Name="IndustryAct" Type="nvarchar" MaxLength="50" />
           <Property Name="StaffNo" Type="int" />
           <Property Name="CEOName" Type="nvarchar" MaxLength="50" />
+          <Property Name="InterestStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreationDate" Type="nvarchar" MaxLength="10" />
         </EntityType>
         <EntityType Name="CustomerType">
           <Key>
@@ -376,6 +378,12 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <EntitySet Name="RealLegals" EntityType="Model.RealLegal" />
           <EntitySet Name="Shareholders" EntityType="Model.Shareholder" />
           <EntitySet Name="SignatureOwners" EntityType="Model.SignatureOwner" />
+          <EntitySet Name="vwContacts" EntityType="Model.vwContact" />
+          <EntitySet Name="vwContactCus" EntityType="Model.vwContactCu" />
+          <EntitySet Name="vwContractCus" EntityType="Model.vwContractCu" />
+          <EntitySet Name="vwCustomers" EntityType="Model.vwCustomer" />
+          <EntitySet Name="vwDrpCusForContacts" EntityType="Model.vwDrpCusForContact" />
+          <EntitySet Name="vwDrpCusForContracts" EntityType="Model.vwDrpCusForContract" />
           <AssociationSet Name="FK_Contact_ContactType" Association="Model.FK_Contact_ContactType">
             <End Role="ContactType" EntitySet="ContactTypes" />
             <End Role="Contact" EntitySet="Contacts" />
@@ -400,12 +408,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
             <End Role="Customer" EntitySet="Customers" />
             <End Role="SignatureOwner" EntitySet="SignatureOwners" />
           </AssociationSet>
-          <EntitySet Name="vwContacts" EntityType="Model.vwContact" />
-          <EntitySet Name="vwContactCus" EntityType="Model.vwContactCu" />
-          <EntitySet Name="vwContractCus" EntityType="Model.vwContractCu" />
-          <EntitySet Name="vwCustomers" EntityType="Model.vwCustomer" />
-          <EntitySet Name="vwDrpCusForContacts" EntityType="Model.vwDrpCusForContact" />
-          <EntitySet Name="vwDrpCusForContracts" EntityType="Model.vwDrpCusForContract" />
         </EntityContainer>
         <EntityType Name="Contact">
           <Key>
@@ -449,6 +451,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <Property Name="IndustryAct" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="StaffNo" Type="Int32" />
           <Property Name="CEOName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="InterestStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreationDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Contacts" Relationship="Model.FK_Contact_Customer" FromRole="Customer" ToRole="Contact" />
           <NavigationProperty Name="CustomerType" Relationship="Model.FK_Customer_CustomerType" FromRole="Customer" ToRole="CustomerType" />
           <NavigationProperty Name="RealLegal" Relationship="Model.FK_Customer_RealLegal" FromRole="Customer" ToRole="RealLegal" />
@@ -496,78 +500,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <Property Name="RatingSign" Type="Boolean" />
           <NavigationProperty Name="Customer" Relationship="Model.FK_SignatureOwners_Customer" FromRole="SignatureOwner" ToRole="Customer" />
         </EntityType>
-        <Association Name="FK_Contact_ContactType">
-          <End Type="Model.ContactType" Role="ContactType" Multiplicity="1" />
-          <End Type="Model.Contact" Role="Contact" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ContactType">
-              <PropertyRef Name="ContactTypeId" />
-            </Principal>
-            <Dependent Role="Contact">
-              <PropertyRef Name="ContactTypeId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Contact_Customer">
-          <End Type="Model.Customer" Role="Customer" Multiplicity="1" />
-          <End Type="Model.Contact" Role="Contact" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Customer">
-              <PropertyRef Name="CustomerId" />
-            </Principal>
-            <Dependent Role="Contact">
-              <PropertyRef Name="CustomerId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Customer_CustomerType">
-          <End Type="Model.CustomerType" Role="CustomerType" Multiplicity="1" />
-          <End Type="Model.Customer" Role="Customer" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="CustomerType">
-              <PropertyRef Name="CustomerTypeId" />
-            </Principal>
-            <Dependent Role="Customer">
-              <PropertyRef Name="CustomerTypeId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Customer_RealLegal">
-          <End Type="Model.RealLegal" Role="RealLegal" Multiplicity="1" />
-          <End Type="Model.Customer" Role="Customer" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="RealLegal">
-              <PropertyRef Name="RealLegalId" />
-            </Principal>
-            <Dependent Role="Customer">
-              <PropertyRef Name="RealLegalId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Shareholders_Customer">
-          <End Type="Model.Customer" Role="Customer" Multiplicity="0..1" />
-          <End Type="Model.Shareholder" Role="Shareholder" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Customer">
-              <PropertyRef Name="CustomerId" />
-            </Principal>
-            <Dependent Role="Shareholder">
-              <PropertyRef Name="CustomerId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_SignatureOwners_Customer">
-          <End Type="Model.Customer" Role="Customer" Multiplicity="0..1" />
-          <End Type="Model.SignatureOwner" Role="SignatureOwner" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Customer">
-              <PropertyRef Name="CustomerId" />
-            </Principal>
-            <Dependent Role="SignatureOwner">
-              <PropertyRef Name="CustomerId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <EntityType Name="vwContact">
           <Key>
             <PropertyRef Name="ContactId" />
@@ -661,6 +593,78 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="RealLegalId" Type="Int32" Nullable="false" />
         </EntityType>
+        <Association Name="FK_Contact_ContactType">
+          <End Type="Model.ContactType" Role="ContactType" Multiplicity="1" />
+          <End Type="Model.Contact" Role="Contact" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ContactType">
+              <PropertyRef Name="ContactTypeId" />
+            </Principal>
+            <Dependent Role="Contact">
+              <PropertyRef Name="ContactTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contact_Customer">
+          <End Type="Model.Customer" Role="Customer" Multiplicity="1" />
+          <End Type="Model.Contact" Role="Contact" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="Contact">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Customer_CustomerType">
+          <End Type="Model.CustomerType" Role="CustomerType" Multiplicity="1" />
+          <End Type="Model.Customer" Role="Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerType">
+              <PropertyRef Name="CustomerTypeId" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="CustomerTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Customer_RealLegal">
+          <End Type="Model.RealLegal" Role="RealLegal" Multiplicity="1" />
+          <End Type="Model.Customer" Role="Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RealLegal">
+              <PropertyRef Name="RealLegalId" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="RealLegalId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Shareholders_Customer">
+          <End Type="Model.Customer" Role="Customer" Multiplicity="0..1" />
+          <End Type="Model.Shareholder" Role="Shareholder" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="Shareholder">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SignatureOwners_Customer">
+          <End Type="Model.Customer" Role="Customer" Multiplicity="0..1" />
+          <End Type="Model.SignatureOwner" Role="SignatureOwner" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="SignatureOwner">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -694,6 +698,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <EntitySetMapping Name="Customers">
             <EntityTypeMapping TypeName="Model.Customer">
               <MappingFragment StoreEntitySet="Customer">
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="InterestStatus" ColumnName="InterestStatus" />
                 <ScalarProperty Name="CEOName" ColumnName="CEOName" />
                 <ScalarProperty Name="StaffNo" ColumnName="StaffNo" />
                 <ScalarProperty Name="IndustryAct" ColumnName="IndustryAct" />

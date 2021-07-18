@@ -35,6 +35,8 @@ namespace UserWebService.Models
         public string IndustryAct { get; set; }
         public Nullable<int> StaffNo { get; set; }
         public string CEOName { get; set; }
+        public string InterestStatus { get; set; }
+        public string CreationDate { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Contact> Contacts { get; set; }

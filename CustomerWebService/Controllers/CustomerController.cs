@@ -7,6 +7,7 @@ using System.Web.Http;
 using System.Data.Entity.Validation;
 using UserWebService.Models;
 using CustomerWebService.Models.Customer;
+using System.Globalization;
 
 namespace CustomerWebService.Controllers
 {
@@ -168,6 +169,8 @@ namespace CustomerWebService.Controllers
                     entity.CEOName = Custom.First().CEOName;
                     entity.MainActDescr = Custom.First().MainActDescr;
                     entity.IndustryAct = Custom.First().IndustryAct;
+                    entity.InterestStatus = "-";
+                    entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
 
                     entities.Customers.Add(entity);
                     entities.SaveChanges();
@@ -225,6 +228,7 @@ namespace CustomerWebService.Controllers
                         entity.CEOName = Custom.First().CEOName;
                         entity.MainActDescr = Custom.First().MainActDescr;
                         entity.IndustryAct = Custom.First().IndustryAct;
+                        entity.InterestStatus = (Custom.First().InterestStatus == null | Custom.First().InterestStatus == "" | Custom.First().InterestStatus == "-") ? "-" : Custom.First().InterestStatus;
 
                         entities.Customers.Attach(entity);
                         entities.Entry(entity).State = EntityState.Modified;
@@ -275,6 +279,29 @@ namespace CustomerWebService.Controllers
                 }                
             }            
             return outputs;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string UpdateInterestStatus(List<Int64> id)
+        {
+            string output = "";
+            try
+            {
+                using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+                {
+                    var entity = entities.Customers.Find(id[0]);
+                    entity.InterestStatus = "در دست بررسی، تکمیل نشده";
+                    entities.SaveChanges();
+                    output = "Updated";
+                }
+            }
+            catch (Exception ex)
+            {
+                output = ex.Message;
+            }
+            return output;
         }
     }
 }
