@@ -44,8 +44,23 @@
           <Property Name="IndustryAct" Type="nvarchar" MaxLength="50" />
           <Property Name="StaffNo" Type="int" />
           <Property Name="CEOName" Type="nvarchar" MaxLength="50" />
-          <Property Name="InterestStatus" Type="nvarchar" MaxLength="50" />
           <Property Name="CreationDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="InterestStatus" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="CustomerRequest">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="RequestTypeId" Type="int" />
+          <Property Name="CreationDate" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="InterestStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="MatchManagerReportToCeoDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="MatchManagerReportDescription" Type="nvarchar" MaxLength="500" />
+          <Property Name="CEOStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="CEODescription" Type="nvarchar" MaxLength="500" />
+          <Property Name="CEODecision" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="CustomerType">
           <Key>
@@ -265,6 +280,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <EntitySet Name="Contact" EntityType="Self.Contact" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ContactType" EntityType="Self.ContactType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerRequest" EntityType="Self.CustomerRequest" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerType" EntityType="Self.CustomerType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="RealLegal" EntityType="Self.RealLegal" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Shareholders" EntityType="Self.Shareholders" Schema="dbo" store:Type="Tables" />
@@ -408,6 +424,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
             <End Role="Customer" EntitySet="Customers" />
             <End Role="SignatureOwner" EntitySet="SignatureOwners" />
           </AssociationSet>
+          <EntitySet Name="CustomerRequests" EntityType="Model.CustomerRequest" />
         </EntityContainer>
         <EntityType Name="Contact">
           <Key>
@@ -665,6 +682,21 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="CustomerRequest">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="RequestTypeId" Type="Int32" />
+          <Property Name="CreationDate" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="InterestStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MatchManagerReportToCeoDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="MatchManagerReportDescription" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CEOStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CEODescription" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CEODecision" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -838,6 +870,22 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
                 <ScalarProperty Name="LastName" ColumnName="LastName" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerRequests">
+            <EntityTypeMapping TypeName="Model.CustomerRequest">
+              <MappingFragment StoreEntitySet="CustomerRequest">
+                <ScalarProperty Name="CEODecision" ColumnName="CEODecision" />
+                <ScalarProperty Name="CEODescription" ColumnName="CEODescription" />
+                <ScalarProperty Name="CEOStatus" ColumnName="CEOStatus" />
+                <ScalarProperty Name="MatchManagerReportDescription" ColumnName="MatchManagerReportDescription" />
+                <ScalarProperty Name="MatchManagerReportToCeoDate" ColumnName="MatchManagerReportToCeoDate" />
+                <ScalarProperty Name="InterestStatus" ColumnName="InterestStatus" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="RequestTypeId" ColumnName="RequestTypeId" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

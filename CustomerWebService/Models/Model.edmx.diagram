@@ -24,6 +24,7 @@
         <AssociationConnector Association="Model.FK_Customer_RealLegal" />
         <AssociationConnector Association="Model.FK_Shareholders_Customer" />
         <AssociationConnector Association="Model.FK_SignatureOwners_Customer" />
+        <EntityTypeShape EntityType="Model.CustomerRequest" Width="1.5" PointX="10.375" PointY="3.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

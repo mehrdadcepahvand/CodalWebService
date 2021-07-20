@@ -179,6 +179,9 @@
     <Compile Include="Models\Customer.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\CustomerRequest.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\CustomerType.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>

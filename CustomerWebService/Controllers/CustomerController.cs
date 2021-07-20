@@ -14,6 +14,7 @@ namespace CustomerWebService.Controllers
     public class CustomerController : ApiController
     {
         //Example: http://localhost:4095/api/customer/get
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwCustomer> Get()
@@ -27,6 +28,7 @@ namespace CustomerWebService.Controllers
         }
 
         //Example: http://localhost:4095/api/customer/getDrpCusCont
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwDrpCusForContact> GetDrpCusCont()
@@ -40,6 +42,7 @@ namespace CustomerWebService.Controllers
         }
 
         //Example: http://localhost:4095/api/customer/getDrpCusContract
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwDrpCusForContract> GetDrpCusContract()
@@ -53,6 +56,7 @@ namespace CustomerWebService.Controllers
         }
 
         //Example: http://localhost:4095/api/customer/GetContCus
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwContactCu> GetContCus()
@@ -66,6 +70,7 @@ namespace CustomerWebService.Controllers
         }
 
         //Example: http://localhost:4095/api/customer/GetContractCus
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwContractCu> GetContractCus()
@@ -76,9 +81,10 @@ namespace CustomerWebService.Controllers
                 var a = entities.vwContractCus.ToList();
                 return a;
             }
-        }        
+        }
 
         //Example: http://localhost:4095/api/customer/GetByName/abc
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<Customer> GetBySiteNo(string id)
@@ -91,9 +97,9 @@ namespace CustomerWebService.Controllers
             }
         }
 
-        //Example: http://localhost:4095/api/customer/get/1,11,,,
-        [Authorize(Roles = "Admin, Normal")]
-        [HttpGet]
+        //Example: http://localhost:4095/api/customer/get/1,11,,,        
+        //[Authorize(Roles = "Admin, Normal")]
+        //[HttpGet]
         //public List<Customer> Get(string id)
         //{
         //    var identity = (ClaimsIdentity)User.Identity;
@@ -137,6 +143,8 @@ namespace CustomerWebService.Controllers
         //    }
         //}
 
+
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
         ///http://localhost:4095/api/customer/InsertCustomer
@@ -168,8 +176,7 @@ namespace CustomerWebService.Controllers
                     entity.StaffNo = Custom.First().StaffNo;
                     entity.CEOName = Custom.First().CEOName;
                     entity.MainActDescr = Custom.First().MainActDescr;
-                    entity.IndustryAct = Custom.First().IndustryAct;
-                    entity.InterestStatus = "-";
+                    entity.IndustryAct = Custom.First().IndustryAct;                    
                     entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
 
                     entities.Customers.Add(entity);
@@ -191,6 +198,7 @@ namespace CustomerWebService.Controllers
             return outputs;
         }
 
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
         public string UpdateCustomer(List<CustomerViewModel> Custom)
@@ -228,7 +236,7 @@ namespace CustomerWebService.Controllers
                         entity.CEOName = Custom.First().CEOName;
                         entity.MainActDescr = Custom.First().MainActDescr;
                         entity.IndustryAct = Custom.First().IndustryAct;
-                        entity.InterestStatus = (Custom.First().InterestStatus == null | Custom.First().InterestStatus == "" | Custom.First().InterestStatus == "-") ? "-" : Custom.First().InterestStatus;
+                        //entity.InterestStatus = (Custom.First().InterestStatus == null | Custom.First().InterestStatus == "" | Custom.First().InterestStatus == "-") ? "-" : Custom.First().InterestStatus;
 
                         entities.Customers.Attach(entity);
                         entities.Entry(entity).State = EntityState.Modified;
@@ -250,6 +258,7 @@ namespace CustomerWebService.Controllers
             return outputs;
         }
 
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
         public string DestroyCustomer(List<CustomerViewModel> Custom)
@@ -284,17 +293,69 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
-        public string UpdateInterestStatus(List<Int64> id)
+        public string InsertCustomerRequest(List<Int64> id)
         {
+            Int64 customerId = id[0];
+            string output = "";
+            try
+            {
+                using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+                {                    
+                    var ent = entities.CustomerRequests.FirstOrDefault(x => x.CustomerId == customerId);  //RequestId shoud be added to this in the future!
+                    if (ent == null)
+                    {
+                        var entity = new CustomerRequest();
+                        entity.CustomerId = id[0];
+                        entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                        entity.InterestStatus = "در دست بررسی، تکمیل نشده";
+
+                        entities.CustomerRequests.Add(entity);
+                        entities.SaveChanges();
+                        output = "Inserted";
+                    }                    
+                }
+            }
+            catch (Exception ex)
+            {
+                output = ex.Message;
+            }
+            return output;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string UpdateCustomerRequest(List<string> id)
+        {
+
+            Int64 customerId = Convert.ToInt64(id[0]);
+            string sendByWho = id[1];
+            string status = id[2];
+            string dscr = id[3];
             string output = "";
             try
             {
                 using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
                 {
-                    var entity = entities.Customers.Find(id[0]);
-                    entity.InterestStatus = "در دست بررسی، تکمیل نشده";
-                    entities.SaveChanges();
-                    output = "Updated";
+                    var entity = entities.CustomerRequests.FirstOrDefault(x => x.CustomerId == customerId);  //RequestId shoud be added to this in the future!                    
+                    if (entity != null)
+                    {
+                        entity.InterestStatus = status;
+                        if (sendByWho == "MatchManager")
+                        {
+                            entity.MatchManagerReportToCeoDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            entity.MatchManagerReportDescription = dscr;
+                        }
+                        else if (sendByWho == "CEO")
+                        {
+                            entity.MatchManagerReportToCeoDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            entity.CEODescription = dscr;
+                        }
+                        entities.SaveChanges();
+                        output = "Updated";
+                    }
+                    else
+                        output = "مشتری پیدا نشد.";
                 }
             }
             catch (Exception ex)

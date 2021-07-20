@@ -13,6 +13,7 @@ namespace UserWebService.Controllers
     public class ContactController : ApiController
     {
         //Example: http://localhost:4095/api/contact/get
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwContact> Get()
@@ -27,6 +28,7 @@ namespace UserWebService.Controllers
 
         // GET: Contact
         //Example: http://localhost:4095/api/contact/getbycustomerid/1
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwContact> GetByCustomerId(int id)
@@ -39,6 +41,7 @@ namespace UserWebService.Controllers
             }
         }
 
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
         ///http://localhost:4095/api/contact/InsertContact
@@ -84,6 +87,7 @@ namespace UserWebService.Controllers
             return outputs;
         }
 
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
         public string UpdateContact(List<ContactViewModel> Contact)
@@ -139,6 +143,7 @@ namespace UserWebService.Controllers
             return outputs;
         }
 
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
         public string DestroyContact(List<ContactViewModel> Contact)
