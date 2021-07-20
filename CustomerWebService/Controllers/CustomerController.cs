@@ -308,6 +308,8 @@ namespace CustomerWebService.Controllers
                         entity.CustomerId = id[0];
                         entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                         entity.InterestStatus = "در دست بررسی، تکمیل نشده";
+                        entity.CEOStatusTypeId = 0;
+                        entity.CEODecisionTypeId = 0;
 
                         entities.CustomerRequests.Add(entity);
                         entities.SaveChanges();
@@ -363,6 +365,33 @@ namespace CustomerWebService.Controllers
                 output = ex.Message;
             }
             return output;
+        }
+
+        [Authorize(Roles = "Admin, Normal")]
+        [AllowAnonymous]
+        [HttpPost]
+        public string updateCEO(List<CustomerRequest> Interest)
+        {
+            if (!ModelState.IsValid)
+            {
+                return "Error in input data";
+            }
+
+            long customerId = Convert.ToInt64(Interest.First().CustomerId);
+
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var entity = entities.CustomerRequests.FirstOrDefault(x => x.CustomerId == customerId);  ///In the future CustomerRequest should be added
+                entity.CEOStatusTypeId = Interest.First().CEOStatusTypeId;
+                entity.CEODecisionTypeId = Interest.First().CEODecisionTypeId;
+                entity.CEODescription = Interest.First().CEODescription;
+                if (Interest.First().CEOStatusTypeId != null & Interest.First().CEOStatusTypeId !=0)
+                    entity.CEOStatusDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                if (Interest.First().CEODecisionTypeId != null & Interest.First().CEODecisionTypeId !=0)
+                    entity.CEODecisionDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                entities.SaveChanges();
+                return "Updated";
+            }
         }
     }
 }

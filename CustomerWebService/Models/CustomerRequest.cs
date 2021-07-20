@@ -21,8 +21,10 @@ namespace UserWebService.Models
         public string InterestStatus { get; set; }
         public string MatchManagerReportToCeoDate { get; set; }
         public string MatchManagerReportDescription { get; set; }
-        public string CEOStatus { get; set; }
+        public Nullable<int> CEOStatusTypeId { get; set; }
+        public string CEOStatusDate { get; set; }
         public string CEODescription { get; set; }
-        public string CEODecision { get; set; }
+        public Nullable<int> CEODecisionTypeId { get; set; }
+        public string CEODecisionDate { get; set; }
     }
 }
