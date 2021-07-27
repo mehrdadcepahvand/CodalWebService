@@ -315,6 +315,12 @@ namespace CustomerWebService.Controllers
                         entities.SaveChanges();
                         output = "Inserted";
                     }                    
+                    else
+                    {
+                        ent.InterestStatus = "در دست بررسی، تکمیل نشده";
+                        entities.SaveChanges();
+                        output = "Updated";
+                    }
                 }
             }
             catch (Exception ex)
@@ -323,6 +329,36 @@ namespace CustomerWebService.Controllers
             }
             return output;
         }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string updateInterestStatus(List<string> id)
+        {
+            long cusId = Convert.ToInt64(id[0]);
+            string output = "";                         
+            try
+            {
+                using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+                {
+                    var entity = entities.CustomerRequests.FirstOrDefault(x => x.CustomerId == cusId);  //RequestId shoud be added to this in the future!                    
+                    if (entity != null)
+                    {
+                        entity.InterestStatus = "در دست بررسی، تکمیل نشده";                        
+                        entities.SaveChanges();
+                        output = "Updated";
+                    }
+                    else
+                        output = "مشتری پیدا نشد.";
+                }
+            }
+            catch (Exception ex)
+            {
+                output = ex.Message;
+            }
+            return output;
+        }
+        
 
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
