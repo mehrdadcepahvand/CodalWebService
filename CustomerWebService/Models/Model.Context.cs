@@ -35,9 +35,9 @@ namespace UserWebService.Models
         public virtual DbSet<vwContact> vwContacts { get; set; }
         public virtual DbSet<vwContactCu> vwContactCus { get; set; }
         public virtual DbSet<vwContractCu> vwContractCus { get; set; }
-        public virtual DbSet<vwCustomer> vwCustomers { get; set; }
         public virtual DbSet<vwDrpCusForContact> vwDrpCusForContacts { get; set; }
         public virtual DbSet<vwDrpCusForContract> vwDrpCusForContracts { get; set; }
         public virtual DbSet<CustomerRequest> CustomerRequests { get; set; }
+        public virtual DbSet<vwCustomer> vwCustomers { get; set; }
     }
 }

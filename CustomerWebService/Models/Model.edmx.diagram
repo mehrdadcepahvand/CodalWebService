@@ -15,7 +15,6 @@
         <EntityTypeShape EntityType="Model.vwContact" Width="1.5" PointX="7.75" PointY="0.75" />
         <EntityTypeShape EntityType="Model.vwContactCu" Width="1.5" PointX="2.75" PointY="0.75" />
         <EntityTypeShape EntityType="Model.vwContractCu" Width="1.5" PointX="4.75" PointY="0.75" />
-        <EntityTypeShape EntityType="Model.vwCustomer" Width="1.5" PointX="8.75" PointY="8.75" />
         <EntityTypeShape EntityType="Model.vwDrpCusForContact" Width="1.5" PointX="0.75" PointY="9.75" />
         <EntityTypeShape EntityType="Model.vwDrpCusForContract" Width="1.5" PointX="9.75" PointY="0.75" />
         <AssociationConnector Association="Model.FK_Contact_ContactType" />
@@ -25,6 +24,7 @@
         <AssociationConnector Association="Model.FK_Shareholders_Customer" />
         <AssociationConnector Association="Model.FK_SignatureOwners_Customer" />
         <EntityTypeShape EntityType="Model.CustomerRequest" Width="1.5" PointX="10.375" PointY="3.75" />
+        <EntityTypeShape EntityType="Model.vwCustomer" Width="1.5" PointX="7.375" PointY="9.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

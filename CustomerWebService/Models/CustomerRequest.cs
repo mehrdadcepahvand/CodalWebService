@@ -26,5 +26,13 @@ namespace UserWebService.Models
         public string CEODescription { get; set; }
         public Nullable<int> CEODecisionTypeId { get; set; }
         public string CEODecisionDate { get; set; }
+        public string NeedFeasability { get; set; }
+        public string RankManagerReportToCeoDate { get; set; }
+        public string RankManagerReportDescription { get; set; }
+        public Nullable<int> CEOFeasStatusTypeId { get; set; }
+        public string CEOFeasStatusDate { get; set; }
+        public string CEOFeasDescription { get; set; }
+        public Nullable<int> CEOFeasDecisionTypeId { get; set; }
+        public string CEOFeasDecisionDate { get; set; }
     }
 }

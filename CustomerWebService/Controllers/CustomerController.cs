@@ -27,6 +27,20 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomer> GetToBeFeased()
+        {
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                /////Not send to ceo by rankManager or returned by ceo to rankingManager (code 3)
+                var a = entities.vwCustomers.Where(x=>string.IsNullOrEmpty(x.RankManagerReportToCeoDate) | x.CEOFeasStatusTypeId==3 | x.CEOFeasStatusTypeId==0 | x.CEOFeasStatusTypeId==null).ToList().OrderBy(o => o.Name);
+                return a;
+            }
+        }
+
         //Example: http://localhost:4095/api/customer/getDrpCusCont
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
@@ -378,19 +392,52 @@ namespace CustomerWebService.Controllers
                     var entity = entities.CustomerRequests.FirstOrDefault(x => x.CustomerId == customerId);  //RequestId shoud be added to this in the future!                    
                     if (entity != null)
                     {
-                        entity.InterestStatus = status;
+
+                        /////////////////////////////////////Interest Confilict/////////////////////////                        
                         if (sendByWho == "MatchManager")
                         {
+                            entity.InterestStatus = status;
                             entity.MatchManagerReportToCeoDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                             entity.MatchManagerReportDescription = dscr;
                         }
                         else if (sendByWho == "CEO")
                         {
-                            entity.MatchManagerReportToCeoDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            entity.InterestStatus = status;
+                            entity.CEOStatusDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                             entity.CEODescription = dscr;
+                        }
+                        ///////////////////////////////////Feasability////////////////////////////////
+                        else if (sendByWho == "RankingManager")
+                        {
+                            entity.RankManagerReportToCeoDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            entity.RankManagerReportDescription = dscr;
+                        }
+                        else if (sendByWho == "CEOFeas")
+                        {
+                            int ceoStatus = Convert.ToInt32(id[4]);
+                            int ceoDecision = Convert.ToInt32(id[5]);
+                            entity.CEOFeasStatusDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            entity.CEOFeasDescription = dscr;
+                            entity.CEOFeasStatusTypeId = ceoStatus;
+                            entity.CEOFeasDecisionTypeId = ceoDecision;
+                            entity.CEOFeasDecisionDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                         }
                         entities.SaveChanges();
                         output = "Updated";
+                    }
+                    else if (sendByWho == "RankingManager")
+                    {                        
+                        var ent = new CustomerRequest();
+                        ent.CustomerId = customerId;
+                        ent.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                        ent.RankManagerReportToCeoDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                        ent.RankManagerReportDescription = dscr;
+                        ent.CEOFeasStatusTypeId = 0;
+                        ent.CEOFeasDecisionTypeId = 0;
+
+                        entities.CustomerRequests.Add(ent);
+                        entities.SaveChanges();
+                        output = "Inserted";
                     }
                     else
                         output = "مشتری پیدا نشد.";

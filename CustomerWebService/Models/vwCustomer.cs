@@ -29,5 +29,7 @@ namespace UserWebService.Models
         public string IndustryAct { get; set; }
         public Nullable<int> StaffNo { get; set; }
         public string CEOName { get; set; }
+        public string RankManagerReportToCeoDate { get; set; }
+        public Nullable<int> CEOFeasStatusTypeId { get; set; }
     }
 }
