@@ -222,6 +222,9 @@
     <Compile Include="Models\vwCustomer.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\vwCustomerRequest.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\vwDrpCusForContact.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>

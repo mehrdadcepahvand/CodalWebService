@@ -2,7 +2,7 @@
 {
     public class CustomerViewModel
     {
-        public int? CustomerId { get; set;}        
+        public long CustomerId { get; set;}        
         public string Name { get; set; }
         public string LastName { get; set; }
         public string RegNumber { get; set; }

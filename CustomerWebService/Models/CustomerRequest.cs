@@ -34,5 +34,17 @@ namespace UserWebService.Models
         public string CEOFeasDescription { get; set; }
         public Nullable<int> CEOFeasDecisionTypeId { get; set; }
         public string CEOFeasDecisionDate { get; set; }
+        public Nullable<long> TotalSalary { get; set; }
+        public Nullable<int> ProfitPercent { get; set; }
+        public Nullable<int> OverloadPercent { get; set; }
+        public Nullable<long> TotalCost { get; set; }
+        public Nullable<long> RankingDeterminSugFee { get; set; }
+        public Nullable<long> RankMonitoringSugFee { get; set; }
+        public Nullable<long> StockRankingSugFee { get; set; }
+        public Nullable<long> ContractSugFee { get; set; }
+        public Nullable<int> HaveInstructionTypeId { get; set; }
+        public string InstructionVersion { get; set; }
+        public string InstructionDate { get; set; }
+        public Nullable<int> HaveTimeAndSourceTypeId { get; set; }
     }
 }

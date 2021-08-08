@@ -27,6 +27,22 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        //Example: http://localhost:4095/api/customer/getCustomerRequest
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerRequest> getCustomerRequest(string Id)
+        {
+            Int64 cusId = Convert.ToInt64(Id.Split(',')[0]);
+            //Int32 requestId = Convert.ToInt32(customerId.Split(',')[1]);  in the future
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomerRequests.Where(x => x.CustomerId == cusId).ToList();
+                return a;
+            }
+        }
+
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
@@ -110,64 +126,17 @@ namespace CustomerWebService.Controllers
                 return entities.Customers.Where(e=>e.Name == id).ToList();
             }
         }
-
-        //Example: http://localhost:4095/api/customer/get/1,11,,,        
-        //[Authorize(Roles = "Admin, Normal")]
-        //[HttpGet]
-        //public List<Customer> Get(string id)
-        //{
-        //    var identity = (ClaimsIdentity)User.Identity;
-
-        //    //s pattern { s: SiteId + "," + EquipmentNo + "," + EquipmentName + "," + Man + "," + Model };
-        //    string s = id.Replace('$', '.');
-        //    using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
-        //    {
-        //        try
-        //        {
-        //            var SiteId = Convert.ToInt32(s.Split(',')[0]);
-        //            Int64 EquipmentNo = 0;
-        //            if (s.Split(',')[1] != "")
-        //                EquipmentNo = Convert.ToInt64(s.Split(',')[1]);
-        //            var EquipmentName = s.Split(',')[2];
-        //            var Man = s.Split(',')[3];
-        //            var Model = s.Split(',')[4];
-        //            List<Customer> eq = entities.Customers.ToList();
-        //            //if (s.Split(',')[0] != "" & s.Split(',')[0] != "0")
-        //            //    eq = eq.Where(x => x.SiteNo == SiteId).ToList();
-        //            //if (s.Split(',')[1] != "")
-        //            //    eq = eq.Where(x => x.EquipmentNo == EquipmentNo).ToList();
-        //            //if (EquipmentName != "")
-        //            //    eq = eq.Where(x => x.EquipmentName.IndexOf(EquipmentName, StringComparison.InvariantCultureIgnoreCase) != -1).ToList(); // implementing LIKE and ignoring case sensetivity
-        //            //if (Man != "")
-        //            //{
-        //            //    eq = eq.Where(x => x.Manufacturer != null).ToList();
-        //            //    eq = eq.Where(x => x.Manufacturer.IndexOf(Man, StringComparison.InvariantCultureIgnoreCase) != -1).ToList();
-        //            //}
-        //            //if (Model != "")
-        //            //{
-        //            //    eq = eq.Where(x => x.ModelNo != null).ToList();
-        //            //    eq = eq.Where(x => x.ModelNo.IndexOf(Model, StringComparison.InvariantCultureIgnoreCase) != -1).ToList();
-        //            //}
-        //            return eq;
-        //        }
-        //        catch (Exception ex)
-        //        {
-        //            return null;
-        //        }
-        //    }
-        //}
-
-
+        
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
         ///http://localhost:4095/api/customer/InsertCustomer
         public string InsertCustomer(List<CustomerViewModel> Custom)
         {
-            if (!ModelState.IsValid)
-            {
-                return "Error in input data";
-            }
+            //if (!ModelState.IsValid)
+            //{
+            //    return "Error in input data";
+            //}
 
             string outputs = "";
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
@@ -175,7 +144,7 @@ namespace CustomerWebService.Controllers
                 try
                 {
                     var entity = new Customer();
-                    entity.CustomerId = Convert.ToInt32(Custom.First().CustomerId);                    
+                    entity.CustomerId = Custom.First().CustomerId;
                     entity.Name = Custom.First().Name;
                     entity.LastName = Custom.First().LastName;
                     entity.RegNumber = Custom.First().RegNumber;
@@ -195,7 +164,7 @@ namespace CustomerWebService.Controllers
 
                     entities.Customers.Add(entity);
                     entities.SaveChanges();
-                    Custom.First().CustomerId = (int)entity.CustomerId; //Very very very important, if this is not, each save changes will create new recored again again and again, even update a record will update it and hit save changes button after it will create a new record, This events will occur even there is no contro on duplication.
+                    //Custom.First().CustomerId = (int)entity.CustomerId; //Very very very important, if this is not, each save changes will create new recored again again and again, even update a record will update it and hit save changes button after it will create a new record, This events will occur even there is no contro on duplication.
                     outputs = "Inserted";
                 }
                 catch (DbEntityValidationException ex)
@@ -217,10 +186,10 @@ namespace CustomerWebService.Controllers
         [HttpPost]
         public string UpdateCustomer(List<CustomerViewModel> Custom)
         {
-            if (!ModelState.IsValid)
-            {
-                return "Error in input data";
-            }
+            //if (!ModelState.IsValid)
+            //{
+            //    return "Error in input data";
+            //}
             //Custom = Custom.Where(x => x.CustomerId == Custom.First().CustomerId).ToList();
             
             string outputs = "";
@@ -237,7 +206,7 @@ namespace CustomerWebService.Controllers
                     try
                     {
                         var entity = new Customer();
-                        entity.CustomerId = Convert.ToInt32(Custom.First().CustomerId);                        
+                        entity.CustomerId = Custom.First().CustomerId;
                         entity.Name = Custom.First().Name;
                         entity.LastName = Custom.First().LastName;
                         entity.RegNumber = Custom.First().RegNumber;
@@ -289,7 +258,7 @@ namespace CustomerWebService.Controllers
                 {
                     var entity = new Customer();
                     
-                    entity.CustomerId = Convert.ToInt32(Custom.First().CustomerId);
+                    entity.CustomerId = Custom.First().CustomerId;
                                         
                     entities.Customers.Attach(entity);
                     entities.Customers.Remove(entity);                    
@@ -384,6 +353,7 @@ namespace CustomerWebService.Controllers
             string sendByWho = id[1];
             string status = id[2];
             string dscr = id[3];
+            int source = Convert.ToInt32(id[4]);
             string output = "";
             try
             {
@@ -411,6 +381,7 @@ namespace CustomerWebService.Controllers
                         {
                             entity.RankManagerReportToCeoDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                             entity.RankManagerReportDescription = dscr;
+                            entity.HaveTimeAndSourceTypeId = source;
                         }
                         else if (sendByWho == "CEOFeas")
                         {
@@ -421,6 +392,14 @@ namespace CustomerWebService.Controllers
                             entity.CEOFeasStatusTypeId = ceoStatus;
                             entity.CEOFeasDecisionTypeId = ceoDecision;
                             entity.CEOFeasDecisionDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            entity.TotalSalary = Convert.ToInt64(id[6]);
+                            entity.ProfitPercent = Convert.ToInt32(id[7]);
+                            entity.OverloadPercent = Convert.ToInt32(id[8]);
+                            entity.TotalCost = Convert.ToInt64(id[9]);
+                            entity.RankingDeterminSugFee = Convert.ToInt64(id[10]);
+                            entity.RankMonitoringSugFee = Convert.ToInt64(id[11]);
+                            entity.StockRankingSugFee = Convert.ToInt64(id[12]);
+                            entity.ContractSugFee = Convert.ToInt64(id[13]);
                         }
                         entities.SaveChanges();
                         output = "Updated";
@@ -432,6 +411,7 @@ namespace CustomerWebService.Controllers
                         ent.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                         ent.RankManagerReportToCeoDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                         ent.RankManagerReportDescription = dscr;
+                        ent.HaveTimeAndSourceTypeId = source;
                         ent.CEOFeasStatusTypeId = 0;
                         ent.CEOFeasDecisionTypeId = 0;
 
