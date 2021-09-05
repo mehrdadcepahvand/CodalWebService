@@ -27,6 +27,8 @@ namespace UserWebService.Models
     
         public virtual DbSet<Contact> Contacts { get; set; }
         public virtual DbSet<ContactType> ContactTypes { get; set; }
+        public virtual DbSet<Customer> Customers { get; set; }
+        public virtual DbSet<CustomerRequest> CustomerRequests { get; set; }
         public virtual DbSet<CustomerType> CustomerTypes { get; set; }
         public virtual DbSet<RealLegal> RealLegals { get; set; }
         public virtual DbSet<Shareholder> Shareholders { get; set; }
@@ -34,11 +36,11 @@ namespace UserWebService.Models
         public virtual DbSet<vwContact> vwContacts { get; set; }
         public virtual DbSet<vwContactCu> vwContactCus { get; set; }
         public virtual DbSet<vwContractCu> vwContractCus { get; set; }
+        public virtual DbSet<vwCustomer> vwCustomers { get; set; }
+        public virtual DbSet<vwCustomerRequest> vwCustomerRequests { get; set; }
         public virtual DbSet<vwDrpCusForContact> vwDrpCusForContacts { get; set; }
         public virtual DbSet<vwDrpCusForContract> vwDrpCusForContracts { get; set; }
-        public virtual DbSet<vwCustomer> vwCustomers { get; set; }
-        public virtual DbSet<CustomerRequest> CustomerRequests { get; set; }
-        public virtual DbSet<vwCustomerRequest> vwCustomerRequests { get; set; }
-        public virtual DbSet<Customer> Customers { get; set; }
+        public virtual DbSet<vwShareholder> vwShareholders { get; set; }
+        public virtual DbSet<vwSignatureOwner> vwSignatureOwners { get; set; }
     }
 }

@@ -21,6 +21,9 @@ namespace UserWebService.Models
         public string InterestStatus { get; set; }
         public string MatchManagerReportToCeoDate { get; set; }
         public string MatchManagerReportDescription { get; set; }
+        public Nullable<int> HaveInstructionTypeId { get; set; }
+        public string InstructionVersion { get; set; }
+        public string InstructionDate { get; set; }
         public Nullable<int> CEOStatusTypeId { get; set; }
         public string CEOStatusDate { get; set; }
         public string CEODescription { get; set; }
@@ -29,6 +32,7 @@ namespace UserWebService.Models
         public string NeedFeasability { get; set; }
         public string RankManagerReportToCeoDate { get; set; }
         public string RankManagerReportDescription { get; set; }
+        public Nullable<int> HaveTimeAndSourceTypeId { get; set; }
         public Nullable<int> CEOFeasStatusTypeId { get; set; }
         public string CEOFeasStatusDate { get; set; }
         public string CEOFeasDescription { get; set; }
@@ -42,9 +46,5 @@ namespace UserWebService.Models
         public Nullable<long> RankMonitoringSugFee { get; set; }
         public Nullable<long> StockRankingSugFee { get; set; }
         public Nullable<long> ContractSugFee { get; set; }
-        public Nullable<int> HaveInstructionTypeId { get; set; }
-        public string InstructionVersion { get; set; }
-        public string InstructionDate { get; set; }
-        public Nullable<int> HaveTimeAndSourceTypeId { get; set; }
     }
 }

@@ -31,5 +31,7 @@ namespace UserWebService.Models
         public string CEOName { get; set; }
         public string RankManagerReportToCeoDate { get; set; }
         public Nullable<int> CEOFeasStatusTypeId { get; set; }
+        public string CreationDate { get; set; }
+        public string InterestStatus { get; set; }
     }
 }

@@ -12,7 +12,7 @@
           <Property Name="ContactId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="CustomerId" Type="bigint" Nullable="false" />
           <Property Name="ContactTypeId" Type="int" Nullable="false" />
-          <Property Name="Address" Type="nvarchar" MaxLength="250" />
+          <Property Name="Address" Type="nvarchar" MaxLength="500" />
           <Property Name="Phone" Type="nvarchar" MaxLength="200" Nullable="false" />
           <Property Name="WebSite" Type="nvarchar" MaxLength="100" />
           <Property Name="Email" Type="nvarchar" MaxLength="100" />
@@ -41,7 +41,7 @@
           <Property Name="RegLocation" Type="nvarchar" MaxLength="50" />
           <Property Name="StabDate" Type="nvarchar" MaxLength="10" />
           <Property Name="MainActDescr" Type="nvarchar" MaxLength="250" />
-          <Property Name="IndustryAct" Type="nvarchar" MaxLength="50" />
+          <Property Name="IndustryAct" Type="nvarchar" MaxLength="250" />
           <Property Name="StaffNo" Type="int" />
           <Property Name="CEOName" Type="nvarchar" MaxLength="50" />
           <Property Name="CreationDate" Type="nvarchar" MaxLength="10" />
@@ -103,19 +103,20 @@
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="CustomerId" Type="bigint" />
-          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="LastName" Type="nvarchar" MaxLength="50" />
-          <Property Name="StockPercent" Type="int" />
+          <Property Name="StockPercent" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="SignatureOwners">
           <Key>
-            <PropertyRef Name="NationalCode" />
+            <PropertyRef Name="Id" />
           </Key>
-          <Property Name="NationalCode" Type="bigint" Nullable="false" />
-          <Property Name="CustomerId" Type="bigint" />
-          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="NationalCode" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="Position" Type="nvarchar" MaxLength="50" />
           <Property Name="OfficialNewsNo" Type="nvarchar" MaxLength="50" />
           <Property Name="OfficialNewsDate" Type="nvarchar" MaxLength="10" />
@@ -162,6 +163,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwContractCus' does not have a pr
           <Property Name="CustomerId" Type="bigint" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
           <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreationDate" Type="nvarchar" MaxLength="10" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomer' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -177,7 +179,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomer' does not have a prima
           <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
           <Property Name="LastName" Type="nvarchar" MaxLength="50" />
           <Property Name="RegNumber" Type="nvarchar" MaxLength="6" />
-          <Property Name="EconomicCode" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="EconomicCode" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="CustomerTypeId" Type="int" Nullable="false" />
           <Property Name="RealLegalId" Type="int" Nullable="false" />
           <Property Name="Type" Type="nvarchar" MaxLength="50" />
@@ -185,11 +187,13 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomer' does not have a prima
           <Property Name="RegLocation" Type="nvarchar" MaxLength="50" />
           <Property Name="StabDate" Type="nvarchar" MaxLength="10" />
           <Property Name="MainActDescr" Type="nvarchar" MaxLength="250" />
-          <Property Name="IndustryAct" Type="nvarchar" MaxLength="50" />
+          <Property Name="IndustryAct" Type="nvarchar" MaxLength="250" />
           <Property Name="StaffNo" Type="int" />
           <Property Name="CEOName" Type="nvarchar" MaxLength="50" />
           <Property Name="RankManagerReportToCeoDate" Type="nvarchar" MaxLength="10" />
           <Property Name="CEOFeasStatusTypeId" Type="int" />
+          <Property Name="CreationDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="InterestStatus" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -269,6 +273,40 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <Property Name="LastName" Type="nvarchar" MaxLength="50" />
           <Property Name="RealLegalId" Type="int" Nullable="false" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwShareholders' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwShareholders">
+          <Key>
+            <PropertyRef Name="Id" />
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="StockPercent" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="StockPercent" Type="int" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwSignatureOwners">
+          <Key>
+            <PropertyRef Name="Id" />
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="NationalCode" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="NationalCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Position" Type="nvarchar" MaxLength="50" />
+          <Property Name="OfficialNewsNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="OfficialNewsDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="RatingSign" Type="bit" />
+        </EntityType>
         <Association Name="FK_Contact_ContactType">
           <End Role="ContactType" Type="Self.ContactType" Multiplicity="1" />
           <End Role="Contact" Type="Self.Contact" Multiplicity="*" />
@@ -318,7 +356,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Shareholders_Customer">
-          <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+          <End Role="Customer" Type="Self.Customer" Multiplicity="1" />
           <End Role="Shareholders" Type="Self.Shareholders" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Customer">
@@ -330,7 +368,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_SignatureOwners_Customer">
-          <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+          <End Role="Customer" Type="Self.Customer" Multiplicity="1" />
           <End Role="SignatureOwners" Type="Self.SignatureOwners" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Customer">
@@ -375,7 +413,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
             <DefiningQuery>SELECT 
     [vwContractCus].[CustomerId] AS [CustomerId], 
     [vwContractCus].[Name] AS [Name], 
-    [vwContractCus].[LastName] AS [LastName]
+    [vwContractCus].[LastName] AS [LastName], 
+    [vwContractCus].[CreationDate] AS [CreationDate]
     FROM [dbo].[vwContractCus] AS [vwContractCus]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwCustomer" EntityType="Self.vwCustomer" store:Type="Views" store:Schema="dbo">
@@ -396,7 +435,9 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
     [vwCustomer].[StaffNo] AS [StaffNo], 
     [vwCustomer].[CEOName] AS [CEOName], 
     [vwCustomer].[RankManagerReportToCeoDate] AS [RankManagerReportToCeoDate], 
-    [vwCustomer].[CEOFeasStatusTypeId] AS [CEOFeasStatusTypeId]
+    [vwCustomer].[CEOFeasStatusTypeId] AS [CEOFeasStatusTypeId], 
+    [vwCustomer].[CreationDate] AS [CreationDate], 
+    [vwCustomer].[InterestStatus] AS [InterestStatus]
     FROM [dbo].[vwCustomer] AS [vwCustomer]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwCustomerRequest" EntityType="Self.vwCustomerRequest" store:Type="Views" store:Schema="dbo">
@@ -460,6 +501,28 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
     [vwDrpCusForContract].[RealLegalId] AS [RealLegalId]
     FROM [dbo].[vwDrpCusForContract] AS [vwDrpCusForContract]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="vwShareholders" EntityType="Self.vwShareholders" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwShareholders].[Id] AS [Id], 
+    [vwShareholders].[CustomerId] AS [CustomerId], 
+    [vwShareholders].[Name] AS [Name], 
+    [vwShareholders].[LastName] AS [LastName], 
+    [vwShareholders].[StockPercent] AS [StockPercent]
+    FROM [dbo].[vwShareholders] AS [vwShareholders]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwSignatureOwners" EntityType="Self.vwSignatureOwners" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwSignatureOwners].[Id] AS [Id], 
+    [vwSignatureOwners].[CustomerId] AS [CustomerId], 
+    [vwSignatureOwners].[Name] AS [Name], 
+    [vwSignatureOwners].[LastName] AS [LastName], 
+    [vwSignatureOwners].[NationalCode] AS [NationalCode], 
+    [vwSignatureOwners].[Position] AS [Position], 
+    [vwSignatureOwners].[OfficialNewsNo] AS [OfficialNewsNo], 
+    [vwSignatureOwners].[OfficialNewsDate] AS [OfficialNewsDate], 
+    [vwSignatureOwners].[RatingSign] AS [RatingSign]
+    FROM [dbo].[vwSignatureOwners] AS [vwSignatureOwners]</DefiningQuery>
+          </EntitySet>
           <AssociationSet Name="FK_Contact_ContactType" Association="Self.FK_Contact_ContactType">
             <End Role="ContactType" EntitySet="ContactType" />
             <End Role="Contact" EntitySet="Contact" />
@@ -492,6 +555,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
         <EntityContainer Name="BCR_CustomerEnt" annotation:LazyLoadingEnabled="true">
           <EntitySet Name="Contacts" EntityType="Model.Contact" />
           <EntitySet Name="ContactTypes" EntityType="Model.ContactType" />
+          <EntitySet Name="Customers" EntityType="Model.Customer" />
+          <EntitySet Name="CustomerRequests" EntityType="Model.CustomerRequest" />
           <EntitySet Name="CustomerTypes" EntityType="Model.CustomerType" />
           <EntitySet Name="RealLegals" EntityType="Model.RealLegal" />
           <EntitySet Name="Shareholders" EntityType="Model.Shareholder" />
@@ -499,16 +564,16 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <EntitySet Name="vwContacts" EntityType="Model.vwContact" />
           <EntitySet Name="vwContactCus" EntityType="Model.vwContactCu" />
           <EntitySet Name="vwContractCus" EntityType="Model.vwContractCu" />
+          <EntitySet Name="vwCustomers" EntityType="Model.vwCustomer" />
+          <EntitySet Name="vwCustomerRequests" EntityType="Model.vwCustomerRequest" />
           <EntitySet Name="vwDrpCusForContacts" EntityType="Model.vwDrpCusForContact" />
           <EntitySet Name="vwDrpCusForContracts" EntityType="Model.vwDrpCusForContract" />
+          <EntitySet Name="vwShareholders" EntityType="Model.vwShareholder" />
+          <EntitySet Name="vwSignatureOwners" EntityType="Model.vwSignatureOwner" />
           <AssociationSet Name="FK_Contact_ContactType" Association="Model.FK_Contact_ContactType">
             <End Role="ContactType" EntitySet="ContactTypes" />
             <End Role="Contact" EntitySet="Contacts" />
           </AssociationSet>
-          <EntitySet Name="vwCustomers" EntityType="Model.vwCustomer" />
-          <EntitySet Name="CustomerRequests" EntityType="Model.CustomerRequest" />
-          <EntitySet Name="vwCustomerRequests" EntityType="Model.vwCustomerRequest" />
-          <EntitySet Name="Customers" EntityType="Model.Customer" />
           <AssociationSet Name="FK_Contact_Customer" Association="Model.FK_Contact_Customer">
             <End Role="Customer" EntitySet="Customers" />
             <End Role="Contact" EntitySet="Contacts" />
@@ -537,7 +602,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <Property Name="ContactId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="CustomerId" Type="Int64" Nullable="false" />
           <Property Name="ContactTypeId" Type="Int32" Nullable="false" />
-          <Property Name="Address" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="Phone" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="WebSite" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
@@ -554,6 +619,68 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <Property Name="ContactTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Type" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Contacts" Relationship="Model.FK_Contact_ContactType" FromRole="ContactType" ToRole="Contact" />
+        </EntityType>
+        <EntityType Name="Customer">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+          </Key>
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RegNumber" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
+          <Property Name="EconomicCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerTypeId" Type="Int32" Nullable="false" />
+          <Property Name="RealLegalId" Type="Int32" Nullable="false" />
+          <Property Name="RegLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StabDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="MainActDescr" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IndustryAct" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="StaffNo" Type="Int32" />
+          <Property Name="CEOName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreationDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="InterestStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Contacts" Relationship="Model.FK_Contact_Customer" FromRole="Customer" ToRole="Contact" />
+          <NavigationProperty Name="CustomerType" Relationship="Model.FK_Customer_CustomerType" FromRole="Customer" ToRole="CustomerType" />
+          <NavigationProperty Name="RealLegal" Relationship="Model.FK_Customer_RealLegal" FromRole="Customer" ToRole="RealLegal" />
+          <NavigationProperty Name="Shareholders" Relationship="Model.FK_Shareholders_Customer" FromRole="Customer" ToRole="Shareholder" />
+          <NavigationProperty Name="SignatureOwners" Relationship="Model.FK_SignatureOwners_Customer" FromRole="Customer" ToRole="SignatureOwner" />
+        </EntityType>
+        <EntityType Name="CustomerRequest">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="RequestTypeId" Type="Int32" />
+          <Property Name="CreationDate" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="InterestStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MatchManagerReportToCeoDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="MatchManagerReportDescription" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="HaveInstructionTypeId" Type="Int32" />
+          <Property Name="InstructionVersion" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="InstructionDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CEOStatusTypeId" Type="Int32" />
+          <Property Name="CEOStatusDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CEODescription" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CEODecisionTypeId" Type="Int32" />
+          <Property Name="CEODecisionDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="NeedFeasability" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="RankManagerReportToCeoDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="RankManagerReportDescription" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="HaveTimeAndSourceTypeId" Type="Int32" />
+          <Property Name="CEOFeasStatusTypeId" Type="Int32" />
+          <Property Name="CEOFeasStatusDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CEOFeasDescription" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="CEOFeasDecisionTypeId" Type="Int32" />
+          <Property Name="CEOFeasDecisionDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="TotalSalary" Type="Int64" />
+          <Property Name="ProfitPercent" Type="Int32" />
+          <Property Name="OverloadPercent" Type="Int32" />
+          <Property Name="TotalCost" Type="Int64" />
+          <Property Name="RankingDeterminSugFee" Type="Int64" />
+          <Property Name="RankMonitoringSugFee" Type="Int64" />
+          <Property Name="StockRankingSugFee" Type="Int64" />
+          <Property Name="ContractSugFee" Type="Int64" />
         </EntityType>
         <EntityType Name="CustomerType">
           <Key>
@@ -576,20 +703,21 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="CustomerId" Type="Int64" />
-          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="StockPercent" Type="Int32" />
+          <Property Name="StockPercent" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Customer" Relationship="Model.FK_Shareholders_Customer" FromRole="Shareholder" ToRole="Customer" />
         </EntityType>
         <EntityType Name="SignatureOwner">
           <Key>
-            <PropertyRef Name="NationalCode" />
+            <PropertyRef Name="Id" />
           </Key>
-          <Property Name="NationalCode" Type="Int64" Nullable="false" />
-          <Property Name="CustomerId" Type="Int64" />
-          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NationalCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Position" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="OfficialNewsNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="OfficialNewsDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
@@ -631,52 +759,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <Property Name="CustomerId" Type="Int64" Nullable="false" />
           <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreationDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityType Name="vwDrpCusForContact">
-          <Key>
-            <PropertyRef Name="Name" />
-            <PropertyRef Name="CustomerId" />
-            <PropertyRef Name="EconomicCode" />
-            <PropertyRef Name="CustomerTypeId" />
-            <PropertyRef Name="RealLegalId" />
-          </Key>
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="CustomerId" Type="Int64" Nullable="false" />
-          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="RegNumber" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
-          <Property Name="EconomicCode" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="CustomerTypeId" Type="Int32" Nullable="false" />
-          <Property Name="RealLegalId" Type="Int32" Nullable="false" />
-          <Property Name="RegLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="StabDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="MainActDescr" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="IndustryAct" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="StaffNo" Type="Int32" />
-          <Property Name="CEOName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="vwDrpCusForContract">
-          <Key>
-            <PropertyRef Name="CustomerId" />
-            <PropertyRef Name="Name" />
-            <PropertyRef Name="RealLegalId" />
-          </Key>
-          <Property Name="CustomerId" Type="Int64" Nullable="false" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="RealLegalId" Type="Int32" Nullable="false" />
-        </EntityType>
-        <Association Name="FK_Contact_ContactType">
-          <End Type="Model.ContactType" Role="ContactType" Multiplicity="1" />
-          <End Type="Model.Contact" Role="Contact" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ContactType">
-              <PropertyRef Name="ContactTypeId" />
-            </Principal>
-            <Dependent Role="Contact">
-              <PropertyRef Name="ContactTypeId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <EntityType Name="vwCustomer">
           <Key>
             <PropertyRef Name="CustomerId" />
@@ -689,7 +773,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="RegNumber" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
-          <Property Name="EconomicCode" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="EconomicCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="CustomerTypeId" Type="Int32" Nullable="false" />
           <Property Name="RealLegalId" Type="Int32" Nullable="false" />
           <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
@@ -697,48 +781,13 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <Property Name="RegLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="StabDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="MainActDescr" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="IndustryAct" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IndustryAct" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="StaffNo" Type="Int32" />
           <Property Name="CEOName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="RankManagerReportToCeoDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="CEOFeasStatusTypeId" Type="Int32" />
-        </EntityType>
-        <EntityType Name="CustomerRequest">
-          <Key>
-            <PropertyRef Name="RequestId" />
-          </Key>
-          <Property Name="RequestId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="CustomerId" Type="Int64" Nullable="false" />
-          <Property Name="RequestTypeId" Type="Int32" />
-          <Property Name="CreationDate" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CreationDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="InterestStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="MatchManagerReportToCeoDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="MatchManagerReportDescription" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="CEOStatusTypeId" Type="Int32" />
-          <Property Name="CEOStatusDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="CEODescription" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="CEODecisionTypeId" Type="Int32" />
-          <Property Name="CEODecisionDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="NeedFeasability" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="RankManagerReportToCeoDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="RankManagerReportDescription" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="CEOFeasStatusTypeId" Type="Int32" />
-          <Property Name="CEOFeasStatusDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="CEOFeasDescription" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="CEOFeasDecisionTypeId" Type="Int32" />
-          <Property Name="CEOFeasDecisionDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="TotalSalary" Type="Int64" />
-          <Property Name="ProfitPercent" Type="Int32" />
-          <Property Name="OverloadPercent" Type="Int32" />
-          <Property Name="TotalCost" Type="Int64" />
-          <Property Name="RankingDeterminSugFee" Type="Int64" />
-          <Property Name="RankMonitoringSugFee" Type="Int64" />
-          <Property Name="StockRankingSugFee" Type="Int64" />
-          <Property Name="ContractSugFee" Type="Int64" />
-          <Property Name="HaveInstructionTypeId" Type="Int32" />
-          <Property Name="InstructionVersion" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="InstructionDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="HaveTimeAndSourceTypeId" Type="Int32" />
         </EntityType>
         <EntityType Name="vwCustomerRequest">
           <Key>
@@ -779,15 +828,19 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <Property Name="InstructionDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="HaveTimeAndSourceTypeId" Type="Int32" />
         </EntityType>
-        <EntityType Name="Customer">
+        <EntityType Name="vwDrpCusForContact">
           <Key>
+            <PropertyRef Name="Name" />
             <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="EconomicCode" />
+            <PropertyRef Name="CustomerTypeId" />
+            <PropertyRef Name="RealLegalId" />
           </Key>
-          <Property Name="CustomerId" Type="Int64" Nullable="false" />
           <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
           <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="RegNumber" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
-          <Property Name="EconomicCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EconomicCode" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="CustomerTypeId" Type="Int32" Nullable="false" />
           <Property Name="RealLegalId" Type="Int32" Nullable="false" />
           <Property Name="RegLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
@@ -796,14 +849,60 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <Property Name="IndustryAct" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="StaffNo" Type="Int32" />
           <Property Name="CEOName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="CreationDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="InterestStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Contacts" Relationship="Model.FK_Contact_Customer" FromRole="Customer" ToRole="Contact" />
-          <NavigationProperty Name="CustomerType" Relationship="Model.FK_Customer_CustomerType" FromRole="Customer" ToRole="CustomerType" />
-          <NavigationProperty Name="RealLegal" Relationship="Model.FK_Customer_RealLegal" FromRole="Customer" ToRole="RealLegal" />
-          <NavigationProperty Name="Shareholders" Relationship="Model.FK_Shareholders_Customer" FromRole="Customer" ToRole="Shareholder" />
-          <NavigationProperty Name="SignatureOwners" Relationship="Model.FK_SignatureOwners_Customer" FromRole="Customer" ToRole="SignatureOwner" />
         </EntityType>
+        <EntityType Name="vwDrpCusForContract">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RealLegalId" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="vwShareholder">
+          <Key>
+            <PropertyRef Name="Id" />
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="StockPercent" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StockPercent" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="vwSignatureOwner">
+          <Key>
+            <PropertyRef Name="Id" />
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="NationalCode" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NationalCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Position" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OfficialNewsNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OfficialNewsDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="RatingSign" Type="Boolean" />
+        </EntityType>
+        <Association Name="FK_Contact_ContactType">
+          <End Type="Model.ContactType" Role="ContactType" Multiplicity="1" />
+          <End Type="Model.Contact" Role="Contact" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ContactType">
+              <PropertyRef Name="ContactTypeId" />
+            </Principal>
+            <Dependent Role="Contact">
+              <PropertyRef Name="ContactTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Contact_Customer">
           <End Type="Model.Customer" Role="Customer" Multiplicity="1" />
           <End Type="Model.Contact" Role="Contact" Multiplicity="*" />
@@ -841,7 +940,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_Shareholders_Customer">
-          <End Type="Model.Customer" Role="Customer" Multiplicity="0..1" />
+          <End Type="Model.Customer" Role="Customer" Multiplicity="1" />
           <End Type="Model.Shareholder" Role="Shareholder" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Customer">
@@ -853,7 +952,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           </ReferentialConstraint>
         </Association>
         <Association Name="FK_SignatureOwners_Customer">
-          <End Type="Model.Customer" Role="Customer" Multiplicity="0..1" />
+          <End Type="Model.Customer" Role="Customer" Multiplicity="1" />
           <End Type="Model.SignatureOwner" Role="SignatureOwner" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Customer">
@@ -894,6 +993,65 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Customers">
+            <EntityTypeMapping TypeName="Model.Customer">
+              <MappingFragment StoreEntitySet="Customer">
+                <ScalarProperty Name="InterestStatus" ColumnName="InterestStatus" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="CEOName" ColumnName="CEOName" />
+                <ScalarProperty Name="StaffNo" ColumnName="StaffNo" />
+                <ScalarProperty Name="IndustryAct" ColumnName="IndustryAct" />
+                <ScalarProperty Name="MainActDescr" ColumnName="MainActDescr" />
+                <ScalarProperty Name="StabDate" ColumnName="StabDate" />
+                <ScalarProperty Name="RegLocation" ColumnName="RegLocation" />
+                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
+                <ScalarProperty Name="CustomerTypeId" ColumnName="CustomerTypeId" />
+                <ScalarProperty Name="EconomicCode" ColumnName="EconomicCode" />
+                <ScalarProperty Name="RegNumber" ColumnName="RegNumber" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerRequests">
+            <EntityTypeMapping TypeName="Model.CustomerRequest">
+              <MappingFragment StoreEntitySet="CustomerRequest">
+                <ScalarProperty Name="ContractSugFee" ColumnName="ContractSugFee" />
+                <ScalarProperty Name="StockRankingSugFee" ColumnName="StockRankingSugFee" />
+                <ScalarProperty Name="RankMonitoringSugFee" ColumnName="RankMonitoringSugFee" />
+                <ScalarProperty Name="RankingDeterminSugFee" ColumnName="RankingDeterminSugFee" />
+                <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+                <ScalarProperty Name="OverloadPercent" ColumnName="OverloadPercent" />
+                <ScalarProperty Name="ProfitPercent" ColumnName="ProfitPercent" />
+                <ScalarProperty Name="TotalSalary" ColumnName="TotalSalary" />
+                <ScalarProperty Name="CEOFeasDecisionDate" ColumnName="CEOFeasDecisionDate" />
+                <ScalarProperty Name="CEOFeasDecisionTypeId" ColumnName="CEOFeasDecisionTypeId" />
+                <ScalarProperty Name="CEOFeasDescription" ColumnName="CEOFeasDescription" />
+                <ScalarProperty Name="CEOFeasStatusDate" ColumnName="CEOFeasStatusDate" />
+                <ScalarProperty Name="CEOFeasStatusTypeId" ColumnName="CEOFeasStatusTypeId" />
+                <ScalarProperty Name="HaveTimeAndSourceTypeId" ColumnName="HaveTimeAndSourceTypeId" />
+                <ScalarProperty Name="RankManagerReportDescription" ColumnName="RankManagerReportDescription" />
+                <ScalarProperty Name="RankManagerReportToCeoDate" ColumnName="RankManagerReportToCeoDate" />
+                <ScalarProperty Name="NeedFeasability" ColumnName="NeedFeasability" />
+                <ScalarProperty Name="CEODecisionDate" ColumnName="CEODecisionDate" />
+                <ScalarProperty Name="CEODecisionTypeId" ColumnName="CEODecisionTypeId" />
+                <ScalarProperty Name="CEODescription" ColumnName="CEODescription" />
+                <ScalarProperty Name="CEOStatusDate" ColumnName="CEOStatusDate" />
+                <ScalarProperty Name="CEOStatusTypeId" ColumnName="CEOStatusTypeId" />
+                <ScalarProperty Name="InstructionDate" ColumnName="InstructionDate" />
+                <ScalarProperty Name="InstructionVersion" ColumnName="InstructionVersion" />
+                <ScalarProperty Name="HaveInstructionTypeId" ColumnName="HaveInstructionTypeId" />
+                <ScalarProperty Name="MatchManagerReportDescription" ColumnName="MatchManagerReportDescription" />
+                <ScalarProperty Name="MatchManagerReportToCeoDate" ColumnName="MatchManagerReportToCeoDate" />
+                <ScalarProperty Name="InterestStatus" ColumnName="InterestStatus" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="RequestTypeId" ColumnName="RequestTypeId" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="CustomerTypes">
             <EntityTypeMapping TypeName="Model.CustomerType">
               <MappingFragment StoreEntitySet="CustomerType">
@@ -928,10 +1086,11 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
                 <ScalarProperty Name="OfficialNewsDate" ColumnName="OfficialNewsDate" />
                 <ScalarProperty Name="OfficialNewsNo" ColumnName="OfficialNewsNo" />
                 <ScalarProperty Name="Position" ColumnName="Position" />
+                <ScalarProperty Name="NationalCode" ColumnName="NationalCode" />
                 <ScalarProperty Name="LastName" ColumnName="LastName" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
-                <ScalarProperty Name="NationalCode" ColumnName="NationalCode" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -963,35 +1122,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <EntitySetMapping Name="vwContractCus">
             <EntityTypeMapping TypeName="Model.vwContractCu">
               <MappingFragment StoreEntitySet="vwContractCus">
-                <ScalarProperty Name="LastName" ColumnName="LastName" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="vwDrpCusForContacts">
-            <EntityTypeMapping TypeName="Model.vwDrpCusForContact">
-              <MappingFragment StoreEntitySet="vwDrpCusForContact">
-                <ScalarProperty Name="CEOName" ColumnName="CEOName" />
-                <ScalarProperty Name="StaffNo" ColumnName="StaffNo" />
-                <ScalarProperty Name="IndustryAct" ColumnName="IndustryAct" />
-                <ScalarProperty Name="MainActDescr" ColumnName="MainActDescr" />
-                <ScalarProperty Name="StabDate" ColumnName="StabDate" />
-                <ScalarProperty Name="RegLocation" ColumnName="RegLocation" />
-                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
-                <ScalarProperty Name="CustomerTypeId" ColumnName="CustomerTypeId" />
-                <ScalarProperty Name="EconomicCode" ColumnName="EconomicCode" />
-                <ScalarProperty Name="RegNumber" ColumnName="RegNumber" />
-                <ScalarProperty Name="LastName" ColumnName="LastName" />
-                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="vwDrpCusForContracts">
-            <EntityTypeMapping TypeName="Model.vwDrpCusForContract">
-              <MappingFragment StoreEntitySet="vwDrpCusForContract">
-                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="LastName" ColumnName="LastName" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
@@ -1001,6 +1132,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <EntitySetMapping Name="vwCustomers">
             <EntityTypeMapping TypeName="Model.vwCustomer">
               <MappingFragment StoreEntitySet="vwCustomer">
+                <ScalarProperty Name="InterestStatus" ColumnName="InterestStatus" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="CEOFeasStatusTypeId" ColumnName="CEOFeasStatusTypeId" />
                 <ScalarProperty Name="RankManagerReportToCeoDate" ColumnName="RankManagerReportToCeoDate" />
                 <ScalarProperty Name="CEOName" ColumnName="CEOName" />
@@ -1018,44 +1151,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
                 <ScalarProperty Name="LastName" ColumnName="LastName" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="CustomerRequests">
-            <EntityTypeMapping TypeName="Model.CustomerRequest">
-              <MappingFragment StoreEntitySet="CustomerRequest">
-                <ScalarProperty Name="HaveTimeAndSourceTypeId" ColumnName="HaveTimeAndSourceTypeId" />
-                <ScalarProperty Name="InstructionDate" ColumnName="InstructionDate" />
-                <ScalarProperty Name="InstructionVersion" ColumnName="InstructionVersion" />
-                <ScalarProperty Name="HaveInstructionTypeId" ColumnName="HaveInstructionTypeId" />
-                <ScalarProperty Name="ContractSugFee" ColumnName="ContractSugFee" />
-                <ScalarProperty Name="StockRankingSugFee" ColumnName="StockRankingSugFee" />
-                <ScalarProperty Name="RankMonitoringSugFee" ColumnName="RankMonitoringSugFee" />
-                <ScalarProperty Name="RankingDeterminSugFee" ColumnName="RankingDeterminSugFee" />
-                <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
-                <ScalarProperty Name="OverloadPercent" ColumnName="OverloadPercent" />
-                <ScalarProperty Name="ProfitPercent" ColumnName="ProfitPercent" />
-                <ScalarProperty Name="TotalSalary" ColumnName="TotalSalary" />
-                <ScalarProperty Name="CEOFeasDecisionDate" ColumnName="CEOFeasDecisionDate" />
-                <ScalarProperty Name="CEOFeasDecisionTypeId" ColumnName="CEOFeasDecisionTypeId" />
-                <ScalarProperty Name="CEOFeasDescription" ColumnName="CEOFeasDescription" />
-                <ScalarProperty Name="CEOFeasStatusDate" ColumnName="CEOFeasStatusDate" />
-                <ScalarProperty Name="CEOFeasStatusTypeId" ColumnName="CEOFeasStatusTypeId" />
-                <ScalarProperty Name="RankManagerReportDescription" ColumnName="RankManagerReportDescription" />
-                <ScalarProperty Name="RankManagerReportToCeoDate" ColumnName="RankManagerReportToCeoDate" />
-                <ScalarProperty Name="NeedFeasability" ColumnName="NeedFeasability" />
-                <ScalarProperty Name="CEODecisionDate" ColumnName="CEODecisionDate" />
-                <ScalarProperty Name="CEODecisionTypeId" ColumnName="CEODecisionTypeId" />
-                <ScalarProperty Name="CEODescription" ColumnName="CEODescription" />
-                <ScalarProperty Name="CEOStatusDate" ColumnName="CEOStatusDate" />
-                <ScalarProperty Name="CEOStatusTypeId" ColumnName="CEOStatusTypeId" />
-                <ScalarProperty Name="MatchManagerReportDescription" ColumnName="MatchManagerReportDescription" />
-                <ScalarProperty Name="MatchManagerReportToCeoDate" ColumnName="MatchManagerReportToCeoDate" />
-                <ScalarProperty Name="InterestStatus" ColumnName="InterestStatus" />
-                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
-                <ScalarProperty Name="RequestTypeId" ColumnName="RequestTypeId" />
-                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
-                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1097,11 +1192,9 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Customers">
-            <EntityTypeMapping TypeName="Model.Customer">
-              <MappingFragment StoreEntitySet="Customer">
-                <ScalarProperty Name="InterestStatus" ColumnName="InterestStatus" />
-                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <EntitySetMapping Name="vwDrpCusForContacts">
+            <EntityTypeMapping TypeName="Model.vwDrpCusForContact">
+              <MappingFragment StoreEntitySet="vwDrpCusForContact">
                 <ScalarProperty Name="CEOName" ColumnName="CEOName" />
                 <ScalarProperty Name="StaffNo" ColumnName="StaffNo" />
                 <ScalarProperty Name="IndustryAct" ColumnName="IndustryAct" />
@@ -1113,8 +1206,44 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
                 <ScalarProperty Name="EconomicCode" ColumnName="EconomicCode" />
                 <ScalarProperty Name="RegNumber" ColumnName="RegNumber" />
                 <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwDrpCusForContracts">
+            <EntityTypeMapping TypeName="Model.vwDrpCusForContract">
+              <MappingFragment StoreEntitySet="vwDrpCusForContract">
+                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwShareholders">
+            <EntityTypeMapping TypeName="Model.vwShareholder">
+              <MappingFragment StoreEntitySet="vwShareholders">
+                <ScalarProperty Name="StockPercent" ColumnName="StockPercent" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwSignatureOwners">
+            <EntityTypeMapping TypeName="Model.vwSignatureOwner">
+              <MappingFragment StoreEntitySet="vwSignatureOwners">
+                <ScalarProperty Name="RatingSign" ColumnName="RatingSign" />
+                <ScalarProperty Name="OfficialNewsDate" ColumnName="OfficialNewsDate" />
+                <ScalarProperty Name="OfficialNewsNo" ColumnName="OfficialNewsNo" />
+                <ScalarProperty Name="Position" ColumnName="Position" />
+                <ScalarProperty Name="NationalCode" ColumnName="NationalCode" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

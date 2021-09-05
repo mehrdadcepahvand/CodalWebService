@@ -31,9 +31,9 @@ namespace UserWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
-        public IEnumerable<vwContact> GetByCustomerId(int id)
+        public IEnumerable<vwContact> GetByCustomerId(long id)
         {
-            var identity = (ClaimsIdentity)User.Identity;
+            //var identity = (ClaimsIdentity)User.Identity;
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
                 IEnumerable<vwContact> a = entities.vwContacts.Where(e => e.CustomerId == id).ToList();
@@ -47,10 +47,10 @@ namespace UserWebService.Controllers
         ///http://localhost:4095/api/contact/InsertContact
         public string InsertContact(List<ContactViewModel> Contact)
         {
-            if (!ModelState.IsValid)
-            {
-                return "Error in input data";
-            }
+            //if (!ModelState.IsValid)
+            //{
+            //    return "Error in input data";
+            //}
 
             string outputs = "";
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
@@ -70,7 +70,7 @@ namespace UserWebService.Controllers
 
                     entities.Contacts.Add(entity);
                     entities.SaveChanges();
-                    //Contact.First().ContactId = entity.CustomerId; //Very very very important, if this is not, each save changes will create new recored again again and again, even update a record will update it and hit save changes button after it will create a new record, This events will occur even there is no contro on duplication.
+                    //Contact.First().ContactId = entity.ContactId; //Very very very important, if this is not, each save changes will create new recored again again and again, even update a record will update it and hit save changes button after it will create a new record, This events will occur even there is no contro on duplication.
                     outputs = "Inserted";
                 }
                 catch (DbEntityValidationException ex)
@@ -79,11 +79,8 @@ namespace UserWebService.Controllers
                         outputs = "duplicate";
                     else
                         outputs = ex.InnerException.InnerException.Message;
-                }
-                //entities.tblEquipments.
-            }
-            //db.PersonalDetails.Add(personaldetails);
-            //db.SaveChanges();            
+                }                
+            }            
             return outputs;
         }
 
@@ -92,54 +89,41 @@ namespace UserWebService.Controllers
         [HttpPost]
         public string UpdateContact(List<ContactViewModel> Contact)
         {
-            if (!ModelState.IsValid)
-            {
-                return "Error in input data";
-            }
-            //Custom = Custom.Where(x => x.CustomerId == Custom.First().CustomerId).ToList();
+            //if (!ModelState.IsValid)
+            //{
+            //    return "Error in input data";
+            //}            
 
-            string outputs = "";
-            BCR_CustomerEnt ent = new BCR_CustomerEnt();
-            //var nif = Contact.First().ContactId;
-            //var a = ent.Contacts.FirstOrDefault(f => f.ContactId == nif);
-            //if (a != null)
-            //    if (a.CustomerId != Contact.First().CustomerId)
-            //        outputs = "duplicate";
-
+            string outputs = "";            
+            var nif = Contact.First().ContactId;
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                if (outputs != "duplicate")
-                    try
+                try
+                {
+                    var a = entities.Contacts.FirstOrDefault(f => f.ContactId == nif);
+                    if (a != null)
                     {
-                        var entity = new Contact();
-                        entity.ContactId = Contact.First().ContactId;
-                        entity.CustomerId = Contact.First().CustomerId;
-                        entity.Address = Contact.First().Address;
-                        entity.ContactTypeId = Contact.First().ContactTypeId;
-                        entity.Phone = Contact.First().Phone;
-                        entity.Email = Contact.First().Email;
-                        entity.WebSite = Contact.First().WebSite;
-                        entity.Represent = Contact.First().Represent;
-                        entity.RepMobileNo = Contact.First().RepMobileNo;
-                        entity.PostCode = Contact.First().PostCode;
-
-                        entities.Contacts.Attach(entity);
-                        entities.Entry(entity).State = EntityState.Modified;
-                        entities.SaveChanges();
+                        a.Address = Contact.First().Address;
+                        a.ContactTypeId = Contact.First().ContactTypeId;
+                        a.Phone = Contact.First().Phone;
+                        a.Email = Contact.First().Email;
+                        a.WebSite = Contact.First().WebSite;
+                        a.Represent = Contact.First().Represent;
+                        a.RepMobileNo = Contact.First().RepMobileNo;
+                        a.PostCode = Contact.First().PostCode;                        
+                        entities.SaveChanges();                        
                         outputs = "Updated";
                     }
-                    catch (Exception ex)
-                    {
-                        if (ex.InnerException.InnerException != null)
-                            if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
-                                outputs = "duplicate";
-                            else
-                                outputs = ex.Message;
-                    }
-                //entities.tblEquipments.
-            }
-            //db.PersonalDetails.Add(personaldetails);
-            //db.SaveChanges();            
+                }
+                catch (Exception ex)
+                {
+                    if (ex.InnerException.InnerException != null)
+                        if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                            outputs = "duplicate";
+                        else
+                            outputs = ex.Message;
+                }
+            }            
             return outputs;
         }
 

@@ -15,10 +15,10 @@ namespace UserWebService.Models
     public partial class Shareholder
     {
         public int Id { get; set; }
-        public Nullable<long> CustomerId { get; set; }
+        public long CustomerId { get; set; }
         public string Name { get; set; }
         public string LastName { get; set; }
-        public Nullable<int> StockPercent { get; set; }
+        public int StockPercent { get; set; }
     
         public virtual Customer Customer { get; set; }
     }

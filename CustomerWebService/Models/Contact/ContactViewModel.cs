@@ -3,7 +3,7 @@
     public class ContactViewModel
     {
         public int ContactId { get; set; }
-        public int CustomerId { get; set; }
+        public long CustomerId { get; set; }
         public int ContactTypeId { get; set; }
         public string Address { get; set; }
         public string Phone { get; set; }

@@ -43,6 +43,34 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        //Example: http://localhost:4095/api/customer/getShareHolders
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwShareholder> getShareHolders(string Id)
+        {
+            Int64 cusId = Convert.ToInt64(Id.Split(',')[0]);                        
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwShareholders.Where(x => x.CustomerId == cusId).ToList();
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/getSignatureOwners
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwSignatureOwner> getSignatureOwners(string Id)
+        {
+            Int64 cusId = Convert.ToInt64(Id.Split(',')[0]);
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwSignatureOwners.Where(x => x.CustomerId == cusId).ToList();
+                return a;
+            }
+        }
+
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
@@ -164,7 +192,7 @@ namespace CustomerWebService.Controllers
 
                     entities.Customers.Add(entity);
                     entities.SaveChanges();
-                    //Custom.First().CustomerId = (int)entity.CustomerId; //Very very very important, if this is not, each save changes will create new recored again again and again, even update a record will update it and hit save changes button after it will create a new record, This events will occur even there is no contro on duplication.
+                    //Custom.First().CustomerId = (long)entity.CustomerId; //Very very very important, if this is not, each save changes will create new recored again again and again, even update a record will update it and hit save changes button after it will create a new record, This events will occur even there is no contro on duplication.
                     outputs = "Inserted";
                 }
                 catch (DbEntityValidationException ex)
@@ -192,52 +220,47 @@ namespace CustomerWebService.Controllers
             //}
             //Custom = Custom.Where(x => x.CustomerId == Custom.First().CustomerId).ToList();
             
-            string outputs = "";
-            BCR_CustomerEnt ent = new BCR_CustomerEnt();
+            string outputs = "";            
             var nif = Custom.First().CustomerId;
-            var a = ent.Customers.FirstOrDefault(f => f.CustomerId == nif);
-            if (a != null)
-                if (a.CustomerId != Custom.First().CustomerId)
-                    outputs = "duplicate";
-
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
-            {                
-                if (outputs != "duplicate")
-                    try
+            {
+                try
+                {
+                    var entity = entities.Customers.FirstOrDefault(f => f.CustomerId == nif);
+                    if (entity != null)
                     {
-                        var entity = new Customer();
-                        entity.CustomerId = Custom.First().CustomerId;
-                        entity.Name = Custom.First().Name;
-                        entity.LastName = Custom.First().LastName;
-                        entity.RegNumber = Custom.First().RegNumber;
-                        entity.EconomicCode = Custom.First().EconomicCode;
-                        entity.CustomerTypeId = Custom.First().CustomerTypeId;
-                        entity.RealLegalId = Custom.First().RealLegalId;
-                        entity.RegLocation = Custom.First().RegLocation;
-                        entity.StabDate = Custom.First().StabDate;
-                        entity.StaffNo = Custom.First().StaffNo;
-                        entity.CEOName = Custom.First().CEOName;
-                        entity.MainActDescr = Custom.First().MainActDescr;
-                        entity.IndustryAct = Custom.First().IndustryAct;
-                        //entity.InterestStatus = (Custom.First().InterestStatus == null | Custom.First().InterestStatus == "" | Custom.First().InterestStatus == "-") ? "-" : Custom.First().InterestStatus;
-
-                        entities.Customers.Attach(entity);
-                        entities.Entry(entity).State = EntityState.Modified;
-                        entities.SaveChanges();
-                        outputs = "Updated";
+                        if (entity.CustomerId != Custom.First().CustomerId)
+                            outputs = "duplicate";
+                        else
+                        {
+                            entity.Name = Custom.First().Name;
+                            entity.LastName = Custom.First().LastName;
+                            entity.RegNumber = Custom.First().RegNumber;
+                            entity.EconomicCode = Custom.First().EconomicCode;
+                            entity.CustomerTypeId = Custom.First().CustomerTypeId;
+                            entity.RealLegalId = Custom.First().RealLegalId;
+                            entity.RegLocation = Custom.First().RegLocation;
+                            entity.StabDate = Custom.First().StabDate;
+                            entity.StaffNo = Custom.First().StaffNo;
+                            entity.CEOName = Custom.First().CEOName;
+                            entity.MainActDescr = Custom.First().MainActDescr;
+                            entity.IndustryAct = Custom.First().IndustryAct;
+                            entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            entities.SaveChanges();
+                            outputs = "Updated";
+                        }
                     }
-                    catch (Exception ex)
-                    {
-                        if (ex.InnerException.InnerException != null)
-                            if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
-                                outputs = "duplicate";
-                            else
-                                outputs = ex.Message;
-                    }
-                //entities.tblEquipments.
-            }
-            //db.PersonalDetails.Add(personaldetails);
-            //db.SaveChanges();            
+                }
+                catch (Exception ex)
+                {
+                    if (ex.InnerException.InnerException != null)
+                        if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                            outputs = "duplicate";
+                        else
+                            outputs = ex.Message;
+                }
+                
+            }            
             return outputs;
         }
 
@@ -354,6 +377,8 @@ namespace CustomerWebService.Controllers
             string status = id[2];
             string dscr = id[3];
             int source = Convert.ToInt32(id[4]);
+            string insVer = id[5];
+            string insDate = id[6];
             string output = "";
             try
             {
@@ -369,6 +394,9 @@ namespace CustomerWebService.Controllers
                             entity.InterestStatus = status;
                             entity.MatchManagerReportToCeoDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                             entity.MatchManagerReportDescription = dscr;
+                            entity.HaveInstructionTypeId = source;
+                            entity.InstructionVersion = insVer;
+                            entity.InstructionDate = insDate;
                         }
                         else if (sendByWho == "CEO")
                         {
@@ -387,19 +415,25 @@ namespace CustomerWebService.Controllers
                         {
                             int ceoStatus = Convert.ToInt32(id[4]);
                             int ceoDecision = Convert.ToInt32(id[5]);
-                            entity.CEOFeasStatusDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            if (string.IsNullOrEmpty(id[14]))
+                                entity.CEOFeasStatusDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            else
+                                entity.CEOFeasStatusDate = id[14];
                             entity.CEOFeasDescription = dscr;
                             entity.CEOFeasStatusTypeId = ceoStatus;
                             entity.CEOFeasDecisionTypeId = ceoDecision;
-                            entity.CEOFeasDecisionDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
-                            entity.TotalSalary = Convert.ToInt64(id[6]);
-                            entity.ProfitPercent = Convert.ToInt32(id[7]);
-                            entity.OverloadPercent = Convert.ToInt32(id[8]);
-                            entity.TotalCost = Convert.ToInt64(id[9]);
-                            entity.RankingDeterminSugFee = Convert.ToInt64(id[10]);
-                            entity.RankMonitoringSugFee = Convert.ToInt64(id[11]);
-                            entity.StockRankingSugFee = Convert.ToInt64(id[12]);
-                            entity.ContractSugFee = Convert.ToInt64(id[13]);
+                            if (string.IsNullOrEmpty(id[15]))
+                                entity.CEOFeasDecisionDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            else
+                                entity.CEOFeasDecisionDate = id[15];
+                            entity.TotalSalary = (id[6]=="") ? 0: Convert.ToInt64(id[6]);
+                            entity.ProfitPercent = (id[7] == "") ? 0 : Convert.ToInt32(id[7]);
+                            entity.OverloadPercent = (id[8] == "") ? 0 : Convert.ToInt32(id[8]);
+                            entity.TotalCost = (id[9] == "") ? 0 : Convert.ToInt64(id[9]);
+                            entity.RankingDeterminSugFee = (id[10] == "") ? 0 : Convert.ToInt64(id[10]);
+                            entity.RankMonitoringSugFee = (id[11] == "") ? 0 : Convert.ToInt64(id[11]);
+                            entity.StockRankingSugFee = (id[12] == "") ? 0 : Convert.ToInt64(id[12]);
+                            entity.ContractSugFee = (id[13] == "") ? 0 : Convert.ToInt64(id[13]);
                         }
                         entities.SaveChanges();
                         output = "Updated";

@@ -14,10 +14,11 @@ namespace UserWebService.Models
     
     public partial class SignatureOwner
     {
-        public long NationalCode { get; set; }
-        public Nullable<long> CustomerId { get; set; }
+        public int Id { get; set; }
+        public long CustomerId { get; set; }
         public string Name { get; set; }
         public string LastName { get; set; }
+        public string NationalCode { get; set; }
         public string Position { get; set; }
         public string OfficialNewsNo { get; set; }
         public string OfficialNewsDate { get; set; }
