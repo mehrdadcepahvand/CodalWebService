@@ -415,17 +415,29 @@ namespace CustomerWebService.Controllers
                         {
                             int ceoStatus = Convert.ToInt32(id[4]);
                             int ceoDecision = Convert.ToInt32(id[5]);
-                            if (string.IsNullOrEmpty(id[14]))
-                                entity.CEOFeasStatusDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
-                            else
-                                entity.CEOFeasStatusDate = id[14];
+                            if (ceoStatus != 0)
+                            {
+                                if (string.IsNullOrEmpty(id[14]))
+                                {
+                                    if (id[4] != "")
+                                        entity.CEOFeasStatusDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                                }
+                                else
+                                    entity.CEOFeasStatusDate = id[14];
+                            }
                             entity.CEOFeasDescription = dscr;
                             entity.CEOFeasStatusTypeId = ceoStatus;
                             entity.CEOFeasDecisionTypeId = ceoDecision;
-                            if (string.IsNullOrEmpty(id[15]))
-                                entity.CEOFeasDecisionDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
-                            else
-                                entity.CEOFeasDecisionDate = id[15];
+                            if (ceoDecision != 0)
+                            {
+                                if (string.IsNullOrEmpty(id[15]))
+                                {
+                                    if (id[5] != "")
+                                        entity.CEOFeasDecisionDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                                }
+                                else
+                                    entity.CEOFeasDecisionDate = id[15];
+                            }
                             entity.TotalSalary = (id[6]=="") ? 0: Convert.ToInt64(id[6]);
                             entity.ProfitPercent = (id[7] == "") ? 0 : Convert.ToInt32(id[7]);
                             entity.OverloadPercent = (id[8] == "") ? 0 : Convert.ToInt32(id[8]);
