@@ -19,6 +19,7 @@ namespace UserWebService.Models
         public string Name { get; set; }
         public string LastName { get; set; }
         public int StockPercent { get; set; }
+        public Nullable<long> NationalCode { get; set; }
     
         public virtual Customer Customer { get; set; }
     }

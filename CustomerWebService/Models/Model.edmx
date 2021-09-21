@@ -46,6 +46,7 @@
           <Property Name="CEOName" Type="nvarchar" MaxLength="50" />
           <Property Name="CreationDate" Type="nvarchar" MaxLength="10" />
           <Property Name="InterestStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="IndustryTypeId" Type="int" />
         </EntityType>
         <EntityType Name="CustomerRequest">
           <Key>
@@ -91,6 +92,13 @@
           <Property Name="CustomerTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <EntityType Name="IndustryType">
+          <Key>
+            <PropertyRef Name="IndustryTypeId" />
+          </Key>
+          <Property Name="IndustryTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Industry" Type="nvarchar" MaxLength="500" />
+        </EntityType>
         <EntityType Name="RealLegal">
           <Key>
             <PropertyRef Name="RealLegalId" />
@@ -107,6 +115,7 @@
           <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="LastName" Type="nvarchar" MaxLength="50" />
           <Property Name="StockPercent" Type="int" Nullable="false" />
+          <Property Name="NationalCode" Type="bigint" />
         </EntityType>
         <EntityType Name="SignatureOwners">
           <Key>
@@ -194,6 +203,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomer' does not have a prima
           <Property Name="CEOFeasStatusTypeId" Type="int" />
           <Property Name="CreationDate" Type="nvarchar" MaxLength="10" />
           <Property Name="InterestStatus" Type="nvarchar" MaxLength="50" />
+          <Property Name="Industry" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -250,13 +260,13 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContact' does not have
           <Property Name="CustomerId" Type="bigint" Nullable="false" />
           <Property Name="LastName" Type="nvarchar" MaxLength="50" />
           <Property Name="RegNumber" Type="nvarchar" MaxLength="6" />
-          <Property Name="EconomicCode" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="EconomicCode" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="CustomerTypeId" Type="int" Nullable="false" />
           <Property Name="RealLegalId" Type="int" Nullable="false" />
           <Property Name="RegLocation" Type="nvarchar" MaxLength="50" />
           <Property Name="StabDate" Type="nvarchar" MaxLength="10" />
           <Property Name="MainActDescr" Type="nvarchar" MaxLength="250" />
-          <Property Name="IndustryAct" Type="nvarchar" MaxLength="50" />
+          <Property Name="IndustryAct" Type="nvarchar" MaxLength="250" />
           <Property Name="StaffNo" Type="int" />
           <Property Name="CEOName" Type="nvarchar" MaxLength="50" />
         </EntityType>
@@ -272,6 +282,15 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not hav
           <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
           <Property Name="LastName" Type="nvarchar" MaxLength="50" />
           <Property Name="RealLegalId" Type="int" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwIndustry' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwIndustry">
+          <Key>
+            <PropertyRef Name="IndustryTypeId" />
+          </Key>
+          <Property Name="IndustryTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Industry" Type="nvarchar" MaxLength="500" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwShareholders' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -343,6 +362,18 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Customer_IndustryType">
+          <End Role="IndustryType" Type="Self.IndustryType" Multiplicity="0..1" />
+          <End Role="Customer" Type="Self.Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IndustryType">
+              <PropertyRef Name="IndustryTypeId" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="IndustryTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Customer_RealLegal">
           <End Role="RealLegal" Type="Self.RealLegal" Multiplicity="1" />
           <End Role="Customer" Type="Self.Customer" Multiplicity="*" />
@@ -385,6 +416,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerRequest" EntityType="Self.CustomerRequest" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerType" EntityType="Self.CustomerType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="IndustryType" EntityType="Self.IndustryType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="RealLegal" EntityType="Self.RealLegal" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Shareholders" EntityType="Self.Shareholders" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SignatureOwners" EntityType="Self.SignatureOwners" Schema="dbo" store:Type="Tables" />
@@ -437,7 +469,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomer].[RankManagerReportToCeoDate] AS [RankManagerReportToCeoDate], 
     [vwCustomer].[CEOFeasStatusTypeId] AS [CEOFeasStatusTypeId], 
     [vwCustomer].[CreationDate] AS [CreationDate], 
-    [vwCustomer].[InterestStatus] AS [InterestStatus]
+    [vwCustomer].[InterestStatus] AS [InterestStatus], 
+    [vwCustomer].[Industry] AS [Industry]
     FROM [dbo].[vwCustomer] AS [vwCustomer]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwCustomerRequest" EntityType="Self.vwCustomerRequest" store:Type="Views" store:Schema="dbo">
@@ -501,6 +534,12 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwDrpCusForContract].[RealLegalId] AS [RealLegalId]
     FROM [dbo].[vwDrpCusForContract] AS [vwDrpCusForContract]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="vwIndustry" EntityType="Self.vwIndustry" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwIndustry].[IndustryTypeId] AS [IndustryTypeId], 
+    [vwIndustry].[Industry] AS [Industry]
+    FROM [dbo].[vwIndustry] AS [vwIndustry]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="vwShareholders" EntityType="Self.vwShareholders" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [vwShareholders].[Id] AS [Id], 
@@ -535,6 +574,10 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <End Role="CustomerType" EntitySet="CustomerType" />
             <End Role="Customer" EntitySet="Customer" />
           </AssociationSet>
+          <AssociationSet Name="FK_Customer_IndustryType" Association="Self.FK_Customer_IndustryType">
+            <End Role="IndustryType" EntitySet="IndustryType" />
+            <End Role="Customer" EntitySet="Customer" />
+          </AssociationSet>
           <AssociationSet Name="FK_Customer_RealLegal" Association="Self.FK_Customer_RealLegal">
             <End Role="RealLegal" EntitySet="RealLegal" />
             <End Role="Customer" EntitySet="Customer" />
@@ -558,6 +601,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="Customers" EntityType="Model.Customer" />
           <EntitySet Name="CustomerRequests" EntityType="Model.CustomerRequest" />
           <EntitySet Name="CustomerTypes" EntityType="Model.CustomerType" />
+          <EntitySet Name="IndustryTypes" EntityType="Model.IndustryType" />
           <EntitySet Name="RealLegals" EntityType="Model.RealLegal" />
           <EntitySet Name="Shareholders" EntityType="Model.Shareholder" />
           <EntitySet Name="SignatureOwners" EntityType="Model.SignatureOwner" />
@@ -582,6 +626,10 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <End Role="CustomerType" EntitySet="CustomerTypes" />
             <End Role="Customer" EntitySet="Customers" />
           </AssociationSet>
+          <AssociationSet Name="FK_Customer_IndustryType" Association="Model.FK_Customer_IndustryType">
+            <End Role="IndustryType" EntitySet="IndustryTypes" />
+            <End Role="Customer" EntitySet="Customers" />
+          </AssociationSet>
           <AssociationSet Name="FK_Customer_RealLegal" Association="Model.FK_Customer_RealLegal">
             <End Role="RealLegal" EntitySet="RealLegals" />
             <End Role="Customer" EntitySet="Customers" />
@@ -594,6 +642,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <End Role="Customer" EntitySet="Customers" />
             <End Role="SignatureOwner" EntitySet="SignatureOwners" />
           </AssociationSet>
+          <EntitySet Name="vwIndustries" EntityType="Model.vwIndustry" />
         </EntityContainer>
         <EntityType Name="Contact">
           <Key>
@@ -639,8 +688,10 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="CEOName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="CreationDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="InterestStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IndustryTypeId" Type="Int32" />
           <NavigationProperty Name="Contacts" Relationship="Model.FK_Contact_Customer" FromRole="Customer" ToRole="Contact" />
           <NavigationProperty Name="CustomerType" Relationship="Model.FK_Customer_CustomerType" FromRole="Customer" ToRole="CustomerType" />
+          <NavigationProperty Name="IndustryType" Relationship="Model.FK_Customer_IndustryType" FromRole="Customer" ToRole="IndustryType" />
           <NavigationProperty Name="RealLegal" Relationship="Model.FK_Customer_RealLegal" FromRole="Customer" ToRole="RealLegal" />
           <NavigationProperty Name="Shareholders" Relationship="Model.FK_Shareholders_Customer" FromRole="Customer" ToRole="Shareholder" />
           <NavigationProperty Name="SignatureOwners" Relationship="Model.FK_SignatureOwners_Customer" FromRole="Customer" ToRole="SignatureOwner" />
@@ -690,6 +741,14 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="Type" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Customers" Relationship="Model.FK_Customer_CustomerType" FromRole="CustomerType" ToRole="Customer" />
         </EntityType>
+        <EntityType Name="IndustryType">
+          <Key>
+            <PropertyRef Name="IndustryTypeId" />
+          </Key>
+          <Property Name="IndustryTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Industry" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Customers" Relationship="Model.FK_Customer_IndustryType" FromRole="IndustryType" ToRole="Customer" />
+        </EntityType>
         <EntityType Name="RealLegal">
           <Key>
             <PropertyRef Name="RealLegalId" />
@@ -707,6 +766,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="StockPercent" Type="Int32" Nullable="false" />
+          <Property Name="NationalCode" Type="Int64" />
           <NavigationProperty Name="Customer" Relationship="Model.FK_Shareholders_Customer" FromRole="Shareholder" ToRole="Customer" />
         </EntityType>
         <EntityType Name="SignatureOwner">
@@ -788,6 +848,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="CEOFeasStatusTypeId" Type="Int32" />
           <Property Name="CreationDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="InterestStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Industry" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="vwCustomerRequest">
           <Key>
@@ -840,13 +901,13 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="CustomerId" Type="Int64" Nullable="false" />
           <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="RegNumber" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
-          <Property Name="EconomicCode" Type="String" Nullable="false" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="EconomicCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="CustomerTypeId" Type="Int32" Nullable="false" />
           <Property Name="RealLegalId" Type="Int32" Nullable="false" />
           <Property Name="RegLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="StabDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="MainActDescr" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="IndustryAct" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IndustryAct" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="StaffNo" Type="Int32" />
           <Property Name="CEOName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
@@ -927,6 +988,18 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Customer_IndustryType">
+          <End Type="Model.IndustryType" Role="IndustryType" Multiplicity="0..1" />
+          <End Type="Model.Customer" Role="Customer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="IndustryType">
+              <PropertyRef Name="IndustryTypeId" />
+            </Principal>
+            <Dependent Role="Customer">
+              <PropertyRef Name="IndustryTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Customer_RealLegal">
           <End Type="Model.RealLegal" Role="RealLegal" Multiplicity="1" />
           <End Type="Model.Customer" Role="Customer" Multiplicity="*" />
@@ -963,6 +1036,13 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="vwIndustry">
+          <Key>
+            <PropertyRef Name="IndustryTypeId" />
+          </Key>
+          <Property Name="IndustryTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Industry" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -996,6 +1076,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="Customers">
             <EntityTypeMapping TypeName="Model.Customer">
               <MappingFragment StoreEntitySet="Customer">
+                <ScalarProperty Name="IndustryTypeId" ColumnName="IndustryTypeId" />
                 <ScalarProperty Name="InterestStatus" ColumnName="InterestStatus" />
                 <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="CEOName" ColumnName="CEOName" />
@@ -1060,6 +1141,14 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="IndustryTypes">
+            <EntityTypeMapping TypeName="Model.IndustryType">
+              <MappingFragment StoreEntitySet="IndustryType">
+                <ScalarProperty Name="Industry" ColumnName="Industry" />
+                <ScalarProperty Name="IndustryTypeId" ColumnName="IndustryTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="RealLegals">
             <EntityTypeMapping TypeName="Model.RealLegal">
               <MappingFragment StoreEntitySet="RealLegal">
@@ -1071,6 +1160,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="Shareholders">
             <EntityTypeMapping TypeName="Model.Shareholder">
               <MappingFragment StoreEntitySet="Shareholders">
+                <ScalarProperty Name="NationalCode" ColumnName="NationalCode" />
                 <ScalarProperty Name="StockPercent" ColumnName="StockPercent" />
                 <ScalarProperty Name="LastName" ColumnName="LastName" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -1132,6 +1222,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwCustomers">
             <EntityTypeMapping TypeName="Model.vwCustomer">
               <MappingFragment StoreEntitySet="vwCustomer">
+                <ScalarProperty Name="Industry" ColumnName="Industry" />
                 <ScalarProperty Name="InterestStatus" ColumnName="InterestStatus" />
                 <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="CEOFeasStatusTypeId" ColumnName="CEOFeasStatusTypeId" />
@@ -1244,6 +1335,14 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwIndustries">
+            <EntityTypeMapping TypeName="Model.vwIndustry">
+              <MappingFragment StoreEntitySet="vwIndustry">
+                <ScalarProperty Name="Industry" ColumnName="Industry" />
+                <ScalarProperty Name="IndustryTypeId" ColumnName="IndustryTypeId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

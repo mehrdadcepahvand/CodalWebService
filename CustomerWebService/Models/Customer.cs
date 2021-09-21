@@ -37,10 +37,12 @@ namespace UserWebService.Models
         public string CEOName { get; set; }
         public string CreationDate { get; set; }
         public string InterestStatus { get; set; }
+        public Nullable<int> IndustryTypeId { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Contact> Contacts { get; set; }
         public virtual CustomerType CustomerType { get; set; }
+        public virtual IndustryType IndustryType { get; set; }
         public virtual RealLegal RealLegal { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Shareholder> Shareholders { get; set; }

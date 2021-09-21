@@ -27,6 +27,20 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        //Example: http://localhost:4095/api/customer/GetIndustry
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwIndustry> GetIndustry()
+        {
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwIndustries.ToList().OrderBy(o => o.Industry);
+                return a;
+            }
+        }
+
         //Example: http://localhost:4095/api/customer/getCustomerRequest
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]

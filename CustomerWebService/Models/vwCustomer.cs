@@ -33,5 +33,6 @@ namespace UserWebService.Models
         public Nullable<int> CEOFeasStatusTypeId { get; set; }
         public string CreationDate { get; set; }
         public string InterestStatus { get; set; }
+        public string Industry { get; set; }
     }
 }
