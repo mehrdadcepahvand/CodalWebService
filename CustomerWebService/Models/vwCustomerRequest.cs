@@ -46,5 +46,19 @@ namespace UserWebService.Models
         public string InstructionVersion { get; set; }
         public string InstructionDate { get; set; }
         public Nullable<int> HaveTimeAndSourceTypeId { get; set; }
+        public Nullable<int> RequestSubjectId { get; set; }
+        public Nullable<int> StaffNoForRequest { get; set; }
+        public Nullable<long> TurnOverForRequest { get; set; }
+        public string ApplicantName { get; set; }
+        public string ApplicantMobile { get; set; }
+        public string ExternalUserId { get; set; }
+        public string Name { get; set; }
+        public string LastName { get; set; }
+        public string Subject { get; set; }
+        public string Type { get; set; }
+        public string RequestStatus { get; set; }
+        public string RequestStatusDate { get; set; }
+        public string RequestStatusBy { get; set; }
+        public string RequestStatusComment { get; set; }
     }
 }

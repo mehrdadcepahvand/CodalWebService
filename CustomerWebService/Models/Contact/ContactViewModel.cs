@@ -3,6 +3,7 @@
     public class ContactViewModel
     {
         public int ContactId { get; set; }
+        public int RequestId { get; set; }
         public long CustomerId { get; set; }
         public int ContactTypeId { get; set; }
         public string Address { get; set; }
@@ -11,6 +12,7 @@
         public string Email { get; set; }
         public string Represent { get; set; }
         public string RepMobileNo { get; set; }
+        public string RepPhone { get; set; }        
         public string PostCode { get; set; }
     }
 }

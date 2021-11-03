@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Data.Entity.Validation;
+using System.Globalization;
 using System.Linq;
 using System.Security.Claims;
 using System.Web.Http;
@@ -31,15 +32,103 @@ namespace UserWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
-        public IEnumerable<vwContact> GetByCustomerId(long id)
+        public IEnumerable<vwContact> GetByCustomerId(string id)
         {
-            //var identity = (ClaimsIdentity)User.Identity;
+            var cus_id = id;
+            //var req_id = "";
+            
+            //if (id.Contains('_'))
+            //{
+            //    cus_id = id.Split('_')[0];
+            //    req_id = id.Split('_')[1];
+            //}
+            Int64 cusId = Convert.ToInt64(cus_id);
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                IEnumerable<vwContact> a = entities.vwContacts.Where(e => e.CustomerId == id).ToList();
+
+                //List<vwContact> a = entities.vwContacts.Where(e => e.RequestId == cusId).ToList();
+                //if (a.Count == 0)
+                //{
+                    //cusId = Convert.ToInt64(cus_id);
+                   var a = entities.vwContacts.Where(e => e.CustomerId == cusId).ToList();
+                //}
                 return a;
             }
         }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        ///http://localhost:4095/api/contact/CreateShareHolder
+        public string CreateShareHolder(List<Shareholder> Share)
+        {
+            string outputs = "";
+            foreach (var item in Share)
+                using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+                {
+                    try
+                    {
+                        var entity = new Shareholder();
+                        entity.RequestId = item.RequestId;
+                        entity.CustomerId = item.CustomerId;
+                        entity.Name = item.Name;
+                        entity.LastName = item.LastName;
+                        entity.NationalCode = item.NationalCode;
+                        entity.StockPercent = item.StockPercent;
+
+                        entities.Shareholders.Add(entity);
+                        entities.SaveChanges();
+                        outputs += "Inserted_";
+                    }
+                    catch (DbEntityValidationException ex)
+                    {
+                        if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                            outputs += "duplicate _";
+                        else
+                            outputs += ex.InnerException.InnerException.Message + "_";
+                    }
+                }
+            return outputs;
+        }
+
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        ///http://localhost:4095/api/contact/CreateSignOwner
+        public string CreateSignOwner(List<SignatureOwner> Sign)
+        {
+            string outputs = "";
+            foreach (var item in Sign)
+                using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+                {
+                    try
+                    {
+                        var entity = new SignatureOwner();
+                        entity.RequestId = item.RequestId;
+                        entity.CustomerId = item.CustomerId;
+                        entity.Name = item.Name;
+                        entity.LastName = item.LastName;
+                        entity.NationalCode = item.NationalCode;
+                        entity.Position = item.Position;
+                        entity.OfficialNewsDate = (item.OfficialNewsDate != null) ? ((!item.OfficialNewsDate.Contains("/")) ? new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(Convert.ToDouble(item.OfficialNewsDate)).ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR")) : item.OfficialNewsDate) : null;
+                        entity.OfficialNewsNo = item.OfficialNewsNo;
+
+                        entities.SignatureOwners.Add(entity);
+                        entities.SaveChanges();                        
+                        outputs += "Inserted_";
+                    }
+                    catch (DbEntityValidationException ex)
+                    {
+                        if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                            outputs += "duplicate _";
+                        else
+                            outputs += ex.InnerException.InnerException.Message + "_";
+                    }
+                }
+            return outputs;
+        }
+
 
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
@@ -58,6 +147,7 @@ namespace UserWebService.Controllers
                 try
                 {
                     var entity = new Contact();
+                    entity.RequestId = Contact.First().RequestId;
                     entity.CustomerId = Contact.First().CustomerId;
                     entity.ContactTypeId = Contact.First().ContactTypeId;
                     entity.Address = Contact.First().Address;
@@ -66,6 +156,7 @@ namespace UserWebService.Controllers
                     entity.Email = Contact.First().Email;
                     entity.Represent = Contact.First().Represent;
                     entity.RepMobileNo = Contact.First().RepMobileNo;
+                    entity.RepPhone = Contact.First().RepPhone;
                     entity.PostCode = Contact.First().PostCode;
 
                     entities.Contacts.Add(entity);
@@ -110,7 +201,8 @@ namespace UserWebService.Controllers
                         a.WebSite = Contact.First().WebSite;
                         a.Represent = Contact.First().Represent;
                         a.RepMobileNo = Contact.First().RepMobileNo;
-                        a.PostCode = Contact.First().PostCode;                        
+                        a.PostCode = Contact.First().PostCode;
+                        a.RepPhone = Contact.First().RepPhone;
                         entities.SaveChanges();                        
                         outputs = "Updated";
                     }

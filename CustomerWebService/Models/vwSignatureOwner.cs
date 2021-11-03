@@ -23,5 +23,6 @@ namespace UserWebService.Models
         public string OfficialNewsNo { get; set; }
         public string OfficialNewsDate { get; set; }
         public Nullable<bool> RatingSign { get; set; }
+        public Nullable<int> RequestId { get; set; }
     }
 }

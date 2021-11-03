@@ -18,7 +18,6 @@ namespace UserWebService.Models
         public string Name { get; set; }
         public string LastName { get; set; }
         public string RegNumber { get; set; }
-        public string EconomicCode { get; set; }
         public int CustomerTypeId { get; set; }
         public int RealLegalId { get; set; }
         public string Type { get; set; }
@@ -34,5 +33,9 @@ namespace UserWebService.Models
         public string CreationDate { get; set; }
         public string InterestStatus { get; set; }
         public string Industry { get; set; }
+        public Nullable<int> IndustryTypeId { get; set; }
+        public string ExternalUserId { get; set; }
+        public string BirthDate { get; set; }
+        public string EconomicCode { get; set; }
     }
 }

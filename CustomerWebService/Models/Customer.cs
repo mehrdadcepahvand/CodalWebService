@@ -18,8 +18,7 @@ namespace UserWebService.Models
         public Customer()
         {
             this.Contacts = new HashSet<Contact>();
-            this.Shareholders = new HashSet<Shareholder>();
-            this.SignatureOwners = new HashSet<SignatureOwner>();
+            this.CustomerRequests = new HashSet<CustomerRequest>();
         }
     
         public long CustomerId { get; set; }
@@ -38,6 +37,8 @@ namespace UserWebService.Models
         public string CreationDate { get; set; }
         public string InterestStatus { get; set; }
         public Nullable<int> IndustryTypeId { get; set; }
+        public string ExternalUserId { get; set; }
+        public string BirthDate { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Contact> Contacts { get; set; }
@@ -45,8 +46,6 @@ namespace UserWebService.Models
         public virtual IndustryType IndustryType { get; set; }
         public virtual RealLegal RealLegal { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Shareholder> Shareholders { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<SignatureOwner> SignatureOwners { get; set; }
+        public virtual ICollection<CustomerRequest> CustomerRequests { get; set; }
     }
 }

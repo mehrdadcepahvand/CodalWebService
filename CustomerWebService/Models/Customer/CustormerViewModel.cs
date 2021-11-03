@@ -17,5 +17,8 @@
         public int StaffNo { get; set; }
         public string CEOName { get; set; }
         public string InterestStatus { get; set; }
+        public string ExternalUserId { get; set; }
+        public string BirthDate { get; set; }
+        public int? IndustryTypeId { get; set; }
     }
 }

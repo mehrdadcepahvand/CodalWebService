@@ -24,5 +24,6 @@ namespace UserWebService.Models
         public string Represent { get; set; }
         public string RepMobileNo { get; set; }
         public string PostCode { get; set; }
+        public Nullable<int> RequestId { get; set; }
     }
 }

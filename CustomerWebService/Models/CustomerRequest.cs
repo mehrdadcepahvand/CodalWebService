@@ -14,6 +14,13 @@ namespace UserWebService.Models
     
     public partial class CustomerRequest
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public CustomerRequest()
+        {
+            this.Shareholders = new HashSet<Shareholder>();
+            this.SignatureOwners = new HashSet<SignatureOwner>();
+        }
+    
         public int RequestId { get; set; }
         public long CustomerId { get; set; }
         public Nullable<int> RequestTypeId { get; set; }
@@ -46,5 +53,20 @@ namespace UserWebService.Models
         public Nullable<long> RankMonitoringSugFee { get; set; }
         public Nullable<long> StockRankingSugFee { get; set; }
         public Nullable<long> ContractSugFee { get; set; }
+        public Nullable<int> RequestSubjectId { get; set; }
+        public Nullable<int> StaffNoForRequest { get; set; }
+        public Nullable<long> TurnOverForRequest { get; set; }
+        public string ApplicantName { get; set; }
+        public string ApplicantMobile { get; set; }
+        public string RequestStatus { get; set; }
+        public string RequestStatusDate { get; set; }
+        public string RequestStatusBy { get; set; }
+        public string RequestStatusComment { get; set; }
+    
+        public virtual Customer Customer { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Shareholder> Shareholders { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<SignatureOwner> SignatureOwners { get; set; }
     }
 }

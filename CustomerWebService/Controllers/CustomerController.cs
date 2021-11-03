@@ -27,6 +27,34 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        //Example: http://localhost:4095/api/customer/GetByCustomerId
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomer> GetByCustomerId(string Id)
+        {
+            long cusId = Convert.ToInt64(Id);
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomers.Where(x=>x.CustomerId==cusId).ToList();
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/GetByExterUser
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustom> GetByExterUser(string Id)
+        {
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustoms.Where(x=>x.ExternalUserId==Id).ToList().OrderBy(o => o.CreationDate);
+                return a;
+            }
+        }
+
         //Example: http://localhost:4095/api/customer/GetIndustry
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
@@ -57,16 +85,74 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        //Example: http://localhost:4095/api/customer/getCustomerRequestAll
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerRequest> getCustomerRequestAll()
+        {            
+            //var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomerRequests.ToList();
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/getCustomerRequestByExtUser
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerRequest> getCustomerRequestByExtUser(string Id)
+        {                        
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomerRequests.Where(x => x.ExternalUserId == Id).ToList();
+                return a;
+            }
+        }
+
         //Example: http://localhost:4095/api/customer/getShareHolders
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwShareholder> getShareHolders(string Id)
         {
-            Int64 cusId = Convert.ToInt64(Id.Split(',')[0]);                        
+
+            var cus_id = Id;
+            //var req_id = "";
+            if (Id.Contains(','))
+                cus_id = Id.Split(',')[0];
+            //if (Id.Contains('_'))
+            //{
+            //    cus_id = Id.Split('_')[0];
+            //    req_id = Id.Split('_')[1];
+            //}
+            Int64 cusId = Convert.ToInt64(cus_id);
+            //Int64 reqId = Convert.ToInt64(req_id);
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                var a = entities.vwShareholders.Where(x => x.CustomerId == cusId).ToList();
+                //var a = entities.vwShareholders.Where(x => x.RequestId == reqId).ToList();
+                //if (a.Count == 0)
+                //{
+                    cusId = Convert.ToInt64(cus_id);
+                    var a = entities.vwShareholders.Where(x => x.CustomerId == cusId).ToList();
+                //}
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/GetShareHoldersByRequest
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwShareholder> GetShareHoldersByRequest(string Id)
+        {
+            Int64 reqId = Convert.ToInt32(Id);
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwShareholders.Where(x => x.RequestId == reqId).ToList();
                 return a;
             }
         }
@@ -77,10 +163,40 @@ namespace CustomerWebService.Controllers
         [HttpGet]
         public IEnumerable<vwSignatureOwner> getSignatureOwners(string Id)
         {
-            Int64 cusId = Convert.ToInt64(Id.Split(',')[0]);
+            var cus_id = Id;
+            //var req_id = "";
+            if (Id.Contains(','))
+                cus_id = Id.Split(',')[0];
+            //if (Id.Contains('_'))
+            //{
+            //    cus_id = Id.Split('_')[0];
+            //    req_id = Id.Split('_')[1];
+            //}
+            //else cus_id = Id;
+            Int64 cusId = Convert.ToInt64(cus_id);
+            //Int64 reqId = Convert.ToInt64(req_id);
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                var a = entities.vwSignatureOwners.Where(x => x.CustomerId == cusId).ToList();
+                //var a = entities.vwSignatureOwners.Where(x => x.RequestId == reqId).ToList();
+                //if (a.Count == 0)
+                //{
+                    cusId = Convert.ToInt64(cus_id);
+                    var a = entities.vwSignatureOwners.Where(x => x.CustomerId == cusId).ToList();
+                //}
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/GetSignatureOwnersByRequest
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwSignatureOwner> GetSignatureOwnersByRequest(string Id)
+        {
+            Int64 reqId = Convert.ToInt32(Id);
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwSignatureOwners.Where(x => x.RequestId == reqId).ToList();
                 return a;
             }
         }
@@ -168,7 +284,30 @@ namespace CustomerWebService.Controllers
                 return entities.Customers.Where(e=>e.Name == id).ToList();
             }
         }
-        
+
+        //Example: http://localhost:4095/api/customer/GetByExternalUserId/09127799908
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomer> GetByExternalUserId(string id)
+        {
+            var one = id.Substring(0, 1);
+            var two = id.Substring(0, 2);
+            List<vwCustomer> cus = new List<vwCustomer>();
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {         
+                if (one=="9")
+                    cus = entities.vwCustomers.Where(e => e.ExternalUserId == id | e.ExternalUserId == ("0" + id)).ToList();
+                if (two == "09")
+                {
+                    string s = id.Substring(1, id.Length - 1);
+                    cus = entities.vwCustomers.Where(e => e.ExternalUserId == id | e.ExternalUserId == s).ToList();
+                }
+                return cus;
+            }
+        }
+
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
@@ -190,7 +329,7 @@ namespace CustomerWebService.Controllers
                     entity.Name = Custom.First().Name;
                     entity.LastName = Custom.First().LastName;
                     entity.RegNumber = Custom.First().RegNumber;
-                    entity.EconomicCode = Custom.First().EconomicCode;
+                    entity.EconomicCode = (Custom.First().RealLegalId == 1) ? "": Custom.First().EconomicCode;
                     if (Custom.First().CustomerTypeId == 0)
                         entity.CustomerTypeId = 1;
                     else
@@ -203,6 +342,9 @@ namespace CustomerWebService.Controllers
                     entity.MainActDescr = Custom.First().MainActDescr;
                     entity.IndustryAct = Custom.First().IndustryAct;                    
                     entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                    entity.ExternalUserId = Custom.First().ExternalUserId;
+                    entity.IndustryTypeId = Custom.First().IndustryTypeId;
+                    entity.BirthDate = Custom.First().BirthDate;
 
                     entities.Customers.Add(entity);
                     entities.SaveChanges();
@@ -349,6 +491,43 @@ namespace CustomerWebService.Controllers
             }
             return output;
         }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string InsertCustomerRequestByExtUser(List<CustomerRequest> id)
+        {            
+            string output = "";
+            try
+            {
+                using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+                {
+                    var entity = new CustomerRequest();
+                    entity.CustomerId = id[0].CustomerId;
+                    entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR")); //id[0].CreationDate;
+                    entity.RequestSubjectId = id[0].RequestSubjectId;
+                    entity.RequestTypeId = id[0].RequestTypeId;
+                    entity.StaffNoForRequest = id[0].StaffNoForRequest;
+                    entity.TurnOverForRequest = id[0].TurnOverForRequest;
+                    entity.ApplicantName = id[0].ApplicantName;
+                    entity.ApplicantMobile = id[0].ApplicantMobile;
+                    entity.RequestStatus = "1"; ///by default: در دست بررسی
+                    entity.RequestStatusDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                    entity.RequestStatusBy = "system";
+
+
+                    entities.CustomerRequests.Add(entity);
+                    entities.SaveChanges();
+                    output = "Inserted-"+entity.RequestId;
+                }
+            }
+            catch (Exception ex)
+            {
+                output = ex.Message;
+            }
+            return output;
+        }
+
 
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
