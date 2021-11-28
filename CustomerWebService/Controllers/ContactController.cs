@@ -34,14 +34,16 @@ namespace UserWebService.Controllers
         [HttpGet]
         public IEnumerable<vwContact> GetByCustomerId(string id)
         {
-            var cus_id = id;
+            var cus_id = "";
             //var req_id = "";
-            
-            //if (id.Contains('_'))
-            //{
-            //    cus_id = id.Split('_')[0];
-            //    req_id = id.Split('_')[1];
-            //}
+
+            if (id.Contains('_'))
+            {
+                cus_id = id.Split('_')[0];
+                //req_id = id.Split('_')[1];
+            }
+            else
+                cus_id = id;
             Int64 cusId = Convert.ToInt64(cus_id);
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
@@ -52,6 +54,20 @@ namespace UserWebService.Controllers
                     //cusId = Convert.ToInt64(cus_id);
                    var a = entities.vwContacts.Where(e => e.CustomerId == cusId).ToList();
                 //}
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/contact/GetContactByRequest
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwContact> GetContactByRequest(string Id)
+        {
+            Int64 reqId = Convert.ToInt32(Id);
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwContacts.Where(x => x.RequestId == reqId).ToList();
                 return a;
             }
         }

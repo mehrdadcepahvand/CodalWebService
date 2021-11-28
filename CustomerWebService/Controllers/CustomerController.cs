@@ -85,6 +85,22 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        //Example: http://localhost:4095/api/customer/getCustomerRequestByReqId
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerRequest> getCustomerRequestByReqId(string Id)
+        {
+            Int64 reqId = Convert.ToInt64(Id);
+            //Int32 requestId = Convert.ToInt32(customerId.Split(',')[1]);  in the future
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomerRequests.Where(x => x.RequestId == reqId).ToList();
+                return a;
+            }
+        }
+
         //Example: http://localhost:4095/api/customer/getCustomerRequestAll
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
@@ -97,6 +113,62 @@ namespace CustomerWebService.Controllers
                 var a = entities.vwCustomerRequests.ToList();
                 return a;
             }
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string UpdateCustomerRequestAll(List<CustomerRequest> Custom)
+        {            
+            string outputs = "";
+            var nif = Custom.First().RequestId;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    var entity = entities.CustomerRequests.FirstOrDefault(f => f.RequestId == nif);
+                    if (entity != null)
+                    {
+                        if (entity.RequestId != Custom.First().RequestId)
+                            outputs = "duplicate";
+                        else
+                        {
+                            entity.RequestSubjectId = Custom.First().RequestSubjectId;
+                            if (Custom.First().RequestSubjectId == 8)
+                                entity.RequestTypeId = 5;
+                            else
+                                entity.RequestTypeId = Custom.First().RequestTypeId;
+                            entity.StaffNoForRequest = Custom.First().StaffNoForRequest;
+                            entity.TurnOverForRequest = Custom.First().TurnOverForRequest;
+                            entity.RequestStatus = Custom.First().RequestStatus;
+                            entity.RequestStatusBy = Custom.First().RequestStatusBy;
+                            entity.RequestStatusDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            entity.ApplicantName = Custom.First().ApplicantName;
+                            entity.ApplicantMobile = Custom.First().ApplicantMobile;
+                            entity.RankingDeterminSugFee = Custom.First().RankingDeterminSugFee;
+                            entity.RankMonitoringSugFee = Custom.First().RankMonitoringSugFee;
+                            entity.StockRankingSugFee = Custom.First().StockRankingSugFee;
+                            long? a = (Custom.First().RankingDeterminSugFee == null) ? 0 : Custom.First().RankingDeterminSugFee;
+                            long? b = (Custom.First().RankMonitoringSugFee == null) ? 0 : Custom.First().RankMonitoringSugFee;
+                            long? c = (Custom.First().StockRankingSugFee == null) ? 0 : Custom.First().StockRankingSugFee;
+                            entity.ContractSugFee = a + b + c;                                                       
+                            //entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            entities.SaveChanges();
+                            outputs = "Updated";
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    if (ex.InnerException.InnerException != null)
+                        if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                            outputs = "duplicate";
+                        else
+                            outputs = ex.Message;
+                }
+
+            }
+            return outputs;
         }
 
         //Example: http://localhost:4095/api/customer/getCustomerRequestByExtUser

@@ -60,5 +60,6 @@ namespace UserWebService.Models
         public string RequestStatusDate { get; set; }
         public string RequestStatusBy { get; set; }
         public string RequestStatusComment { get; set; }
+        public string ContractNo { get; set; }
     }
 }

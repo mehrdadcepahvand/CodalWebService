@@ -293,6 +293,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have 
           <Property Name="RequestStatusDate" Type="nvarchar" MaxLength="10" />
           <Property Name="RequestStatusBy" Type="nvarchar" MaxLength="50" />
           <Property Name="RequestStatusComment" Type="nvarchar(max)" />
+          <Property Name="ContractNo" Type="nvarchar" MaxLength="150" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContact' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -597,7 +598,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerRequest].[RequestStatus] AS [RequestStatus], 
     [vwCustomerRequest].[RequestStatusDate] AS [RequestStatusDate], 
     [vwCustomerRequest].[RequestStatusBy] AS [RequestStatusBy], 
-    [vwCustomerRequest].[RequestStatusComment] AS [RequestStatusComment]
+    [vwCustomerRequest].[RequestStatusComment] AS [RequestStatusComment], 
+    [vwCustomerRequest].[ContractNo] AS [ContractNo]
     FROM [dbo].[vwCustomerRequest] AS [vwCustomerRequest]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwDrpCusForContact" EntityType="Self.vwDrpCusForContact" store:Type="Views" store:Schema="dbo">
@@ -1020,6 +1022,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="RequestStatusDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="RequestStatusBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="RequestStatusComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ContractNo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="vwDrpCusForContact">
           <Key>
@@ -1429,6 +1432,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwCustomerRequests">
             <EntityTypeMapping TypeName="Model.vwCustomerRequest">
               <MappingFragment StoreEntitySet="vwCustomerRequest">
+                <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
                 <ScalarProperty Name="RequestStatusComment" ColumnName="RequestStatusComment" />
                 <ScalarProperty Name="RequestStatusBy" ColumnName="RequestStatusBy" />
                 <ScalarProperty Name="RequestStatusDate" ColumnName="RequestStatusDate" />
