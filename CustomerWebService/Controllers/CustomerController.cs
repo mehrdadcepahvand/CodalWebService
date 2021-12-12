@@ -642,8 +642,13 @@ namespace CustomerWebService.Controllers
             string status = id[2];
             string dscr = id[3];
             int source = Convert.ToInt32(id[4]);
-            string insVer = id[5];
-            string insDate = id[6];
+            string insVer = "";
+            string insDate = "";
+            if (id.Count >= 6)
+            {
+                insVer = id[5];
+                insDate = id[6];
+            }
             string output = "";
             try
             {
