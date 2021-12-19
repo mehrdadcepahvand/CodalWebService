@@ -193,24 +193,23 @@ namespace CustomerWebService.Controllers
         {
 
             var cus_id = Id;
-            //var req_id = "";
-            if (Id.Contains(','))
-                cus_id = Id.Split(',')[0];
-            //if (Id.Contains('_'))
-            //{
-            //    cus_id = Id.Split('_')[0];
-            //    req_id = Id.Split('_')[1];
-            //}
+            var req_id = "";
+            if (Id.Contains('_'))
+            {
+                cus_id = Id.Split('_')[0];
+                req_id = Id.Split('_')[1];
+            }
             Int64 cusId = Convert.ToInt64(cus_id);
-            //Int64 reqId = Convert.ToInt64(req_id);
+            Int32 reqId = 0;
+            if (!string.IsNullOrEmpty(req_id))
+                reqId = Convert.ToInt32(req_id);
+            List<vwShareholder> a = new List<vwShareholder>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                //var a = entities.vwShareholders.Where(x => x.RequestId == reqId).ToList();
-                //if (a.Count == 0)
-                //{
-                    cusId = Convert.ToInt64(cus_id);
-                    var a = entities.vwShareholders.Where(x => x.CustomerId == cusId).ToList();
-                //}
+                if (reqId != 0)
+                    a = entities.vwShareholders.Where(x => x.RequestId == reqId).ToList();
+                else
+                    a = entities.vwShareholders.Where(x => x.CustomerId == cusId).ToList();                
                 return a;
             }
         }
@@ -236,25 +235,24 @@ namespace CustomerWebService.Controllers
         public IEnumerable<vwSignatureOwner> getSignatureOwners(string Id)
         {
             var cus_id = Id;
-            //var req_id = "";
-            if (Id.Contains(','))
-                cus_id = Id.Split(',')[0];
-            //if (Id.Contains('_'))
-            //{
-            //    cus_id = Id.Split('_')[0];
-            //    req_id = Id.Split('_')[1];
-            //}
-            //else cus_id = Id;
+            var req_id = "";            
+            if (Id.Contains('_'))
+            {
+                cus_id = Id.Split('_')[0];
+                req_id = Id.Split('_')[1];
+            }
+            else cus_id = Id;
             Int64 cusId = Convert.ToInt64(cus_id);
-            //Int64 reqId = Convert.ToInt64(req_id);
+            Int32 reqId = 0;
+            if (!string.IsNullOrEmpty(req_id))
+                reqId = Convert.ToInt32(req_id);
+            List<vwSignatureOwner> a = new List<vwSignatureOwner>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                //var a = entities.vwSignatureOwners.Where(x => x.RequestId == reqId).ToList();
-                //if (a.Count == 0)
-                //{
-                    cusId = Convert.ToInt64(cus_id);
-                    var a = entities.vwSignatureOwners.Where(x => x.CustomerId == cusId).ToList();
-                //}
+                if (reqId != 0)
+                     a = entities.vwSignatureOwners.Where(x => x.RequestId == reqId).ToList();
+                else
+                    a = entities.vwSignatureOwners.Where(x => x.CustomerId == cusId).ToList();
                 return a;
             }
         }

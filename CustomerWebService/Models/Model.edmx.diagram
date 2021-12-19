@@ -9,30 +9,31 @@
         <EntityTypeShape EntityType="Model.ContactType" Width="1.5" PointX="3" PointY="2.75" />
         <EntityTypeShape EntityType="Model.Customer" Width="1.5" PointX="3" PointY="5.875" />
         <EntityTypeShape EntityType="Model.CustomerRequest" Width="1.5" PointX="5.25" PointY="8.5" />
+        <EntityTypeShape EntityType="Model.CustomerRequestStatu" Width="1.5" PointX="5.75" PointY="0.75" />
         <EntityTypeShape EntityType="Model.CustomerType" Width="1.5" PointX="0.75" PointY="7.75" />
         <EntityTypeShape EntityType="Model.IndustryType" Width="1.5" PointX="0.75" PointY="4.625" />
         <EntityTypeShape EntityType="Model.RealLegal" Width="1.5" PointX="0.75" PointY="11" />
-        <EntityTypeShape EntityType="Model.Shareholder" Width="1.5" PointX="7.5" PointY="13.875" />
-        <EntityTypeShape EntityType="Model.SignatureOwner" Width="1.5" PointX="7.5" PointY="10" />
+        <EntityTypeShape EntityType="Model.Shareholder" Width="1.5" PointX="7.5" PointY="10" />
+        <EntityTypeShape EntityType="Model.SignatureOwner" Width="1.5" PointX="7.5" PointY="13.375" />
+        <EntityTypeShape EntityType="Model.vwContact" Width="1.5" PointX="7.75" PointY="0.75" />
         <EntityTypeShape EntityType="Model.vwContactCu" Width="1.5" PointX="7.75" PointY="4.75" />
-        <EntityTypeShape EntityType="Model.vwContractCu" Width="1.5" PointX="9.75" PointY="0.75" />
-        <EntityTypeShape EntityType="Model.vwCustom" Width="1.5" PointX="9.75" PointY="3.75" />
-        <EntityTypeShape EntityType="Model.vwCustomer" Width="1.5" PointX="9.75" PointY="6.75" />
-        <EntityTypeShape EntityType="Model.vwCustomerRequest" Width="1.5" PointX="11.75" PointY="0.75" />
-        <EntityTypeShape EntityType="Model.vwDrpCusForContact" Width="1.5" PointX="11.75" PointY="11.75" />
-        <EntityTypeShape EntityType="Model.vwDrpCusForContract" Width="1.5" PointX="13.75" PointY="0.75" />
-        <EntityTypeShape EntityType="Model.vwIndustry" Width="1.5" PointX="0.75" PointY="13.75" />
-        <EntityTypeShape EntityType="Model.vwShareholder" Width="1.5" PointX="13.75" PointY="3.75" />
-        <EntityTypeShape EntityType="Model.vwSignatureOwner" Width="1.5" PointX="13.75" PointY="7.75" />
+        <EntityTypeShape EntityType="Model.vwCustom" Width="1.5" PointX="9.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Model.vwCustomer" Width="1.5" PointX="9.75" PointY="3.75" />
+        <EntityTypeShape EntityType="Model.vwCustomerRequest" Width="1.5" PointX="9.75" PointY="10.75" />
+        <EntityTypeShape EntityType="Model.vwDrpCusForContact" Width="1.5" PointX="11.75" PointY="0.75" />
+        <EntityTypeShape EntityType="Model.vwDrpCusForContract" Width="1.5" PointX="11.75" PointY="5.75" />
+        <EntityTypeShape EntityType="Model.vwIndustry" Width="1.5" PointX="11.75" PointY="8.75" />
+        <EntityTypeShape EntityType="Model.vwShareholder" Width="1.5" PointX="11.75" PointY="11.75" />
+        <EntityTypeShape EntityType="Model.vwSignatureOwner" Width="1.5" PointX="13.75" PointY="0.75" />
         <AssociationConnector Association="Model.FK_Contact_ContactType" />
         <AssociationConnector Association="Model.FK_Contact_Customer" />
         <AssociationConnector Association="Model.FK_Customer_CustomerType" />
         <AssociationConnector Association="Model.FK_Customer_IndustryType" />
         <AssociationConnector Association="Model.FK_Customer_RealLegal" />
         <AssociationConnector Association="Model.FK_CustomerRequest_Customer" />
-        <AssociationConnector Association="Model.FK_Shareholders_CustomerRequest1" />
+        <AssociationConnector Association="Model.FK_Shareholders_CustomerRequest" />
         <AssociationConnector Association="Model.FK_SignatureOwners_CustomerRequest" />
-        <EntityTypeShape EntityType="Model.vwContact" Width="1.5" PointX="14.375" PointY="11.75" />
+        <EntityTypeShape EntityType="Model.vwContractCu" Width="1.5" PointX="0.75" PointY="13.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

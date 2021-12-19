@@ -35,25 +35,26 @@ namespace UserWebService.Controllers
         public IEnumerable<vwContact> GetByCustomerId(string id)
         {
             var cus_id = "";
-            //var req_id = "";
+            var req_id = "";
 
             if (id.Contains('_'))
             {
                 cus_id = id.Split('_')[0];
-                //req_id = id.Split('_')[1];
+                req_id = id.Split('_')[1];
             }
             else
                 cus_id = id;
             Int64 cusId = Convert.ToInt64(cus_id);
+            Int32 reqId = 0;
+            if (!string.IsNullOrEmpty(req_id))
+                reqId = Convert.ToInt32(req_id);
+            List<vwContact> a = new List<vwContact>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-
-                //List<vwContact> a = entities.vwContacts.Where(e => e.RequestId == cusId).ToList();
-                //if (a.Count == 0)
-                //{
-                    //cusId = Convert.ToInt64(cus_id);
-                   var a = entities.vwContacts.Where(e => e.CustomerId == cusId).ToList();
-                //}
+                if (reqId != 0)
+                    a = entities.vwContacts.Where(e => e.RequestId == reqId).ToList();
+                else
+                    a = entities.vwContacts.Where(e => e.CustomerId == cusId).ToList();                
                 return a;
             }
         }
