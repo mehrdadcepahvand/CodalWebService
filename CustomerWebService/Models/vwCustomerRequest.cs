@@ -62,5 +62,6 @@ namespace UserWebService.Models
         public string RequestStatusComment { get; set; }
         public string ContractNo { get; set; }
         public Nullable<int> RealLegalId { get; set; }
+        public string Status { get; set; }
     }
 }
