@@ -20,5 +20,6 @@ namespace UserWebService.Models
         public int RealLegalId { get; set; }
         public string CreationDate { get; set; }
         public string ExternalUserId { get; set; }
+        public string Gender { get; set; }
     }
 }

@@ -33,9 +33,9 @@ namespace UserWebService.Models
         public Nullable<int> CEOFeasStatusTypeId { get; set; }
         public string CreationDate { get; set; }
         public string InterestStatus { get; set; }
-        public string Industry { get; set; }
         public Nullable<int> IndustryTypeId { get; set; }
         public string ExternalUserId { get; set; }
         public string BirthDate { get; set; }
+        public string Gender { get; set; }
     }
 }

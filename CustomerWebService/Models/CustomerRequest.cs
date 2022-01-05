@@ -62,6 +62,8 @@ namespace UserWebService.Models
         public string RequestStatusDate { get; set; }
         public string RequestStatusBy { get; set; }
         public string RequestStatusComment { get; set; }
+        public Nullable<int> IndustryTypeId { get; set; }
+        public string MainActDescr { get; set; }
     
         public virtual Customer Customer { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

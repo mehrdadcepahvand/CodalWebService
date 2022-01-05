@@ -115,6 +115,39 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string CancelStatusUpdate(vwCustomerRequest cusReq)
+        {
+            string outputs = "";
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    var entity = entities.CustomerRequests.FirstOrDefault(f => f.RequestId == cusReq.RequestId & f.CustomerId == cusReq.CustomerId);
+                    if (entity != null)
+                    {
+                        entity.RequestStatus = "1";  ///در دست بررسی
+                        entity.RequestStatusBy = cusReq.RequestStatusBy;
+                        entity.RequestStatusDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                        entities.SaveChanges();
+                        outputs = "Updated";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    if (ex.InnerException.InnerException != null)
+                        if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                            outputs = "duplicate";
+                        else
+                            outputs = ex.Message;
+                }
+            }
+            return outputs;
+        }
+
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
@@ -148,6 +181,8 @@ namespace CustomerWebService.Controllers
                             entity.RankingDeterminSugFee = Custom.First().RankingDeterminSugFee;
                             entity.RankMonitoringSugFee = Custom.First().RankMonitoringSugFee;
                             entity.StockRankingSugFee = Custom.First().StockRankingSugFee;
+                            entity.IndustryTypeId = Custom.First().IndustryTypeId;
+                            entity.MainActDescr = Custom.First().MainActDescr;
                             long? a = (Custom.First().RankingDeterminSugFee == null) ? 0 : Custom.First().RankingDeterminSugFee;
                             long? b = (Custom.First().RankMonitoringSugFee == null) ? 0 : Custom.First().RankMonitoringSugFee;
                             long? c = (Custom.First().StockRankingSugFee == null) ? 0 : Custom.First().StockRankingSugFee;
@@ -181,6 +216,22 @@ namespace CustomerWebService.Controllers
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
                 var a = entities.vwCustomerRequests.Where(x => x.ExternalUserId == Id).ToList();
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/getCustomerRequestByExtUserCustomer
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerRequest> getCustomerRequestByExtUserCustomer(string Id)
+        {
+            var extUser = Id.Split(',')[0];
+            var cusId = Convert.ToInt64(Id.Split(',')[1]);
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomerRequests.Where(x => x.ExternalUserId == extUser & x.CustomerId == cusId).ToList();
                 return a;
             }
         }
@@ -415,6 +466,7 @@ namespace CustomerWebService.Controllers
                     entity.ExternalUserId = Custom.First().ExternalUserId;
                     entity.IndustryTypeId = Custom.First().IndustryTypeId;
                     entity.BirthDate = Custom.First().BirthDate;
+                    entity.Gender = Custom.First().Gender;
 
                     entities.Customers.Add(entity);
                     entities.SaveChanges();
@@ -584,11 +636,12 @@ namespace CustomerWebService.Controllers
                     entity.RequestStatus = "1"; ///by default: در دست بررسی
                     entity.RequestStatusDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                     entity.RequestStatusBy = "system";
-
+                    entity.IndustryTypeId = id[0].IndustryTypeId;
+                    entity.MainActDescr = id[0].MainActDescr;
 
                     entities.CustomerRequests.Add(entity);
                     entities.SaveChanges();
-                    output = "Inserted-"+entity.RequestId;
+                    output = "Inserted-" + entity.RequestId;
                 }
             }
             catch (Exception ex)

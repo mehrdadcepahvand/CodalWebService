@@ -63,5 +63,8 @@ namespace UserWebService.Models
         public string ContractNo { get; set; }
         public Nullable<int> RealLegalId { get; set; }
         public string Status { get; set; }
+        public string MainActDescr { get; set; }
+        public Nullable<int> IndustryTypeId { get; set; }
+        public string Industry { get; set; }
     }
 }

@@ -19,6 +19,7 @@
         public string InterestStatus { get; set; }
         public string ExternalUserId { get; set; }
         public string BirthDate { get; set; }
+        public string Gender { get; set; }
         public int? IndustryTypeId { get; set; }
     }
 }
