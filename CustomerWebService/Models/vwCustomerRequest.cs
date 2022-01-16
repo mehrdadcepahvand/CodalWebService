@@ -66,5 +66,6 @@ namespace UserWebService.Models
         public string MainActDescr { get; set; }
         public Nullable<int> IndustryTypeId { get; set; }
         public string Industry { get; set; }
+        public Nullable<long> Discount { get; set; }
     }
 }

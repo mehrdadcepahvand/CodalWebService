@@ -181,12 +181,14 @@ namespace CustomerWebService.Controllers
                             entity.RankingDeterminSugFee = Custom.First().RankingDeterminSugFee;
                             entity.RankMonitoringSugFee = Custom.First().RankMonitoringSugFee;
                             entity.StockRankingSugFee = Custom.First().StockRankingSugFee;
+                            entity.Discount = Custom.First().Discount;
                             entity.IndustryTypeId = Custom.First().IndustryTypeId;
                             entity.MainActDescr = Custom.First().MainActDescr;
                             long? a = (Custom.First().RankingDeterminSugFee == null) ? 0 : Custom.First().RankingDeterminSugFee;
                             long? b = (Custom.First().RankMonitoringSugFee == null) ? 0 : Custom.First().RankMonitoringSugFee;
                             long? c = (Custom.First().StockRankingSugFee == null) ? 0 : Custom.First().StockRankingSugFee;
-                            entity.ContractSugFee = a + b + c;                                                       
+                            long? d = (Custom.First().Discount == null) ? 0 : Custom.First().Discount;
+                            entity.ContractSugFee = a + b + c - d;
                             //entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                             entities.SaveChanges();
                             outputs = "Updated";
@@ -638,6 +640,8 @@ namespace CustomerWebService.Controllers
                     entity.RequestStatusBy = "system";
                     entity.IndustryTypeId = id[0].IndustryTypeId;
                     entity.MainActDescr = id[0].MainActDescr;
+                    entity.RankingDeterminSugFee = id[0].RankingDeterminSugFee;
+                    entity.ContractSugFee = id[0].ContractSugFee;
 
                     entities.CustomerRequests.Add(entity);
                     entities.SaveChanges();

@@ -101,6 +101,7 @@
           <Property Name="RequestStatusComment" Type="nvarchar(max)" />
           <Property Name="IndustryTypeId" Type="int" />
           <Property Name="MainActDescr" Type="nvarchar" MaxLength="500" />
+          <Property Name="Discount" Type="bigint" />
         </EntityType>
         <EntityType Name="CustomerRequestStatus">
           <Key>
@@ -312,6 +313,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have 
           <Property Name="MainActDescr" Type="nvarchar" MaxLength="500" />
           <Property Name="IndustryTypeId" Type="int" />
           <Property Name="Industry" Type="nvarchar" MaxLength="500" />
+          <Property Name="Discount" Type="bigint" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContact' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -627,7 +629,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerRequest].[Status] AS [Status], 
     [vwCustomerRequest].[MainActDescr] AS [MainActDescr], 
     [vwCustomerRequest].[IndustryTypeId] AS [IndustryTypeId], 
-    [vwCustomerRequest].[Industry] AS [Industry]
+    [vwCustomerRequest].[Industry] AS [Industry], 
+    [vwCustomerRequest].[Discount] AS [Discount]
     FROM [dbo].[vwCustomerRequest] AS [vwCustomerRequest]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwDrpCusForContact" EntityType="Self.vwDrpCusForContact" store:Type="Views" store:Schema="dbo">
@@ -885,6 +888,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <NavigationProperty Name="Customer" Relationship="Model.FK_CustomerRequest_Customer" FromRole="CustomerRequest" ToRole="Customer" />
           <NavigationProperty Name="Shareholders" Relationship="Model.FK_Shareholders_CustomerRequest" FromRole="CustomerRequest" ToRole="Shareholder" />
           <NavigationProperty Name="SignatureOwners" Relationship="Model.FK_SignatureOwners_CustomerRequest" FromRole="CustomerRequest" ToRole="SignatureOwner" />
+          <Property Name="Discount" Type="Int64" />
         </EntityType>
         <EntityType Name="CustomerRequestStatu">
           <Key>
@@ -1089,6 +1093,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="MainActDescr" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="IndustryTypeId" Type="Int32" />
           <Property Name="Industry" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Discount" Type="Int64" />
         </EntityType>
         <EntityType Name="vwDrpCusForContact">
           <Key>
@@ -1320,6 +1325,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="CustomerRequests">
             <EntityTypeMapping TypeName="Model.CustomerRequest">
               <MappingFragment StoreEntitySet="CustomerRequest">
+                <ScalarProperty Name="Discount" ColumnName="Discount" />
                 <ScalarProperty Name="MainActDescr" ColumnName="MainActDescr" />
                 <ScalarProperty Name="IndustryTypeId" ColumnName="IndustryTypeId" />
                 <ScalarProperty Name="RequestStatusComment" ColumnName="RequestStatusComment" />
@@ -1511,6 +1517,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwCustomerRequests">
             <EntityTypeMapping TypeName="Model.vwCustomerRequest">
               <MappingFragment StoreEntitySet="vwCustomerRequest">
+                <ScalarProperty Name="Discount" ColumnName="Discount" />
                 <ScalarProperty Name="Industry" ColumnName="Industry" />
                 <ScalarProperty Name="IndustryTypeId" ColumnName="IndustryTypeId" />
                 <ScalarProperty Name="MainActDescr" ColumnName="MainActDescr" />
