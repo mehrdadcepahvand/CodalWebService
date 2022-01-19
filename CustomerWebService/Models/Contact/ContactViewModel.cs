@@ -14,5 +14,7 @@
         public string RepMobileNo { get; set; }
         public string RepPhone { get; set; }        
         public string PostCode { get; set; }
+        public string Province { get; set; }
+        public string City { get; set; }
     }
 }

@@ -175,6 +175,9 @@ namespace UserWebService.Controllers
                     entity.RepMobileNo = Contact.First().RepMobileNo;
                     entity.RepPhone = Contact.First().RepPhone;
                     entity.PostCode = Contact.First().PostCode;
+                    entity.Province = Contact.First().Province;
+                    entity.City = Contact.First().City;
+                    entity.City = Contact.First().City;
 
                     entities.Contacts.Add(entity);
                     entities.SaveChanges();
@@ -211,6 +214,8 @@ namespace UserWebService.Controllers
                     var a = entities.Contacts.FirstOrDefault(f => f.ContactId == nif);
                     if (a != null)
                     {
+                        a.Province = Contact.First().Province;
+                        a.City = Contact.First().City;
                         a.Address = Contact.First().Address;
                         a.ContactTypeId = Contact.First().ContactTypeId;
                         a.Phone = Contact.First().Phone;
