@@ -159,6 +159,7 @@
           <Property Name="OfficialNewsDate" Type="nvarchar" MaxLength="10" />
           <Property Name="RatingSign" Type="bit" />
           <Property Name="RequestId" Type="int" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="5" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwContact' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -401,6 +402,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="OfficialNewsDate" Type="nvarchar" MaxLength="10" />
           <Property Name="RatingSign" Type="bit" />
           <Property Name="RequestId" Type="int" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="5" />
         </EntityType>
         <Association Name="FK_Contact_ContactType">
           <End Role="ContactType" Type="Self.ContactType" Multiplicity="1" />
@@ -692,7 +694,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwSignatureOwners].[OfficialNewsNo] AS [OfficialNewsNo], 
     [vwSignatureOwners].[OfficialNewsDate] AS [OfficialNewsDate], 
     [vwSignatureOwners].[RatingSign] AS [RatingSign], 
-    [vwSignatureOwners].[RequestId] AS [RequestId]
+    [vwSignatureOwners].[RequestId] AS [RequestId], 
+    [vwSignatureOwners].[Gender] AS [Gender]
     FROM [dbo].[vwSignatureOwners] AS [vwSignatureOwners]</DefiningQuery>
           </EntitySet>
           <AssociationSet Name="FK_Contact_ContactType" Association="Self.FK_Contact_ContactType">
@@ -957,6 +960,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="RatingSign" Type="Boolean" />
           <Property Name="RequestId" Type="Int32" />
           <NavigationProperty Name="CustomerRequest" Relationship="Model.FK_SignatureOwners_CustomerRequest" FromRole="SignatureOwner" ToRole="CustomerRequest" />
+          <Property Name="Gender" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="vwContact">
           <Key>
@@ -1177,6 +1181,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="OfficialNewsDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="RatingSign" Type="Boolean" />
           <Property Name="RequestId" Type="Int32" />
+          <Property Name="Gender" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_Contact_ContactType">
           <End Type="Model.ContactType" Role="ContactType" Multiplicity="1" />
@@ -1432,6 +1437,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="SignatureOwners">
             <EntityTypeMapping TypeName="Model.SignatureOwner">
               <MappingFragment StoreEntitySet="SignatureOwners">
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
                 <ScalarProperty Name="RequestId" ColumnName="RequestId" />
                 <ScalarProperty Name="RatingSign" ColumnName="RatingSign" />
                 <ScalarProperty Name="OfficialNewsDate" ColumnName="OfficialNewsDate" />
@@ -1640,6 +1646,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwSignatureOwners">
             <EntityTypeMapping TypeName="Model.vwSignatureOwner">
               <MappingFragment StoreEntitySet="vwSignatureOwners">
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
                 <ScalarProperty Name="RequestId" ColumnName="RequestId" />
                 <ScalarProperty Name="RatingSign" ColumnName="RatingSign" />
                 <ScalarProperty Name="OfficialNewsDate" ColumnName="OfficialNewsDate" />

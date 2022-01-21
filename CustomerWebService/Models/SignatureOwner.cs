@@ -24,6 +24,7 @@ namespace UserWebService.Models
         public string OfficialNewsDate { get; set; }
         public Nullable<bool> RatingSign { get; set; }
         public Nullable<int> RequestId { get; set; }
+        public string Gender { get; set; }
     
         public virtual CustomerRequest CustomerRequest { get; set; }
     }

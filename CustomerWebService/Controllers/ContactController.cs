@@ -130,6 +130,7 @@ namespace UserWebService.Controllers
                         entity.Position = item.Position;
                         entity.OfficialNewsDate = (item.OfficialNewsDate != null) ? ((!item.OfficialNewsDate.Contains("/")) ? new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(Convert.ToDouble(item.OfficialNewsDate)).ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR")) : item.OfficialNewsDate) : null;
                         entity.OfficialNewsNo = item.OfficialNewsNo;
+                        entity.Gender = item.Gender;
 
                         entities.SignatureOwners.Add(entity);
                         entities.SaveChanges();                        
