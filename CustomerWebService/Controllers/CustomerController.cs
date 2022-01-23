@@ -440,8 +440,7 @@ namespace CustomerWebService.Controllers
             //if (!ModelState.IsValid)
             //{
             //    return "Error in input data";
-            //}
-
+            //}            
             string outputs = "";
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
@@ -450,25 +449,30 @@ namespace CustomerWebService.Controllers
                     var entity = new Customer();
                     entity.CustomerId = Custom.First().CustomerId;
                     entity.Name = Custom.First().Name;
-                    entity.LastName = Custom.First().LastName;
+                    if (!string.IsNullOrEmpty(Custom.First().LastName))
+                        entity.LastName = Custom.First().LastName;
                     entity.RegNumber = Custom.First().RegNumber;
                     entity.EconomicCode = (Custom.First().RealLegalId == 1) ? "": Custom.First().EconomicCode;
                     if (Custom.First().CustomerTypeId == 0)
                         entity.CustomerTypeId = 1;
                     else
                         entity.CustomerTypeId = Custom.First().CustomerTypeId;
-                    entity.RealLegalId = Custom.First().RealLegalId;
-                    entity.RegLocation = Custom.First().RegLocation;
-                    entity.StabDate = Custom.First().StabDate;
+                   entity.RealLegalId = Custom.First().RealLegalId;
+                   entity.RegLocation = Custom.First().RegLocation;
+                   entity.StabDate = Custom.First().StabDate;
                     entity.StaffNo = Custom.First().StaffNo;
-                    entity.CEOName = Custom.First().CEOName;
-                    entity.MainActDescr = Custom.First().MainActDescr;
+                    if (!string.IsNullOrEmpty(Custom.First().CEOName))
+                        entity.CEOName = Custom.First().CEOName;
+                    if (!string.IsNullOrEmpty(Custom.First().MainActDescr))
+                        entity.MainActDescr = Custom.First().MainActDescr;
                     entity.IndustryAct = Custom.First().IndustryAct;                    
                     entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                     entity.ExternalUserId = Custom.First().ExternalUserId;
                     entity.IndustryTypeId = Custom.First().IndustryTypeId;
-                    entity.BirthDate = Custom.First().BirthDate;
-                    entity.Gender = Custom.First().Gender;
+                    if (!string.IsNullOrEmpty(Custom.First().BirthDate))
+                        entity.BirthDate = Custom.First().BirthDate;
+                    if (!string.IsNullOrEmpty(Custom.First().Gender))
+                        entity.Gender = Custom.First().Gender;
 
                     entities.Customers.Add(entity);
                     entities.SaveChanges();
