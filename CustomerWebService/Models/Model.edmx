@@ -37,18 +37,18 @@
             <PropertyRef Name="CustomerId" />
           </Key>
           <Property Name="CustomerId" Type="bigint" Nullable="false" />
-          <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
-          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
-          <Property Name="RegNumber" Type="nvarchar" MaxLength="6" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="100" />
+          <Property Name="RegNumber" Type="nvarchar" MaxLength="50" />
           <Property Name="EconomicCode" Type="nvarchar" MaxLength="50" />
           <Property Name="CustomerTypeId" Type="int" Nullable="false" />
           <Property Name="RealLegalId" Type="int" Nullable="false" />
-          <Property Name="RegLocation" Type="nvarchar" MaxLength="50" />
+          <Property Name="RegLocation" Type="nvarchar" MaxLength="100" />
           <Property Name="StabDate" Type="nvarchar" MaxLength="10" />
-          <Property Name="MainActDescr" Type="nvarchar" MaxLength="250" />
+          <Property Name="MainActDescr" Type="nvarchar(max)" />
           <Property Name="IndustryAct" Type="nvarchar" MaxLength="250" />
           <Property Name="StaffNo" Type="int" />
-          <Property Name="CEOName" Type="nvarchar" MaxLength="50" />
+          <Property Name="CEOName" Type="nvarchar" MaxLength="200" />
           <Property Name="CreationDate" Type="nvarchar" MaxLength="10" />
           <Property Name="InterestStatus" Type="nvarchar" MaxLength="50" />
           <Property Name="IndustryTypeId" Type="int" />
@@ -95,14 +95,14 @@
           <Property Name="RequestSubjectId" Type="int" />
           <Property Name="StaffNoForRequest" Type="int" />
           <Property Name="TurnOverForRequest" Type="bigint" />
-          <Property Name="ApplicantName" Type="nvarchar" MaxLength="150" />
+          <Property Name="ApplicantName" Type="nvarchar" MaxLength="200" />
           <Property Name="ApplicantMobile" Type="nvarchar" MaxLength="11" />
           <Property Name="RequestStatus" Type="nvarchar" MaxLength="50" />
           <Property Name="RequestStatusDate" Type="nvarchar" MaxLength="10" />
           <Property Name="RequestStatusBy" Type="nvarchar" MaxLength="50" />
           <Property Name="RequestStatusComment" Type="nvarchar(max)" />
           <Property Name="IndustryTypeId" Type="int" />
-          <Property Name="MainActDescr" Type="nvarchar" MaxLength="500" />
+          <Property Name="MainActDescr" Type="nvarchar(max)" />
           <Property Name="Discount" Type="bigint" />
         </EntityType>
         <EntityType Name="CustomerRequestStatus">
@@ -807,10 +807,10 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="RepPhone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="RepNatCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="RequestId" Type="Int32" />
-          <NavigationProperty Name="ContactType" Relationship="Model.FK_Contact_ContactType" FromRole="Contact" ToRole="ContactType" />
-          <NavigationProperty Name="Customer" Relationship="Model.FK_Contact_Customer" FromRole="Contact" ToRole="Customer" />
           <Property Name="Province" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="City" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ContactType" Relationship="Model.FK_Contact_ContactType" FromRole="Contact" ToRole="ContactType" />
+          <NavigationProperty Name="Customer" Relationship="Model.FK_Contact_Customer" FromRole="Contact" ToRole="Customer" />
         </EntityType>
         <EntityType Name="ContactType">
           <Key>
@@ -825,18 +825,18 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <PropertyRef Name="CustomerId" />
           </Key>
           <Property Name="CustomerId" Type="Int64" Nullable="false" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="RegNumber" Type="String" MaxLength="6" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RegNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="EconomicCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="CustomerTypeId" Type="Int32" Nullable="false" />
           <Property Name="RealLegalId" Type="Int32" Nullable="false" />
-          <Property Name="RegLocation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RegLocation" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="StabDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="MainActDescr" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="MainActDescr" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="IndustryAct" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="StaffNo" Type="Int32" />
-          <Property Name="CEOName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CEOName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="CreationDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="InterestStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="IndustryTypeId" Type="Int32" />
@@ -888,18 +888,18 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="RequestSubjectId" Type="Int32" />
           <Property Name="StaffNoForRequest" Type="Int32" />
           <Property Name="TurnOverForRequest" Type="Int64" />
-          <Property Name="ApplicantName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="ApplicantName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="ApplicantMobile" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
           <Property Name="RequestStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="RequestStatusDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="RequestStatusBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="RequestStatusComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="IndustryTypeId" Type="Int32" />
-          <Property Name="MainActDescr" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="MainActDescr" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Discount" Type="Int64" />
           <NavigationProperty Name="Customer" Relationship="Model.FK_CustomerRequest_Customer" FromRole="CustomerRequest" ToRole="Customer" />
           <NavigationProperty Name="Shareholders" Relationship="Model.FK_Shareholders_CustomerRequest" FromRole="CustomerRequest" ToRole="Shareholder" />
           <NavigationProperty Name="SignatureOwners" Relationship="Model.FK_SignatureOwners_CustomerRequest" FromRole="CustomerRequest" ToRole="SignatureOwner" />
-          <Property Name="Discount" Type="Int64" />
         </EntityType>
         <EntityType Name="CustomerRequestStatu">
           <Key>
@@ -959,8 +959,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="OfficialNewsDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="RatingSign" Type="Boolean" />
           <Property Name="RequestId" Type="Int32" />
-          <NavigationProperty Name="CustomerRequest" Relationship="Model.FK_SignatureOwners_CustomerRequest" FromRole="SignatureOwner" ToRole="CustomerRequest" />
           <Property Name="Gender" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerRequest" Relationship="Model.FK_SignatureOwners_CustomerRequest" FromRole="SignatureOwner" ToRole="CustomerRequest" />
         </EntityType>
         <EntityType Name="vwContact">
           <Key>

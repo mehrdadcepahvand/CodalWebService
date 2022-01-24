@@ -437,47 +437,117 @@ namespace CustomerWebService.Controllers
         ///http://localhost:4095/api/customer/InsertCustomer
         public string InsertCustomer(List<CustomerViewModel> Custom)
         {
-            //if (!ModelState.IsValid)
-            //{
-            //    return "Error in input data";
-            //}            
+            Int64 cusId = Convert.ToInt64(Custom.First().CustomerId);
             string outputs = "";
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
                 try
                 {
                     var entity = new Customer();
-                    entity.CustomerId = Custom.First().CustomerId;
-                    entity.Name = Custom.First().Name;
-                    if (!string.IsNullOrEmpty(Custom.First().LastName))
-                        entity.LastName = Custom.First().LastName;
-                    entity.RegNumber = Custom.First().RegNumber;
-                    entity.EconomicCode = (Custom.First().RealLegalId == 1) ? "": Custom.First().EconomicCode;
-                    if (Custom.First().CustomerTypeId == 0)
-                        entity.CustomerTypeId = 1;
+                    if (!string.IsNullOrEmpty(Custom.First().ExternalUserId))
+                    {
+                        var entit = entities.Customers.FirstOrDefault(f => f.CustomerId == cusId);
+                        if (entit == null)
+                        {  //Insert
+                            if (Custom.First().RealLegalId == 2)  ///حقوقی
+                            {
+                                entity.CustomerId = Custom.First().CustomerId;
+                                entity.Name = Custom.First().Name;
+                                entity.RegNumber = Custom.First().RegNumber;
+                                entity.EconomicCode = Custom.First().EconomicCode;
+                                if (Custom.First().CustomerTypeId == 0)
+                                    entity.CustomerTypeId = 1;
+                                else
+                                    entity.CustomerTypeId = Custom.First().CustomerTypeId;
+                                entity.RealLegalId = Custom.First().RealLegalId;
+                                entity.RegLocation = Custom.First().RegLocation;
+                                entity.StabDate = Custom.First().StabDate;
+                                entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                                entity.ExternalUserId = Custom.First().ExternalUserId;
+                            }
+                            else
+                            {
+                                entity.CustomerId = Custom.First().CustomerId;
+                                entity.Name = Custom.First().Name;
+                                entity.LastName = Custom.First().LastName;
+                                if (Custom.First().CustomerTypeId == 0)
+                                    entity.CustomerTypeId = 1;
+                                else
+                                    entity.CustomerTypeId = Custom.First().CustomerTypeId;
+                                entity.RealLegalId = Custom.First().RealLegalId;
+                                entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                                entity.ExternalUserId = Custom.First().ExternalUserId;
+                                entity.BirthDate = Custom.First().BirthDate;
+                                entity.Gender = Custom.First().Gender;
+                            }
+                            entities.Customers.Add(entity);
+                            entities.SaveChanges();
+                            outputs = "Inserted";
+                        }
+                        else  //Update
+                        {
+                            if (Custom.First().RealLegalId == 2)  ///حقوقی
+                            {
+                                entit.CustomerId = Custom.First().CustomerId;
+                                entit.Name = Custom.First().Name;
+                                entit.RegNumber = Custom.First().RegNumber;
+                                entit.EconomicCode = Custom.First().EconomicCode;
+                                if (Custom.First().CustomerTypeId == 0)
+                                    entit.CustomerTypeId = 1;
+                                else
+                                    entit.CustomerTypeId = Custom.First().CustomerTypeId;
+                                entit.RealLegalId = Custom.First().RealLegalId;
+                                entit.RegLocation = Custom.First().RegLocation;
+                                entit.StabDate = Custom.First().StabDate;
+                                entit.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                                entit.ExternalUserId = Custom.First().ExternalUserId;
+                            }
+                            else
+                            {
+                                entit.CustomerId = Custom.First().CustomerId;
+                                entit.Name = Custom.First().Name;
+                                entit.LastName = Custom.First().LastName;
+                                if (Custom.First().CustomerTypeId == 0)
+                                    entit.CustomerTypeId = 1;
+                                else
+                                    entit.CustomerTypeId = Custom.First().CustomerTypeId;
+                                entit.RealLegalId = Custom.First().RealLegalId;
+                                entit.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                                entit.ExternalUserId = Custom.First().ExternalUserId;
+                                entit.BirthDate = Custom.First().BirthDate;
+                                entit.Gender = Custom.First().Gender;
+                            }                            
+                            entities.SaveChanges();
+                            outputs = "Inserted";
+                        }
+                    }
                     else
-                        entity.CustomerTypeId = Custom.First().CustomerTypeId;
-                   entity.RealLegalId = Custom.First().RealLegalId;
-                   entity.RegLocation = Custom.First().RegLocation;
-                   entity.StabDate = Custom.First().StabDate;
-                    entity.StaffNo = Custom.First().StaffNo;
-                    if (!string.IsNullOrEmpty(Custom.First().CEOName))
-                        entity.CEOName = Custom.First().CEOName;
-                    if (!string.IsNullOrEmpty(Custom.First().MainActDescr))
+                    {
+                        entity.CustomerId = Custom.First().CustomerId;
+                        entity.Name = Custom.First().Name;                        
+                        entity.LastName = Custom.First().LastName;
+                        entity.RegNumber = Custom.First().RegNumber;
+                        entity.EconomicCode = (Custom.First().RealLegalId == 1) ? "" : Custom.First().EconomicCode;
+                        if (Custom.First().CustomerTypeId == 0)
+                            entity.CustomerTypeId = 1;
+                        else
+                            entity.CustomerTypeId = Custom.First().CustomerTypeId;
+                        entity.RealLegalId = Custom.First().RealLegalId;
+                        entity.RegLocation = Custom.First().RegLocation;
+                        entity.StabDate = Custom.First().StabDate;
+                        entity.StaffNo = Custom.First().StaffNo;                        
+                        entity.CEOName = Custom.First().CEOName;                        
                         entity.MainActDescr = Custom.First().MainActDescr;
-                    entity.IndustryAct = Custom.First().IndustryAct;                    
-                    entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
-                    entity.ExternalUserId = Custom.First().ExternalUserId;
-                    entity.IndustryTypeId = Custom.First().IndustryTypeId;
-                    if (!string.IsNullOrEmpty(Custom.First().BirthDate))
-                        entity.BirthDate = Custom.First().BirthDate;
-                    if (!string.IsNullOrEmpty(Custom.First().Gender))
+                        entity.IndustryAct = Custom.First().IndustryAct;
+                        entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                        entity.ExternalUserId = Custom.First().ExternalUserId;
+                        entity.IndustryTypeId = Custom.First().IndustryTypeId;                        
+                        entity.BirthDate = Custom.First().BirthDate;                        
                         entity.Gender = Custom.First().Gender;
-
-                    entities.Customers.Add(entity);
-                    entities.SaveChanges();
-                    //Custom.First().CustomerId = (long)entity.CustomerId; //Very very very important, if this is not, each save changes will create new recored again again and again, even update a record will update it and hit save changes button after it will create a new record, This events will occur even there is no contro on duplication.
-                    outputs = "Inserted";
+                        entities.Customers.Add(entity);
+                        entities.SaveChanges();
+                        outputs = "Inserted";
+                    }                                                          
                 }
                 catch (DbEntityValidationException ex)
                 {
