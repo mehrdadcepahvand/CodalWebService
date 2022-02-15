@@ -33,13 +33,28 @@ namespace CustomerWebService.Controllers
         [HttpGet]
         public IEnumerable<vwCustomer> GetByCustomerId(string Id)
         {
-            long cusId = Convert.ToInt64(Id);
+            //long cusId = Convert.ToInt64(Id);
+            var cus_id = Id;
+            var req_id = "";
+            if (Id.Contains('_'))
+            {
+                cus_id = Id.Split('_')[0];
+                req_id = Id.Split('_')[1];
+            }
+            Int64 cusId = Convert.ToInt64(cus_id);
+            Int32 reqId = 0;
+            if (!string.IsNullOrEmpty(req_id) & req_id.ToLower() != "null")
+                reqId = Convert.ToInt32(req_id);
+            List<vwCustomer> a = new List<vwCustomer>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                var a = entities.vwCustomers.Where(x=>x.CustomerId==cusId).ToList();
+                if (reqId != 0)
+                    a = entities.vwCustomers.Where(x => x.RequestId == reqId).ToList();
+                else
+                    a = entities.vwCustomers.Where(x=>x.CustomerId==cusId).ToList();
                 return a;
-            }
-        }
+            }            
+        }        
 
         //Example: http://localhost:4095/api/customer/GetByExterUser
         [AllowAnonymous]
@@ -254,7 +269,7 @@ namespace CustomerWebService.Controllers
             }
             Int64 cusId = Convert.ToInt64(cus_id);
             Int32 reqId = 0;
-            if (!string.IsNullOrEmpty(req_id))
+            if (!string.IsNullOrEmpty(req_id) & req_id.ToLower() != "null")
                 reqId = Convert.ToInt32(req_id);
             List<vwShareholder> a = new List<vwShareholder>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
@@ -297,7 +312,7 @@ namespace CustomerWebService.Controllers
             else cus_id = Id;
             Int64 cusId = Convert.ToInt64(cus_id);
             Int32 reqId = 0;
-            if (!string.IsNullOrEmpty(req_id))
+            if (!string.IsNullOrEmpty(req_id) & req_id.ToLower() != "null")
                 reqId = Convert.ToInt32(req_id);
             List<vwSignatureOwner> a = new List<vwSignatureOwner>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())

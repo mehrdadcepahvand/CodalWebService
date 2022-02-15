@@ -46,7 +46,7 @@ namespace UserWebService.Controllers
                 cus_id = id;
             Int64 cusId = Convert.ToInt64(cus_id);
             Int32 reqId = 0;
-            if (!string.IsNullOrEmpty(req_id))
+            if (!string.IsNullOrEmpty(req_id) & req_id != "null")
                 reqId = Convert.ToInt32(req_id);
             List<vwContact> a = new List<vwContact>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())

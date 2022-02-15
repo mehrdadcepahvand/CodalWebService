@@ -20,5 +20,6 @@ namespace UserWebService.Models
         public string LastName { get; set; }
         public string CreationDate { get; set; }
         public Nullable<int> RealLegalId { get; set; }
+        public Nullable<int> RequestId { get; set; }
     }
 }

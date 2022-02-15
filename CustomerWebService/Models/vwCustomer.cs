@@ -37,5 +37,12 @@ namespace UserWebService.Models
         public string ExternalUserId { get; set; }
         public string BirthDate { get; set; }
         public string Gender { get; set; }
+        public Nullable<long> TurnOverForRequest { get; set; }
+        public Nullable<int> StaffNoForRequest { get; set; }
+        public string Industry { get; set; }
+        public Nullable<int> RequestId { get; set; }
+        public string MainActDescrForRequest { get; set; }
+        public string Province { get; set; }
+        public string City { get; set; }
     }
 }
