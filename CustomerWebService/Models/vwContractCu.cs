@@ -14,12 +14,10 @@ namespace UserWebService.Models
     
     public partial class vwContractCu
     {
-        public string ContractNo { get; set; }
-        public Nullable<long> CustomerId { get; set; }
+        public long CustomerId { get; set; }
         public string Name { get; set; }
         public string LastName { get; set; }
         public string CreationDate { get; set; }
-        public Nullable<int> RealLegalId { get; set; }
-        public Nullable<int> RequestId { get; set; }
+        public int RealLegalId { get; set; }
     }
 }

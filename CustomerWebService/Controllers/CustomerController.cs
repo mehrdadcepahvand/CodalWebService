@@ -427,20 +427,20 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
-        public IEnumerable<vwCustomer> GetByExternalUserId(string id)
+        public IEnumerable<vwCustomerForExtUser> GetByExternalUserId(string id)
         {
             var one = id.Substring(0, 1);
             var two = id.Substring(0, 2);
-            List<vwCustomer> cus = new List<vwCustomer>();
+            List<vwCustomerForExtUser> cus = new List<vwCustomerForExtUser>();
             var identity = (ClaimsIdentity)User.Identity;
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {         
                 if (one=="9")
-                    cus = entities.vwCustomers.Where(e => e.ExternalUserId == id | e.ExternalUserId == ("0" + id)).ToList();
+                    cus = entities.vwCustomerForExtUsers.Where(e => e.ExternalUserId == id | e.ExternalUserId == ("0" + id)).ToList();
                 if (two == "09")
                 {
                     string s = id.Substring(1, id.Length - 1);
-                    cus = entities.vwCustomers.Where(e => e.ExternalUserId == id | e.ExternalUserId == s).ToList();
+                    cus = entities.vwCustomerForExtUsers.Where(e => e.ExternalUserId == id | e.ExternalUserId == s).ToList();
                 }
                 return cus;
             }
