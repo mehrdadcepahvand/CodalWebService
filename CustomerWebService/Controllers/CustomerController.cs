@@ -121,8 +121,7 @@ namespace CustomerWebService.Controllers
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwCustomerRequest> getCustomerRequestAll()
-        {            
-            //var identity = (ClaimsIdentity)User.Identity;
+        {                        
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
                 var a = entities.vwCustomerRequests.ToList();
