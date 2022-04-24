@@ -65,6 +65,7 @@ namespace UserWebService.Models
         public Nullable<int> IndustryTypeId { get; set; }
         public string MainActDescr { get; set; }
         public Nullable<long> Discount { get; set; }
+        public string FinancialStatementYear { get; set; }
     
         public virtual Customer Customer { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

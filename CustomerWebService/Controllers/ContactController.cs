@@ -78,9 +78,10 @@ namespace UserWebService.Controllers
         [HttpPost]
         ///http://localhost:4095/api/contact/CreateShareHolder
         public string CreateShareHolder(List<Shareholder> Share)
-        {
+        {            
             string outputs = "";
             foreach (var item in Share)
+            {                
                 using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
                 {
                     try
@@ -90,7 +91,7 @@ namespace UserWebService.Controllers
                         entity.CustomerId = item.CustomerId;
                         entity.Name = item.Name;
                         entity.LastName = item.LastName;
-                        entity.NationalCode = item.NationalCode;
+                        entity.NationalCode = item.NationalCode;                        
                         entity.StockPercent = item.StockPercent;
 
                         entities.Shareholders.Add(entity);
@@ -105,6 +106,7 @@ namespace UserWebService.Controllers
                             outputs += ex.InnerException.InnerException.Message + "_";
                     }
                 }
+            }
             return outputs;
         }
 

@@ -730,6 +730,7 @@ namespace CustomerWebService.Controllers
                     entity.MainActDescr = id[0].MainActDescr;
                     entity.RankingDeterminSugFee = id[0].RankingDeterminSugFee;
                     entity.ContractSugFee = id[0].ContractSugFee;
+                    entity.FinancialStatementYear = id[0].FinancialStatementYear;
 
                     entities.CustomerRequests.Add(entity);
                     entities.SaveChanges();

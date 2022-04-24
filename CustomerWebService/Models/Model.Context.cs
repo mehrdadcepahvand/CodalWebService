@@ -40,12 +40,12 @@ namespace UserWebService.Models
         public virtual DbSet<vwCustom> vwCustoms { get; set; }
         public virtual DbSet<vwCustomer> vwCustomers { get; set; }
         public virtual DbSet<vwCustomerForExtUser> vwCustomerForExtUsers { get; set; }
-        public virtual DbSet<vwCustomerRequest> vwCustomerRequests { get; set; }
         public virtual DbSet<vwDrpCusForContact> vwDrpCusForContacts { get; set; }
         public virtual DbSet<vwDrpCusForContract> vwDrpCusForContracts { get; set; }
         public virtual DbSet<vwIndustry> vwIndustries { get; set; }
         public virtual DbSet<vwShareholder> vwShareholders { get; set; }
         public virtual DbSet<vwSignatureOwner> vwSignatureOwners { get; set; }
         public virtual DbSet<vwContractCu> vwContractCus { get; set; }
+        public virtual DbSet<vwCustomerRequest> vwCustomerRequests { get; set; }
     }
 }
