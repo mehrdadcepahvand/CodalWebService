@@ -113,6 +113,22 @@
           <Property Name="RequestStatusId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Status" Type="nvarchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="CustomerSMSLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ContractNo" Type="nvarchar" MaxLength="150" />
+          <Property Name="ApplicantMobile" Type="nvarchar" MaxLength="11" />
+          <Property Name="SMSContent1" Type="nvarchar(max)" />
+          <Property Name="SMSDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="SMSTime" Type="nvarchar" MaxLength="50" />
+          <Property Name="ActionTypeId" Type="int" />
+          <Property Name="SMSContent2" Type="nvarchar(max)" />
+          <Property Name="Ret0" Type="nvarchar" MaxLength="500" />
+          <Property Name="Ret1" Type="nvarchar" MaxLength="500" />
+          <Property Name="UserId" Type="nvarchar" MaxLength="250" />
+        </EntityType>
         <EntityType Name="CustomerType">
           <Key>
             <PropertyRef Name="CustomerTypeId" />
@@ -547,6 +563,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerRequest" EntityType="Self.CustomerRequest" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerRequestStatus" EntityType="Self.CustomerRequestStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerSMSLog" EntityType="Self.CustomerSMSLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerType" EntityType="Self.CustomerType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IndustryType" EntityType="Self.IndustryType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="RealLegal" EntityType="Self.RealLegal" Schema="dbo" store:Type="Tables" />
@@ -863,6 +880,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           </AssociationSet>
           <EntitySet Name="vwContractCus" EntityType="Model.vwContractCu" />
           <EntitySet Name="vwCustomerRequests" EntityType="Model.vwCustomerRequest" />
+          <EntitySet Name="CustomerSMSLogs" EntityType="Model.CustomerSMSLog" />
         </EntityContainer>
         <EntityType Name="Contact">
           <Key>
@@ -1392,6 +1410,22 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="Discount" Type="Int64" />
           <Property Name="FinancialStatementYear" Type="String" MaxLength="4" FixedLength="false" Unicode="true" />
         </EntityType>
+        <EntityType Name="CustomerSMSLog">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ContractNo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="ApplicantMobile" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="SMSContent1" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="SMSDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="SMSTime" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ActionTypeId" Type="Int32" />
+          <Property Name="SMSContent2" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Ret0" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Ret1" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="UserId" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -1805,6 +1839,23 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="RequestTypeId" ColumnName="RequestTypeId" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
                 <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerSMSLogs">
+            <EntityTypeMapping TypeName="Model.CustomerSMSLog">
+              <MappingFragment StoreEntitySet="CustomerSMSLog">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="Ret1" ColumnName="Ret1" />
+                <ScalarProperty Name="Ret0" ColumnName="Ret0" />
+                <ScalarProperty Name="SMSContent2" ColumnName="SMSContent2" />
+                <ScalarProperty Name="ActionTypeId" ColumnName="ActionTypeId" />
+                <ScalarProperty Name="SMSTime" ColumnName="SMSTime" />
+                <ScalarProperty Name="SMSDate" ColumnName="SMSDate" />
+                <ScalarProperty Name="SMSContent1" ColumnName="SMSContent1" />
+                <ScalarProperty Name="ApplicantMobile" ColumnName="ApplicantMobile" />
+                <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

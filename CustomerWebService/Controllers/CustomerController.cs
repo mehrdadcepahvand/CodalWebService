@@ -129,7 +129,20 @@ namespace CustomerWebService.Controllers
             }
         }
 
-        
+        //Example: http://localhost:4095/api/customer/getApplicantMobileByContractNo
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public vwCustomerRequest getApplicantMobileByContractNo(string Id)
+        {
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomerRequests.FirstOrDefault(x => x.ContractNo == Id);
+                return a;
+            }
+        }
+
+
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
@@ -258,7 +271,6 @@ namespace CustomerWebService.Controllers
         [HttpGet]
         public IEnumerable<vwShareholder> getShareHolders(string Id)
         {
-
             var cus_id = Id;
             var req_id = "";
             if (Id.Contains('_'))
@@ -443,6 +455,51 @@ namespace CustomerWebService.Controllers
                 }
                 return cus;
             }
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        ///http://localhost:4095/api/customer/InsertCustomer
+        public string InsertCustomerSMSLog(List<CustomerSMSLogViewModel> Custom)                                                
+        {
+            string contractNo = Custom.First().ContractNo;
+            string outputs = "";
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    var entity = new CustomerSMSLog();
+                    if (!string.IsNullOrEmpty(contractNo))
+                    {
+                        entity.ContractNo = contractNo;
+                        entity.ApplicantMobile = Custom.First().ApplicantMobile;
+                        entity.SMSContent1 = Custom.First().SMSContent1;
+                        if (!string.IsNullOrEmpty(Custom.First().SMSContent2))
+                            entity.SMSContent2 = Custom.First().SMSContent2;
+                        entity.ActionTypeId = Custom.First().ActionTypeId;
+                        if (!string.IsNullOrEmpty(Custom.First().Ret0))
+                            entity.Ret0 = Custom.First().Ret0;
+                        if (!string.IsNullOrEmpty(Custom.First().Ret1))
+                            entity.Ret1 = Custom.First().Ret1;
+                        if (!string.IsNullOrEmpty(Custom.First().UserId))
+                            entity.UserId = Custom.First().UserId;
+                        entity.SMSDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                        entity.SMSTime = DateTime.Now.ToString("HH:mm:ss");
+                        entities.CustomerSMSLogs.Add(entity);
+                        entities.SaveChanges();
+                        outputs = "Inserted";
+                    }
+                }
+                catch (DbEntityValidationException ex)
+                {
+                    if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                        outputs = "duplicate";
+                    else
+                        outputs = ex.Message;
+                }
+            }
+                return outputs;
         }
 
         [AllowAnonymous]

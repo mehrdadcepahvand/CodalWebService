@@ -47,5 +47,6 @@ namespace UserWebService.Models
         public virtual DbSet<vwSignatureOwner> vwSignatureOwners { get; set; }
         public virtual DbSet<vwContractCu> vwContractCus { get; set; }
         public virtual DbSet<vwCustomerRequest> vwCustomerRequests { get; set; }
+        public virtual DbSet<CustomerSMSLog> CustomerSMSLogs { get; set; }
     }
 }

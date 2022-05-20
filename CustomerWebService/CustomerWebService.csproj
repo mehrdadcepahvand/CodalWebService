@@ -185,10 +185,14 @@
     <Compile Include="Models\CustomerRequestStatu.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\CustomerSMSLog.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\CustomerType.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\Customer\CustormerViewModel.cs" />
+    <Compile Include="Models\Customer\CustomerSMSLogViewModel.cs" />
+    <Compile Include="Models\Customer\CustomerViewModel.cs" />
     <Compile Include="Models\IndustryType.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
