@@ -12,10 +12,10 @@ namespace UserWebService.Models
     using System;
     using System.Collections.Generic;
     
-    public partial class vwDrpCusForContact
+    public partial class vwDrpCustomerForContact
     {
-        public string Name { get; set; }
         public long CustomerId { get; set; }
+        public string Name { get; set; }
         public string LastName { get; set; }
         public string RegNumber { get; set; }
         public string EconomicCode { get; set; }
@@ -27,5 +27,6 @@ namespace UserWebService.Models
         public string IndustryAct { get; set; }
         public Nullable<int> StaffNo { get; set; }
         public string CEOName { get; set; }
+        public string CreationDate { get; set; }
     }
 }

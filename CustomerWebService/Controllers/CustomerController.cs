@@ -368,12 +368,12 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
-        public IEnumerable<vwDrpCusForContact> GetDrpCusCont()
+        public IEnumerable<vwDrpCustomerForContact> GetDrpCusCont()
         {
             var identity = (ClaimsIdentity)User.Identity;
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                var a = entities.vwDrpCusForContacts.ToList().OrderBy(o => o.Name);
+                var a = entities.vwDrpCustomerForContacts.ToList().OrderBy(o => o.Name);
                 return a;
             }
         }

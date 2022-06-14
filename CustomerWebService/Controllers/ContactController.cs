@@ -110,6 +110,42 @@ namespace UserWebService.Controllers
             return outputs;
         }
 
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        ///http://localhost:4095/api/contact/CreateShareHolder
+        public string UpdateShareHolder(List<Shareholder> Share)
+        {
+            string outputs = "";
+            var id = Share[0].Id;
+                using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+                {
+                try
+                {
+                    var a = entities.Shareholders.FirstOrDefault(f => f.Id == id);
+                    if (a != null)
+                    {
+                        a.RequestId = Share[0].RequestId;
+                        a.CustomerId = Share[0].CustomerId;
+                        a.Name = Share[0].Name;
+                        a.LastName = Share[0].LastName;
+                        a.NationalCode = Share[0].NationalCode;
+                        a.StockPercent = Share[0].StockPercent;
+                        entities.SaveChanges();
+                        outputs += "Updated";
+                    }
+                }
+                catch (DbEntityValidationException ex)
+                {
+                    if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                        outputs += "duplicate ";
+                    else
+                        outputs += ex.InnerException.InnerException.Message;
+                }
+                }            
+            return outputs;
+        }
+
 
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]

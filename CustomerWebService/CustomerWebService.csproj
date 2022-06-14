@@ -241,10 +241,10 @@
     <Compile Include="Models\vwCustomerRequest.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\vwDrpCusForContact.cs">
+    <Compile Include="Models\vwDrpCusForContract.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="Models\vwDrpCusForContract.cs">
+    <Compile Include="Models\vwDrpCustomerForContact.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\vwIndustry.cs">
