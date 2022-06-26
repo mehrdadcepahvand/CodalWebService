@@ -21,7 +21,10 @@ namespace UserWebService.Models
         public int StockPercent { get; set; }
         public string NationalCode { get; set; }
         public Nullable<int> RequestId { get; set; }
+        public Nullable<int> RealLegalId { get; set; }
+        public Nullable<int> LegalTypeId { get; set; }
     
         public virtual CustomerRequest CustomerRequest { get; set; }
+        public virtual RealLegal RealLegal { get; set; }
     }
 }

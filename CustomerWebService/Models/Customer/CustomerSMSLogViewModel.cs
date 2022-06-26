@@ -13,5 +13,6 @@
         public string Ret0 { get; set; }
         public string Ret1 { get; set; }
         public string UserId { get; set; }
+        public int? RequestId { get; set; }
     }
 }

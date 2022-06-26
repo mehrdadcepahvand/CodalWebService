@@ -142,6 +142,20 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        //Example: http://localhost:4095/api/customer/getApplicantMobileByRequestId
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public vwCustomerRequest getApplicantMobileByRequestId(string Id)
+        {
+            Int32 req = Convert.ToInt32(Id);
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomerRequests.FirstOrDefault(x => x.RequestId == req);
+                return a;
+            }
+        }
+
 
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
@@ -178,7 +192,7 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
-        public string UpdateCustomerRequestAll(List<CustomerRequest> Custom)
+        public string UpdateCustomerRequestAll(List<CustomerRequestViewModel> Custom)
         {            
             string outputs = "";
             var nif = Custom.First().RequestId;
@@ -231,6 +245,29 @@ namespace CustomerWebService.Controllers
                             outputs = ex.Message;
                 }
 
+                ///Adding row to RequestReference                                
+                try
+                {
+                    var refEntity = new RequestReference
+                    {
+                        RequestId = Custom.First().RequestId,
+                        ReferencedTo = Custom.First().ReferencedTo,
+                        ReferencedBy = Custom.First().ReferencedBy,
+                        ReferenceDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"))
+                    };
+
+                    entities.RequestReferences.Add(refEntity);
+                    entities.SaveChanges();
+                    outputs = "Updated";
+                }
+                catch (Exception ex)
+                {
+                    if (ex.InnerException.InnerException != null)
+                        if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                            outputs = "duplicate";
+                        else
+                            outputs = ex.Message;
+                }
             }
             return outputs;
         }
@@ -464,15 +501,19 @@ namespace CustomerWebService.Controllers
         public string InsertCustomerSMSLog(List<CustomerSMSLogViewModel> Custom)                                                
         {
             string contractNo = Custom.First().ContractNo;
+            string requestId = Convert.ToString(Custom.First().RequestId);
             string outputs = "";
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
                 try
                 {
                     var entity = new CustomerSMSLog();
-                    if (!string.IsNullOrEmpty(contractNo))
+                    if (!string.IsNullOrEmpty(contractNo) | !string.IsNullOrEmpty(requestId))
                     {
-                        entity.ContractNo = contractNo;
+                        if (!string.IsNullOrEmpty(contractNo))
+                            entity.ContractNo = contractNo;
+                        else if (!string.IsNullOrEmpty(requestId))
+                            entity.ContractNo = requestId;
                         entity.ApplicantMobile = Custom.First().ApplicantMobile;
                         entity.SMSContent1 = Custom.First().SMSContent1;
                         if (!string.IsNullOrEmpty(Custom.First().SMSContent2))

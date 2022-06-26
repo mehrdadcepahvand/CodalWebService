@@ -80,19 +80,25 @@ namespace UserWebService.Controllers
         public string CreateShareHolder(List<Shareholder> Share)
         {            
             string outputs = "";
-            foreach (var item in Share)
-            {                
-                using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
-                {
+
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                int? RequestId = Share[0].RequestId;
+                string NationalCode = Share[0].NationalCode;
+                if (entities.Shareholders.FirstOrDefault(x => x.RequestId == RequestId & x.NationalCode == NationalCode) != null)
+                    outputs += "duplicate ";
+                else
                     try
                     {
                         var entity = new Shareholder();
-                        entity.RequestId = item.RequestId;
-                        entity.CustomerId = item.CustomerId;
-                        entity.Name = item.Name;
-                        entity.LastName = item.LastName;
-                        entity.NationalCode = item.NationalCode;                        
-                        entity.StockPercent = item.StockPercent;
+                        entity.RealLegalId = Share[0].RealLegalId;
+                        entity.LegalTypeId = Share[0].LegalTypeId;
+                        entity.RequestId = Share[0].RequestId;
+                        entity.CustomerId = Share[0].CustomerId;
+                        entity.Name = Share[0].Name;
+                        entity.LastName = Share[0].LastName;
+                        entity.NationalCode = Share[0].NationalCode;
+                        entity.StockPercent = Share[0].StockPercent;
 
                         entities.Shareholders.Add(entity);
                         entities.SaveChanges();
@@ -105,7 +111,6 @@ namespace UserWebService.Controllers
                         else
                             outputs += ex.InnerException.InnerException.Message + "_";
                     }
-                }
             }
             return outputs;
         }
@@ -113,18 +118,20 @@ namespace UserWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
-        ///http://localhost:4095/api/contact/CreateShareHolder
+        ///http://localhost:4095/api/contact/UpdateShareHolder
         public string UpdateShareHolder(List<Shareholder> Share)
         {
-            string outputs = "";
+            string outputs = "";            
             var id = Share[0].Id;
-                using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
-                {
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
                 try
                 {
                     var a = entities.Shareholders.FirstOrDefault(f => f.Id == id);
                     if (a != null)
                     {
+                        a.RealLegalId = Share[0].RealLegalId;
+                        a.LegalTypeId = Share[0].LegalTypeId;
                         a.RequestId = Share[0].RequestId;
                         a.CustomerId = Share[0].CustomerId;
                         a.Name = Share[0].Name;
@@ -142,7 +149,7 @@ namespace UserWebService.Controllers
                     else
                         outputs += ex.InnerException.InnerException.Message;
                 }
-                }            
+            }         
             return outputs;
         }
 
@@ -301,6 +308,38 @@ namespace UserWebService.Controllers
 
                     entities.Contacts.Attach(entity);
                     entities.Contacts.Remove(entity);
+                    entities.SaveChanges();
+                    outputs = "Deleted";
+                }
+                catch (Exception ex)
+                {
+                    outputs = ex.InnerException.InnerException.Message;
+                }
+            }
+            return outputs;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string DestroyShare(List<vwShareholder> Contact)
+        {
+            if (!ModelState.IsValid)
+            {
+                return "Error in input data";
+            }
+
+            string outputs = "";
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    var entity = new Shareholder
+                    {
+                        Id = Contact.First().Id
+                    };
+                    entities.Shareholders.Attach(entity);
+                    entities.Shareholders.Remove(entity);
                     entities.SaveChanges();
                     outputs = "Deleted";
                 }

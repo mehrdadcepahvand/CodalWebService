@@ -21,5 +21,7 @@ namespace UserWebService.Models
         public long CustomerId { get; set; }
         public string NationalCode { get; set; }
         public Nullable<int> RequestId { get; set; }
+        public Nullable<int> RealLegalId { get; set; }
+        public Nullable<int> LegalTypeId { get; set; }
     }
 }
