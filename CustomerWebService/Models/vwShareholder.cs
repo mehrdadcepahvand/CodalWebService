@@ -23,5 +23,12 @@ namespace UserWebService.Models
         public Nullable<int> RequestId { get; set; }
         public Nullable<int> RealLegalId { get; set; }
         public Nullable<int> LegalTypeId { get; set; }
+        public Nullable<int> EconomicSectorTypeId { get; set; }
+        public Nullable<int> OwnerQualificationScore { get; set; }
+        public Nullable<int> StrategicImportanceScore { get; set; }
+        public Nullable<int> EconomicSectorScore { get; set; }
+        public Nullable<int> GoverningLawsScore { get; set; }
+        public Nullable<int> LegalTypeScore { get; set; }
+        public Nullable<double> WeightedAverage { get; set; }
     }
 }

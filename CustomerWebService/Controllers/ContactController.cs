@@ -92,14 +92,14 @@ namespace UserWebService.Controllers
                     {
                         var entity = new Shareholder();
                         entity.RealLegalId = Share[0].RealLegalId;
-                        entity.LegalTypeId = Share[0].LegalTypeId;
+                        entity.LegalTypeId = Share[0].LegalTypeId;                        
                         entity.RequestId = Share[0].RequestId;
                         entity.CustomerId = Share[0].CustomerId;
                         entity.Name = Share[0].Name;
                         entity.LastName = Share[0].LastName;
                         entity.NationalCode = Share[0].NationalCode;
                         entity.StockPercent = Share[0].StockPercent;
-
+                        entity.EconomicSectorTypeId = Share[0].EconomicSectorTypeId;
                         entities.Shareholders.Add(entity);
                         entities.SaveChanges();
                         outputs += "Inserted_";
@@ -132,12 +132,21 @@ namespace UserWebService.Controllers
                     {
                         a.RealLegalId = Share[0].RealLegalId;
                         a.LegalTypeId = Share[0].LegalTypeId;
+                        a.EconomicSectorTypeId = Share[0].EconomicSectorTypeId;
                         a.RequestId = Share[0].RequestId;
                         a.CustomerId = Share[0].CustomerId;
                         a.Name = Share[0].Name;
                         a.LastName = Share[0].LastName;
                         a.NationalCode = Share[0].NationalCode;
                         a.StockPercent = Share[0].StockPercent;
+
+                        ///Reset Scores because the above parameters are changed
+                        a.OwnerQualificationScore = null;                        
+                        a.StrategicImportanceScore = null;                        
+                        a.EconomicSectorScore = null;
+                        a.GoverningLawsScore = null;
+                        a.LegalTypeScore = null;
+                        a.WeightedAverage = null;
                         entities.SaveChanges();
                         outputs += "Updated";
                     }
@@ -150,6 +159,53 @@ namespace UserWebService.Controllers
                         outputs += ex.InnerException.InnerException.Message;
                 }
             }         
+            return outputs;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        ///http://localhost:4095/api/contact/UpdateShareHolderScore
+        public string UpdateShareHolderScore(List<Shareholder> Share)
+        {
+            string outputs = "";
+            var id = Share[0].Id;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    var a = entities.Shareholders.FirstOrDefault(f => f.Id == id);
+                    if (a != null)
+                    {                        
+                        ///Scores
+                        if (Share[0].OwnerQualificationScore != null)
+                            a.OwnerQualificationScore = Share[0].OwnerQualificationScore;
+                        if (Share[0].StrategicImportanceScore != null)
+                            a.StrategicImportanceScore = Share[0].StrategicImportanceScore;
+                        if (Share[0].EconomicSectorScore != null)
+                            a.EconomicSectorScore = Share[0].EconomicSectorScore;
+                        if (Share[0].GoverningLawsScore != null)
+                            a.GoverningLawsScore = Share[0].GoverningLawsScore;
+                        if (Share[0].LegalTypeScore != null)
+                            a.LegalTypeScore = Share[0].LegalTypeScore;
+                        if (Share[0].WeightedAverage != null)
+                            a.WeightedAverage = Share[0].WeightedAverage;
+                        if (Share[0].SurveyBy != null)
+                            a.SurveyBy = Share[0].SurveyBy;
+                        a.SurveyDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+
+                        entities.SaveChanges();
+                        outputs += "Updated";
+                    }
+                }
+                catch (DbEntityValidationException ex)
+                {
+                    if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                        outputs += "duplicate ";
+                    else
+                        outputs += ex.InnerException.InnerException.Message;
+                }
+            }
             return outputs;
         }
 

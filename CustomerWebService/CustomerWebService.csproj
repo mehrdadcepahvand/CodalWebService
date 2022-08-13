@@ -194,6 +194,9 @@
     <Compile Include="Models\Customer\CustomerSMSLogViewModel.cs" />
     <Compile Include="Models\Customer\CustomerRequestViewModel.cs" />
     <Compile Include="Models\Customer\CustomerViewModel.cs" />
+    <Compile Include="Models\EconomicSectorType.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\IndustryType.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>

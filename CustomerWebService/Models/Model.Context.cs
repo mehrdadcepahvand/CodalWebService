@@ -32,6 +32,7 @@ namespace UserWebService.Models
         public virtual DbSet<CustomerRequestStatu> CustomerRequestStatus { get; set; }
         public virtual DbSet<CustomerSMSLog> CustomerSMSLogs { get; set; }
         public virtual DbSet<CustomerType> CustomerTypes { get; set; }
+        public virtual DbSet<EconomicSectorType> EconomicSectorTypes { get; set; }
         public virtual DbSet<IndustryType> IndustryTypes { get; set; }
         public virtual DbSet<LegalType> LegalTypes { get; set; }
         public virtual DbSet<RealLegal> RealLegals { get; set; }

@@ -136,6 +136,13 @@
           <Property Name="CustomerTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <EntityType Name="EconomicSectorType">
+          <Key>
+            <PropertyRef Name="EconomicSectorTypeId" />
+          </Key>
+          <Property Name="EconomicSectorTypeId" Type="int" Nullable="false" />
+          <Property Name="EconomicSectorType" Type="nvarchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="IndustryType">
           <Key>
             <PropertyRef Name="IndustryTypeId" />
@@ -181,6 +188,15 @@
           <Property Name="RequestId" Type="int" />
           <Property Name="RealLegalId" Type="int" />
           <Property Name="LegalTypeId" Type="int" />
+          <Property Name="EconomicSectorTypeId" Type="int" />
+          <Property Name="OwnerQualificationScore" Type="int" />
+          <Property Name="StrategicImportanceScore" Type="int" />
+          <Property Name="EconomicSectorScore" Type="int" />
+          <Property Name="GoverningLawsScore" Type="int" />
+          <Property Name="LegalTypeScore" Type="int" />
+          <Property Name="WeightedAverage" Type="float" />
+          <Property Name="SurveyDate" Type="nvarchar" MaxLength="50" />
+          <Property Name="SurveyBy" Type="nvarchar" MaxLength="150" />
         </EntityType>
         <EntityType Name="SignatureOwners">
           <Key>
@@ -467,6 +483,13 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwShareholders' does not have a p
           <Property Name="RequestId" Type="int" />
           <Property Name="RealLegalId" Type="int" />
           <Property Name="LegalTypeId" Type="int" />
+          <Property Name="EconomicSectorTypeId" Type="int" />
+          <Property Name="OwnerQualificationScore" Type="int" />
+          <Property Name="StrategicImportanceScore" Type="int" />
+          <Property Name="EconomicSectorScore" Type="int" />
+          <Property Name="GoverningLawsScore" Type="int" />
+          <Property Name="LegalTypeScore" Type="int" />
+          <Property Name="WeightedAverage" Type="float" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -605,6 +628,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="CustomerRequestStatus" EntityType="Self.CustomerRequestStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSMSLog" EntityType="Self.CustomerSMSLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerType" EntityType="Self.CustomerType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EconomicSectorType" EntityType="Self.EconomicSectorType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IndustryType" EntityType="Self.IndustryType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LegalType" EntityType="Self.LegalType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="RealLegal" EntityType="Self.RealLegal" Schema="dbo" store:Type="Tables" />
@@ -821,7 +845,14 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwShareholders].[NationalCode] AS [NationalCode], 
     [vwShareholders].[RequestId] AS [RequestId], 
     [vwShareholders].[RealLegalId] AS [RealLegalId], 
-    [vwShareholders].[LegalTypeId] AS [LegalTypeId]
+    [vwShareholders].[LegalTypeId] AS [LegalTypeId], 
+    [vwShareholders].[EconomicSectorTypeId] AS [EconomicSectorTypeId], 
+    [vwShareholders].[OwnerQualificationScore] AS [OwnerQualificationScore], 
+    [vwShareholders].[StrategicImportanceScore] AS [StrategicImportanceScore], 
+    [vwShareholders].[EconomicSectorScore] AS [EconomicSectorScore], 
+    [vwShareholders].[GoverningLawsScore] AS [GoverningLawsScore], 
+    [vwShareholders].[LegalTypeScore] AS [LegalTypeScore], 
+    [vwShareholders].[WeightedAverage] AS [WeightedAverage]
     FROM [dbo].[vwShareholders] AS [vwShareholders]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwSignatureOwners" EntityType="Self.vwSignatureOwners" store:Type="Views" store:Schema="dbo">
@@ -888,6 +919,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="CustomerRequestStatus" EntityType="Model.CustomerRequestStatu" />
           <EntitySet Name="CustomerSMSLogs" EntityType="Model.CustomerSMSLog" />
           <EntitySet Name="CustomerTypes" EntityType="Model.CustomerType" />
+          <EntitySet Name="EconomicSectorTypes" EntityType="Model.EconomicSectorType" />
           <EntitySet Name="IndustryTypes" EntityType="Model.IndustryType" />
           <EntitySet Name="LegalTypes" EntityType="Model.LegalType" />
           <EntitySet Name="RealLegals" EntityType="Model.RealLegal" />
@@ -1086,6 +1118,13 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="Type" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Customers" Relationship="Model.FK_Customer_CustomerType" FromRole="CustomerType" ToRole="Customer" />
         </EntityType>
+        <EntityType Name="EconomicSectorType">
+          <Key>
+            <PropertyRef Name="EconomicSectorTypeId" />
+          </Key>
+          <Property Name="EconomicSectorTypeId" Type="Int32" Nullable="false" />
+          <Property Name="EconomicSectorType1" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
         <EntityType Name="IndustryType">
           <Key>
             <PropertyRef Name="IndustryTypeId" />
@@ -1134,6 +1173,15 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="RequestId" Type="Int32" />
           <Property Name="RealLegalId" Type="Int32" />
           <Property Name="LegalTypeId" Type="Int32" />
+          <Property Name="EconomicSectorTypeId" Type="Int32" />
+          <Property Name="OwnerQualificationScore" Type="Int32" />
+          <Property Name="StrategicImportanceScore" Type="Int32" />
+          <Property Name="EconomicSectorScore" Type="Int32" />
+          <Property Name="GoverningLawsScore" Type="Int32" />
+          <Property Name="LegalTypeScore" Type="Int32" />
+          <Property Name="WeightedAverage" Type="Double" />
+          <Property Name="SurveyDate" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SurveyBy" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="CustomerRequest" Relationship="Model.FK_Shareholders_CustomerRequest" FromRole="Shareholder" ToRole="CustomerRequest" />
           <NavigationProperty Name="RealLegal" Relationship="Model.FK_Shareholders_RealLegal" FromRole="Shareholder" ToRole="RealLegal" />
         </EntityType>
@@ -1401,6 +1449,13 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="RequestId" Type="Int32" />
           <Property Name="RealLegalId" Type="Int32" />
           <Property Name="LegalTypeId" Type="Int32" />
+          <Property Name="EconomicSectorTypeId" Type="Int32" />
+          <Property Name="OwnerQualificationScore" Type="Int32" />
+          <Property Name="StrategicImportanceScore" Type="Int32" />
+          <Property Name="EconomicSectorScore" Type="Int32" />
+          <Property Name="GoverningLawsScore" Type="Int32" />
+          <Property Name="LegalTypeScore" Type="Int32" />
+          <Property Name="WeightedAverage" Type="Double" />
         </EntityType>
         <EntityType Name="vwSignatureOwner">
           <Key>
@@ -1673,6 +1728,14 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="EconomicSectorTypes">
+            <EntityTypeMapping TypeName="Model.EconomicSectorType">
+              <MappingFragment StoreEntitySet="EconomicSectorType">
+                <ScalarProperty Name="EconomicSectorType1" ColumnName="EconomicSectorType" />
+                <ScalarProperty Name="EconomicSectorTypeId" ColumnName="EconomicSectorTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="IndustryTypes">
             <EntityTypeMapping TypeName="Model.IndustryType">
               <MappingFragment StoreEntitySet="IndustryType">
@@ -1712,6 +1775,15 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="Shareholders">
             <EntityTypeMapping TypeName="Model.Shareholder">
               <MappingFragment StoreEntitySet="Shareholders">
+                <ScalarProperty Name="SurveyBy" ColumnName="SurveyBy" />
+                <ScalarProperty Name="SurveyDate" ColumnName="SurveyDate" />
+                <ScalarProperty Name="WeightedAverage" ColumnName="WeightedAverage" />
+                <ScalarProperty Name="LegalTypeScore" ColumnName="LegalTypeScore" />
+                <ScalarProperty Name="GoverningLawsScore" ColumnName="GoverningLawsScore" />
+                <ScalarProperty Name="EconomicSectorScore" ColumnName="EconomicSectorScore" />
+                <ScalarProperty Name="StrategicImportanceScore" ColumnName="StrategicImportanceScore" />
+                <ScalarProperty Name="OwnerQualificationScore" ColumnName="OwnerQualificationScore" />
+                <ScalarProperty Name="EconomicSectorTypeId" ColumnName="EconomicSectorTypeId" />
                 <ScalarProperty Name="LegalTypeId" ColumnName="LegalTypeId" />
                 <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
                 <ScalarProperty Name="RequestId" ColumnName="RequestId" />
@@ -1964,6 +2036,13 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwShareholders">
             <EntityTypeMapping TypeName="Model.vwShareholder">
               <MappingFragment StoreEntitySet="vwShareholders">
+                <ScalarProperty Name="WeightedAverage" ColumnName="WeightedAverage" />
+                <ScalarProperty Name="LegalTypeScore" ColumnName="LegalTypeScore" />
+                <ScalarProperty Name="GoverningLawsScore" ColumnName="GoverningLawsScore" />
+                <ScalarProperty Name="EconomicSectorScore" ColumnName="EconomicSectorScore" />
+                <ScalarProperty Name="StrategicImportanceScore" ColumnName="StrategicImportanceScore" />
+                <ScalarProperty Name="OwnerQualificationScore" ColumnName="OwnerQualificationScore" />
+                <ScalarProperty Name="EconomicSectorTypeId" ColumnName="EconomicSectorTypeId" />
                 <ScalarProperty Name="LegalTypeId" ColumnName="LegalTypeId" />
                 <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
                 <ScalarProperty Name="RequestId" ColumnName="RequestId" />
