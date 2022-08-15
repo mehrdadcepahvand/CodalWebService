@@ -25,5 +25,6 @@ namespace UserWebService.Models
         public string Ret0 { get; set; }
         public string Ret1 { get; set; }
         public string UserId { get; set; }
+        public string Type { get; set; }
     }
 }

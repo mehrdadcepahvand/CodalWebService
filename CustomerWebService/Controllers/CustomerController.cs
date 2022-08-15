@@ -523,6 +523,8 @@ namespace CustomerWebService.Controllers
                             entity.Ret0 = Custom.First().Ret0;
                         if (!string.IsNullOrEmpty(Custom.First().Ret1))
                             entity.Ret1 = Custom.First().Ret1;
+                        if (!string.IsNullOrEmpty(Custom.First().Type))
+                            entity.Type = Custom.First().Type;
                         if (!string.IsNullOrEmpty(Custom.First().UserId))
                             entity.UserId = Custom.First().UserId;
                         entity.SMSDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));

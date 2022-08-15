@@ -30,5 +30,7 @@ namespace UserWebService.Models
         public Nullable<int> GoverningLawsScore { get; set; }
         public Nullable<int> LegalTypeScore { get; set; }
         public Nullable<double> WeightedAverage { get; set; }
+        public string SurveyDate { get; set; }
+        public string SurveyBy { get; set; }
     }
 }

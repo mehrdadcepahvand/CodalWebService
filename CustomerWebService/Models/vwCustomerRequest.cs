@@ -74,5 +74,7 @@ namespace UserWebService.Models
         public string ReferencedBy { get; set; }
         public string RefName { get; set; }
         public string RefLastName { get; set; }
+        public string Represent { get; set; }
+        public string RepMobileNo { get; set; }
     }
 }

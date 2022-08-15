@@ -128,6 +128,7 @@
           <Property Name="Ret0" Type="nvarchar" MaxLength="500" />
           <Property Name="Ret1" Type="nvarchar" MaxLength="500" />
           <Property Name="UserId" Type="nvarchar" MaxLength="250" />
+          <Property Name="Type" Type="nvarchar" MaxLength="150" />
         </EntityType>
         <EntityType Name="CustomerType">
           <Key>
@@ -195,7 +196,7 @@
           <Property Name="GoverningLawsScore" Type="int" />
           <Property Name="LegalTypeScore" Type="int" />
           <Property Name="WeightedAverage" Type="float" />
-          <Property Name="SurveyDate" Type="nvarchar" MaxLength="50" />
+          <Property Name="SurveyDate" Type="nvarchar" MaxLength="10" />
           <Property Name="SurveyBy" Type="nvarchar" MaxLength="150" />
         </EntityType>
         <EntityType Name="SignatureOwners">
@@ -418,6 +419,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have 
           <Property Name="ReferencedBy" Type="nvarchar" MaxLength="50" />
           <Property Name="RefName" Type="nvarchar" MaxLength="50" />
           <Property Name="RefLastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Represent" Type="nvarchar" MaxLength="50" />
+          <Property Name="RepMobileNo" Type="nvarchar" MaxLength="12" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -490,6 +493,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwShareholders' does not have a p
           <Property Name="GoverningLawsScore" Type="int" />
           <Property Name="LegalTypeScore" Type="int" />
           <Property Name="WeightedAverage" Type="float" />
+          <Property Name="SurveyDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="SurveyBy" Type="nvarchar" MaxLength="150" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -800,7 +805,9 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerRequest].[ReferenceDate] AS [ReferenceDate], 
     [vwCustomerRequest].[ReferencedBy] AS [ReferencedBy], 
     [vwCustomerRequest].[RefName] AS [RefName], 
-    [vwCustomerRequest].[RefLastName] AS [RefLastName]
+    [vwCustomerRequest].[RefLastName] AS [RefLastName], 
+    [vwCustomerRequest].[Represent] AS [Represent], 
+    [vwCustomerRequest].[RepMobileNo] AS [RepMobileNo]
     FROM [dbo].[vwCustomerRequest] AS [vwCustomerRequest]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwDrpCusForContract" EntityType="Self.vwDrpCusForContract" store:Type="Views" store:Schema="dbo">
@@ -852,7 +859,9 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwShareholders].[EconomicSectorScore] AS [EconomicSectorScore], 
     [vwShareholders].[GoverningLawsScore] AS [GoverningLawsScore], 
     [vwShareholders].[LegalTypeScore] AS [LegalTypeScore], 
-    [vwShareholders].[WeightedAverage] AS [WeightedAverage]
+    [vwShareholders].[WeightedAverage] AS [WeightedAverage], 
+    [vwShareholders].[SurveyDate] AS [SurveyDate], 
+    [vwShareholders].[SurveyBy] AS [SurveyBy]
     FROM [dbo].[vwShareholders] AS [vwShareholders]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwSignatureOwners" EntityType="Self.vwSignatureOwners" store:Type="Views" store:Schema="dbo">
@@ -1109,6 +1118,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="Ret0" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="Ret1" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="UserId" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Type" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="CustomerType">
           <Key>
@@ -1180,7 +1190,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="GoverningLawsScore" Type="Int32" />
           <Property Name="LegalTypeScore" Type="Int32" />
           <Property Name="WeightedAverage" Type="Double" />
-          <Property Name="SurveyDate" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SurveyDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="SurveyBy" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="CustomerRequest" Relationship="Model.FK_Shareholders_CustomerRequest" FromRole="Shareholder" ToRole="CustomerRequest" />
           <NavigationProperty Name="RealLegal" Relationship="Model.FK_Shareholders_RealLegal" FromRole="Shareholder" ToRole="RealLegal" />
@@ -1392,6 +1402,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="ReferencedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="RefName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="RefLastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Represent" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RepMobileNo" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="vwDrpCusForContract">
           <Key>
@@ -1456,6 +1468,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="GoverningLawsScore" Type="Int32" />
           <Property Name="LegalTypeScore" Type="Int32" />
           <Property Name="WeightedAverage" Type="Double" />
+          <Property Name="SurveyDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="SurveyBy" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="vwSignatureOwner">
           <Key>
@@ -1706,6 +1720,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="CustomerSMSLogs">
             <EntityTypeMapping TypeName="Model.CustomerSMSLog">
               <MappingFragment StoreEntitySet="CustomerSMSLog">
+                <ScalarProperty Name="Type" ColumnName="Type" />
                 <ScalarProperty Name="UserId" ColumnName="UserId" />
                 <ScalarProperty Name="Ret1" ColumnName="Ret1" />
                 <ScalarProperty Name="Ret0" ColumnName="Ret0" />
@@ -1932,6 +1947,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwCustomerRequests">
             <EntityTypeMapping TypeName="Model.vwCustomerRequest">
               <MappingFragment StoreEntitySet="vwCustomerRequest">
+                <ScalarProperty Name="RepMobileNo" ColumnName="RepMobileNo" />
+                <ScalarProperty Name="Represent" ColumnName="Represent" />
                 <ScalarProperty Name="RefLastName" ColumnName="RefLastName" />
                 <ScalarProperty Name="RefName" ColumnName="RefName" />
                 <ScalarProperty Name="ReferencedBy" ColumnName="ReferencedBy" />
@@ -2036,6 +2053,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwShareholders">
             <EntityTypeMapping TypeName="Model.vwShareholder">
               <MappingFragment StoreEntitySet="vwShareholders">
+                <ScalarProperty Name="SurveyBy" ColumnName="SurveyBy" />
+                <ScalarProperty Name="SurveyDate" ColumnName="SurveyDate" />
                 <ScalarProperty Name="WeightedAverage" ColumnName="WeightedAverage" />
                 <ScalarProperty Name="LegalTypeScore" ColumnName="LegalTypeScore" />
                 <ScalarProperty Name="GoverningLawsScore" ColumnName="GoverningLawsScore" />

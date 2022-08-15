@@ -14,5 +14,8 @@
         public string Ret1 { get; set; }
         public string UserId { get; set; }
         public int? RequestId { get; set; }
+        public string Type { get; set; }
+        public string Represent { get; set; }
+        public string RepMobileNo { get; set; }
     }
 }
