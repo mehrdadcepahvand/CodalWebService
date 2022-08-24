@@ -76,5 +76,6 @@ namespace UserWebService.Models
         public string RefLastName { get; set; }
         public string Represent { get; set; }
         public string RepMobileNo { get; set; }
+        public string ContractRefTo { get; set; }
     }
 }
