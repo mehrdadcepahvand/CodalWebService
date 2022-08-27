@@ -497,7 +497,7 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
-        ///http://localhost:4095/api/customer/InsertCustomer
+        ///http://localhost:4095/api/customer/InsertCustomerSMSLog
         public string InsertCustomerSMSLog(List<CustomerSMSLogViewModel> Custom)                                                
         {
             string contractNo = Custom.First().ContractNo;
