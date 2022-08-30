@@ -77,5 +77,9 @@ namespace UserWebService.Models
         public string Represent { get; set; }
         public string RepMobileNo { get; set; }
         public string ContractRefTo { get; set; }
+        public string Path { get; set; }
+        public string FileName { get; set; }
+        public string extension { get; set; }
+        public string size { get; set; }
     }
 }

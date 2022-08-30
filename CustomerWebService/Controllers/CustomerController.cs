@@ -91,7 +91,22 @@ namespace CustomerWebService.Controllers
         public IEnumerable<vwCustomerRequest> getCustomerRequest(string Id)
         {
             Int64 cusId = Convert.ToInt64(Id.Split(',')[0]);
-            //Int32 requestId = Convert.ToInt32(customerId.Split(',')[1]);  in the future
+            Int32 requestId = Convert.ToInt32(Id.Split(',')[1]);
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomerRequests.Where(x => x.CustomerId == cusId & x.RequestId == requestId).ToList();
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/GetAllCustomerRequests
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerRequest> GetAllCustomerRequests(string Id)
+        {
+            Int64 cusId = Convert.ToInt64(Id.Split(',')[0]);            
             var identity = (ClaimsIdentity)User.Identity;
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
@@ -99,6 +114,7 @@ namespace CustomerWebService.Controllers
                 return a;
             }
         }
+        
 
         //Example: http://localhost:4095/api/customer/getCustomerRequestByReqId
         [AllowAnonymous]
@@ -848,6 +864,36 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
+        public string UpdateCustomerRequestForAttach(List<CustomerRequest> id)
+        {
+            string output = "";
+            int? requestId = id[0].RequestId;
+            try
+            {
+                using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+                {
+                    var entity = entities.CustomerRequests.FirstOrDefault(x => x.RequestId == requestId);
+                    if (entity != null)
+                    {
+                        entity.Path = id[0].Path;
+                        entity.FileName = id[0].FileName;
+                        entity.extension = id[0].extension;
+                        entity.size = id[0].size;
+                        entities.SaveChanges();
+                        output = "Updated";
+                    }                        
+                }
+            }
+            catch (Exception ex)
+            {
+                output = ex.Message;
+            }
+            return output;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
         public string updateInterestStatus(List<string> id)
         {
             long cusId = Convert.ToInt64(id[0]);
@@ -882,23 +928,25 @@ namespace CustomerWebService.Controllers
         {
 
             Int64 customerId = Convert.ToInt64(id[0]);
-            string sendByWho = id[1];
-            string status = id[2];
-            string dscr = id[3];
-            int source = Convert.ToInt32(id[4]);
+            int requestId = Convert.ToInt32(id[1]);
+            string sendByWho = id[2];
+            string status = id[3];
+            string dscr = id[4];
+            int source = Convert.ToInt32(id[5]);
             string insVer = "";
             string insDate = "";
-            if (id.Count >= 6)
+             
+            if (id.Count >= 7)
             {
-                insVer = id[5];
-                insDate = id[6];
+                insVer = id[6];
+                insDate = id[7];
             }
             string output = "";
             try
             {
                 using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
                 {
-                    var entity = entities.CustomerRequests.FirstOrDefault(x => x.CustomerId == customerId);  //RequestId shoud be added to this in the future!                    
+                    var entity = entities.CustomerRequests.FirstOrDefault(x => x.CustomerId == customerId & x.RequestId == requestId);  
                     if (entity != null)
                     {
 
@@ -923,43 +971,43 @@ namespace CustomerWebService.Controllers
                         {
                             entity.RankManagerReportToCeoDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                             entity.RankManagerReportDescription = dscr;
-                            entity.HaveTimeAndSourceTypeId = source;
+                            entity.HaveTimeAndSourceTypeId = source;                            
                         }
                         else if (sendByWho == "CEOFeas")
                         {
-                            int ceoStatus = Convert.ToInt32(id[4]);
-                            int ceoDecision = Convert.ToInt32(id[5]);
+                            int ceoStatus = Convert.ToInt32(id[5]);
+                            int ceoDecision = Convert.ToInt32(id[6]);
                             if (ceoStatus != 0)
                             {
-                                if (string.IsNullOrEmpty(id[14]))
+                                if (string.IsNullOrEmpty(id[15]))
                                 {
-                                    if (id[4] != "")
+                                    if (id[5] != "")
                                         entity.CEOFeasStatusDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                                 }
                                 else
-                                    entity.CEOFeasStatusDate = id[14];
+                                    entity.CEOFeasStatusDate = id[15];
                             }
                             entity.CEOFeasDescription = dscr;
                             entity.CEOFeasStatusTypeId = ceoStatus;
                             entity.CEOFeasDecisionTypeId = ceoDecision;
                             if (ceoDecision != 0)
                             {
-                                if (string.IsNullOrEmpty(id[15]))
+                                if (string.IsNullOrEmpty(id[16]))
                                 {
-                                    if (id[5] != "")
+                                    if (id[6] != "")
                                         entity.CEOFeasDecisionDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                                 }
                                 else
-                                    entity.CEOFeasDecisionDate = id[15];
+                                    entity.CEOFeasDecisionDate = id[16];
                             }
-                            entity.TotalSalary = (id[6]=="") ? 0: Convert.ToInt64(id[6]);
-                            entity.ProfitPercent = (id[7] == "") ? 0 : Convert.ToInt32(id[7]);
-                            entity.OverloadPercent = (id[8] == "") ? 0 : Convert.ToInt32(id[8]);
-                            entity.TotalCost = (id[9] == "") ? 0 : Convert.ToInt64(id[9]);
-                            entity.RankingDeterminSugFee = (id[10] == "") ? 0 : Convert.ToInt64(id[10]);
-                            entity.RankMonitoringSugFee = (id[11] == "") ? 0 : Convert.ToInt64(id[11]);
-                            entity.StockRankingSugFee = (id[12] == "") ? 0 : Convert.ToInt64(id[12]);
-                            entity.ContractSugFee = (id[13] == "") ? 0 : Convert.ToInt64(id[13]);
+                            entity.TotalSalary = (id[7]=="") ? 0: Convert.ToInt64(id[7]);
+                            entity.ProfitPercent = (id[8] == "") ? 0 : Convert.ToInt32(id[8]);
+                            entity.OverloadPercent = (id[9] == "") ? 0 : Convert.ToInt32(id[9]);
+                            entity.TotalCost = (id[10] == "") ? 0 : Convert.ToInt64(id[10]);
+                            entity.RankingDeterminSugFee = (id[11] == "") ? 0 : Convert.ToInt64(id[11]);
+                            entity.RankMonitoringSugFee = (id[12] == "") ? 0 : Convert.ToInt64(id[12]);
+                            entity.StockRankingSugFee = (id[13] == "") ? 0 : Convert.ToInt64(id[13]);
+                            entity.ContractSugFee = (id[14] == "") ? 0 : Convert.ToInt64(id[14]);
                         }
                         entities.SaveChanges();
                         output = "Updated";
