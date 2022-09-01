@@ -106,7 +106,11 @@ namespace CustomerWebService.Controllers
         [HttpGet]
         public IEnumerable<vwCustomerRequest> GetAllCustomerRequests(string Id)
         {
-            Int64 cusId = Convert.ToInt64(Id.Split(',')[0]);            
+            Int64 cusId;
+            if (Id.Contains(","))
+                cusId = Convert.ToInt64(Id.Split(',')[0]);
+            else
+                cusId = Convert.ToInt64(Id);
             var identity = (ClaimsIdentity)User.Identity;
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
