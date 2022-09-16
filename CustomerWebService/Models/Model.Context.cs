@@ -39,6 +39,7 @@ namespace UserWebService.Models
         public virtual DbSet<RequestReference> RequestReferences { get; set; }
         public virtual DbSet<Shareholder> Shareholders { get; set; }
         public virtual DbSet<SignatureOwner> SignatureOwners { get; set; }
+        public virtual DbSet<sysdiagram> sysdiagrams { get; set; }
         public virtual DbSet<vwContact> vwContacts { get; set; }
         public virtual DbSet<vwContactCu> vwContactCus { get; set; }
         public virtual DbSet<vwContractCu> vwContractCus { get; set; }

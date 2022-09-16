@@ -18,7 +18,6 @@ namespace UserWebService.Models
         public RealLegal()
         {
             this.Customers = new HashSet<Customer>();
-            this.Shareholders = new HashSet<Shareholder>();
         }
     
         public int RealLegalId { get; set; }
@@ -26,7 +25,5 @@ namespace UserWebService.Models
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Customer> Customers { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Shareholder> Shareholders { get; set; }
     }
 }

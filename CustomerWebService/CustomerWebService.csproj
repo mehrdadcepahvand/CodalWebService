@@ -230,6 +230,9 @@
     <Compile Include="Models\SignatureOwner.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\sysdiagram.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\vwContact.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>

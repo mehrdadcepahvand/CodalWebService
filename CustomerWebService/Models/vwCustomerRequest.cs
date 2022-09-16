@@ -80,6 +80,6 @@ namespace UserWebService.Models
         public string Path { get; set; }
         public string FileName { get; set; }
         public string extension { get; set; }
-        public string size { get; set; }
+        public Nullable<int> size { get; set; }
     }
 }
