@@ -69,7 +69,7 @@ namespace UserWebService.Models
         public string Path { get; set; }
         public string FileName { get; set; }
         public string extension { get; set; }
-        public string size { get; set; }
+        public Nullable<int> size { get; set; }
     
         public virtual Customer Customer { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

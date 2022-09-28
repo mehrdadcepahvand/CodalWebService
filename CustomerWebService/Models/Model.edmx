@@ -108,7 +108,7 @@
           <Property Name="Path" Type="nvarchar" MaxLength="500" />
           <Property Name="FileName" Type="nvarchar" MaxLength="250" />
           <Property Name="extension" Type="nvarchar" MaxLength="10" />
-          <Property Name="size" Type="nchar" MaxLength="10" />
+          <Property Name="size" Type="int" />
         </EntityType>
         <EntityType Name="CustomerRequestStatus">
           <Key>
@@ -1101,7 +1101,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="Path" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="FileName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="extension" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="size" Type="String" MaxLength="10" FixedLength="true" Unicode="true" />
+          <Property Name="size" Type="Int32" />
           <NavigationProperty Name="Customer" Relationship="Model.FK_CustomerRequest_Customer" FromRole="CustomerRequest" ToRole="Customer" />
           <NavigationProperty Name="Shareholders" Relationship="Model.FK_Shareholders_CustomerRequest" FromRole="CustomerRequest" ToRole="Shareholder" />
           <NavigationProperty Name="SignatureOwners" Relationship="Model.FK_SignatureOwners_CustomerRequest" FromRole="CustomerRequest" ToRole="SignatureOwner" />
