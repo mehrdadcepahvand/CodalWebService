@@ -27,6 +27,21 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        [AllowAnonymous]
+        // GET: ContractAttach
+        //Example: http://localhost:4096/api/contractAction/GetSaleNote
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<CustomerRequestSaleNote> GetSaleNote(string id)
+        {
+            int? Id = Convert.ToInt32(id);
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.CustomerRequestSaleNotes.Where(x=>x.RequestId == Id).ToList();
+                return a;
+            }
+        }
+
         //Example: http://localhost:4095/api/customer/GetByCustomerId
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
@@ -568,6 +583,45 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
+        ///http://localhost:4095/api/customer/InsertCustomerSMSLog
+        public string InsertSaleNote(List<CustomerRequestSaleNoteViewModel> Custom)
+        {            
+            int? requestId = Custom.First().RequestId;
+            string noteDate = Custom[0].NoteDateTime;
+            string noteDscr = Custom[0].Description;
+            string userId = Custom[0].UserID;
+            string outputs = "";
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    var entity = new CustomerRequestSaleNote();
+                    if (requestId != null)
+                    {                        
+                        entity.RequestId = requestId;
+                        entity.NoteDateTime = noteDate;
+                        entity.Description = noteDscr;                        
+                        if (!string.IsNullOrEmpty(Custom.First().UserID))
+                            entity.UserID = userId;                        
+                        entities.CustomerRequestSaleNotes.Add(entity);
+                        entities.SaveChanges();
+                        outputs = "Inserted";
+                    }
+                }
+                catch (DbEntityValidationException ex)
+                {
+                    if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                        outputs = "duplicate";
+                    else
+                        outputs = ex.Message;
+                }
+            }
+            return outputs;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
         ///http://localhost:4095/api/customer/InsertCustomer
         public string InsertCustomer(List<CustomerViewModel> Custom)
         {
@@ -781,6 +835,38 @@ namespace CustomerWebService.Controllers
                     outputs = ex.InnerException.InnerException.Message;
                 }                
             }            
+            return outputs;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string DestroyRequestNote(List<CustomerRequestSaleNoteViewModel> Custom)
+        {
+            if (!ModelState.IsValid)
+            {
+                return "Error in input data";
+            }
+
+            string outputs = "";
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    var entity = new CustomerRequestSaleNote();
+
+                    entity.Id = Custom.First().Id;
+
+                    entities.CustomerRequestSaleNotes.Attach(entity);
+                    entities.CustomerRequestSaleNotes.Remove(entity);
+                    entities.SaveChanges();
+                    outputs = "Deleted";
+                }
+                catch (Exception ex)
+                {
+                    outputs = ex.InnerException.InnerException.Message;
+                }
+            }
             return outputs;
         }
 

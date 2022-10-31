@@ -110,6 +110,16 @@
           <Property Name="extension" Type="nvarchar" MaxLength="10" />
           <Property Name="size" Type="int" />
         </EntityType>
+        <EntityType Name="CustomerRequestSaleNote">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NoteDateTime" Type="nvarchar" MaxLength="50" />
+          <Property Name="UserID" Type="nvarchar" MaxLength="150" />
+          <Property Name="Description" Type="nvarchar(max)" />
+          <Property Name="RequestId" Type="int" />
+        </EntityType>
         <EntityType Name="CustomerRequestStatus">
           <Key>
             <PropertyRef Name="RequestStatusId" />
@@ -637,6 +647,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="ContactType" EntityType="Self.ContactType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerRequest" EntityType="Self.CustomerRequest" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerRequestSaleNote" EntityType="Self.CustomerRequestSaleNote" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerRequestStatus" EntityType="Self.CustomerRequestStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSMSLog" EntityType="Self.CustomerSMSLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerType" EntityType="Self.CustomerType" Schema="dbo" store:Type="Tables" />
@@ -989,6 +1000,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <End Role="CustomerRequest" EntitySet="CustomerRequests" />
             <End Role="SignatureOwner" EntitySet="SignatureOwners" />
           </AssociationSet>
+          <EntitySet Name="CustomerRequestSaleNotes" EntityType="Model.CustomerRequestSaleNote" />
         </EntityContainer>
         <EntityType Name="Contact">
           <Key>
@@ -1609,6 +1621,16 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="CustomerRequestSaleNote">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NoteDateTime" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="UserID" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="RequestId" Type="Int32" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -2118,6 +2140,17 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="LastName" ColumnName="LastName" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerRequestSaleNotes">
+            <EntityTypeMapping TypeName="Model.CustomerRequestSaleNote">
+              <MappingFragment StoreEntitySet="CustomerRequestSaleNote">
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="NoteDateTime" ColumnName="NoteDateTime" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>

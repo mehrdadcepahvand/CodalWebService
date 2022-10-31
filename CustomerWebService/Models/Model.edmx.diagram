@@ -40,6 +40,7 @@
         <AssociationConnector Association="Model.FK_CustomerRequest_Customer" />
         <AssociationConnector Association="Model.FK_Shareholders_CustomerRequest" />
         <AssociationConnector Association="Model.FK_SignatureOwners_CustomerRequest" />
+        <EntityTypeShape EntityType="Model.CustomerRequestSaleNote" Width="1.5" PointX="16.375" PointY="14.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
