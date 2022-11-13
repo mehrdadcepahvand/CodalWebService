@@ -307,6 +307,44 @@ namespace CustomerWebService.Controllers
             return outputs;
         }
 
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string UpdateCustomerRequestStatus(List<CustomerRequestViewModel> Custom)
+        {
+            string outputs = "";
+            var nif = Custom.First().RequestId;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    var entity = entities.CustomerRequests.FirstOrDefault(f => f.RequestId == nif);
+                    if (entity != null)
+                    {
+                        if (entity.RequestId != Custom.First().RequestId)
+                            outputs = "duplicate";
+                        else
+                        {
+                            entity.RequestStatus = Custom.First().RequestStatus;
+                            entity.RequestStatusBy = Custom.First().RequestStatusBy;
+                            entity.RequestStatusDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            entities.SaveChanges();
+                            outputs = "Updated";
+                        }
+                    }
+                }
+                catch (Exception ex)
+                {
+                    if (ex.InnerException.InnerException != null)
+                        if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                            outputs = "duplicate";
+                        else
+                            outputs = ex.Message;
+                }
+            }
+            return outputs;
+        }
+
         //Example: http://localhost:4095/api/customer/getCustomerRequestByExtUser
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
