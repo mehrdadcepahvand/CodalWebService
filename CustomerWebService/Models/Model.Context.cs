@@ -29,6 +29,7 @@ namespace UserWebService.Models
         public virtual DbSet<ContactType> ContactTypes { get; set; }
         public virtual DbSet<Customer> Customers { get; set; }
         public virtual DbSet<CustomerRequest> CustomerRequests { get; set; }
+        public virtual DbSet<CustomerRequestSaleNote> CustomerRequestSaleNotes { get; set; }
         public virtual DbSet<CustomerRequestStatu> CustomerRequestStatus { get; set; }
         public virtual DbSet<CustomerSMSLog> CustomerSMSLogs { get; set; }
         public virtual DbSet<CustomerType> CustomerTypes { get; set; }
@@ -52,6 +53,5 @@ namespace UserWebService.Models
         public virtual DbSet<vwIndustry> vwIndustries { get; set; }
         public virtual DbSet<vwShareholder> vwShareholders { get; set; }
         public virtual DbSet<vwSignatureOwner> vwSignatureOwners { get; set; }
-        public virtual DbSet<CustomerRequestSaleNote> CustomerRequestSaleNotes { get; set; }
     }
 }
