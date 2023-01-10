@@ -25,5 +25,6 @@ namespace UserWebService.Models
         public Nullable<bool> RatingSign { get; set; }
         public Nullable<int> RequestId { get; set; }
         public string Gender { get; set; }
+        public string CellPhone { get; set; }
     }
 }

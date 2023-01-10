@@ -19,6 +19,7 @@ namespace UserWebService.Models
         public string Name { get; set; }
         public string LastName { get; set; }
         public string NationalCode { get; set; }
+        public string CellPhone { get; set; }
         public string Position { get; set; }
         public string OfficialNewsNo { get; set; }
         public string OfficialNewsDate { get; set; }

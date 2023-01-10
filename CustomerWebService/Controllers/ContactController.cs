@@ -228,6 +228,7 @@ namespace UserWebService.Controllers
                         entity.Name = item.Name;
                         entity.LastName = item.LastName;
                         entity.NationalCode = item.NationalCode;
+                        entity.CellPhone = item.CellPhone;
                         entity.Position = item.Position;
                         entity.OfficialNewsDate = (item.OfficialNewsDate != null) ? ((!item.OfficialNewsDate.Contains("/")) ? new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(Convert.ToDouble(item.OfficialNewsDate)).ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR")) : item.OfficialNewsDate) : null;
                         entity.OfficialNewsNo = item.OfficialNewsNo;

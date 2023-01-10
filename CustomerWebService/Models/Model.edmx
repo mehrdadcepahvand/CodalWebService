@@ -222,6 +222,7 @@
           <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="LastName" Type="nvarchar" MaxLength="50" />
           <Property Name="NationalCode" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CellPhone" Type="nvarchar" MaxLength="50" />
           <Property Name="Position" Type="nvarchar" MaxLength="50" />
           <Property Name="OfficialNewsNo" Type="nvarchar" MaxLength="50" />
           <Property Name="OfficialNewsDate" Type="nvarchar" MaxLength="10" />
@@ -545,6 +546,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="RatingSign" Type="bit" />
           <Property Name="RequestId" Type="int" />
           <Property Name="Gender" Type="nvarchar" MaxLength="5" />
+          <Property Name="CellPhone" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <Association Name="FK_Contact_ContactType">
           <End Role="ContactType" Type="Self.ContactType" Multiplicity="1" />
@@ -900,7 +902,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwSignatureOwners].[OfficialNewsDate] AS [OfficialNewsDate], 
     [vwSignatureOwners].[RatingSign] AS [RatingSign], 
     [vwSignatureOwners].[RequestId] AS [RequestId], 
-    [vwSignatureOwners].[Gender] AS [Gender]
+    [vwSignatureOwners].[Gender] AS [Gender], 
+    [vwSignatureOwners].[CellPhone] AS [CellPhone]
     FROM [dbo].[vwSignatureOwners] AS [vwSignatureOwners]</DefiningQuery>
           </EntitySet>
           <AssociationSet Name="FK_Contact_ContactType" Association="Self.FK_Contact_ContactType">
@@ -1234,6 +1237,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="NationalCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CellPhone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Position" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="OfficialNewsNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="OfficialNewsDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
@@ -1534,6 +1538,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="RatingSign" Type="Boolean" />
           <Property Name="RequestId" Type="Int32" />
           <Property Name="Gender" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+          <Property Name="CellPhone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_Contact_ContactType">
           <End Type="Model.ContactType" Role="ContactType" Multiplicity="1" />
@@ -1868,6 +1873,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="OfficialNewsDate" ColumnName="OfficialNewsDate" />
                 <ScalarProperty Name="OfficialNewsNo" ColumnName="OfficialNewsNo" />
                 <ScalarProperty Name="Position" ColumnName="Position" />
+                <ScalarProperty Name="CellPhone" ColumnName="CellPhone" />
                 <ScalarProperty Name="NationalCode" ColumnName="NationalCode" />
                 <ScalarProperty Name="LastName" ColumnName="LastName" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -2141,6 +2147,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwSignatureOwners">
             <EntityTypeMapping TypeName="Model.vwSignatureOwner">
               <MappingFragment StoreEntitySet="vwSignatureOwners">
+                <ScalarProperty Name="CellPhone" ColumnName="CellPhone" />
                 <ScalarProperty Name="Gender" ColumnName="Gender" />
                 <ScalarProperty Name="RequestId" ColumnName="RequestId" />
                 <ScalarProperty Name="RatingSign" ColumnName="RatingSign" />
