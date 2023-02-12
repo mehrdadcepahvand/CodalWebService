@@ -675,16 +675,18 @@ namespace CustomerWebService.Controllers
                         var entit = entities.Customers.FirstOrDefault(f => f.CustomerId == cusId);
                         if (entit == null)
                         {  //Insert
-                            if (Custom.First().RealLegalId == 2)  ///حقوقی
+                            if (Custom.First().RealLegalId == 2 | Custom.First().RealLegalId == 3)  ///حقوقی
                             {
                                 entity.CustomerId = Custom.First().CustomerId;
                                 entity.Name = Custom.First().Name;
                                 entity.RegNumber = Custom.First().RegNumber;
+                                entity.StockRegNumber = Custom[0].StockRegNumber;
                                 entity.EconomicCode = Custom.First().EconomicCode;
                                 if (Custom.First().CustomerTypeId == 0)
                                     entity.CustomerTypeId = 1;
                                 else
                                     entity.CustomerTypeId = Custom.First().CustomerTypeId;
+                                entity.FundTypeId = Custom[0].FundTypeId;
                                 entity.RealLegalId = Custom.First().RealLegalId;
                                 entity.RegLocation = Custom.First().RegLocation;
                                 entity.StabDate = Custom.First().StabDate;
@@ -712,16 +714,18 @@ namespace CustomerWebService.Controllers
                         }
                         else  //Update
                         {
-                            if (Custom.First().RealLegalId == 2)  ///حقوقی
+                            if (Custom.First().RealLegalId == 2 | Custom.First().RealLegalId == 3)  ///حقوقی
                             {
                                 entit.CustomerId = Custom.First().CustomerId;
                                 entit.Name = Custom.First().Name;
                                 entit.RegNumber = Custom.First().RegNumber;
+                                entit.StockRegNumber = Custom[0].StockRegNumber;
                                 entit.EconomicCode = Custom.First().EconomicCode;
                                 if (Custom.First().CustomerTypeId == 0)
                                     entit.CustomerTypeId = 1;
                                 else
                                     entit.CustomerTypeId = Custom.First().CustomerTypeId;
+                                entit.FundTypeId = Custom[0].FundTypeId;
                                 entit.RealLegalId = Custom.First().RealLegalId;
                                 entit.RegLocation = Custom.First().RegLocation;
                                 entit.StabDate = Custom.First().StabDate;
@@ -753,11 +757,13 @@ namespace CustomerWebService.Controllers
                         entity.Name = Custom.First().Name;                        
                         entity.LastName = Custom.First().LastName;
                         entity.RegNumber = Custom.First().RegNumber;
-                        entity.EconomicCode = (Custom.First().RealLegalId == 1) ? "" : Custom.First().EconomicCode;
+                        entity.StockRegNumber = Custom.First().StockRegNumber;
+                        entity.EconomicCode = (Custom.First().RealLegalId == 1 | Custom.First().RealLegalId == 3) ? "" : Custom.First().EconomicCode;
                         if (Custom.First().CustomerTypeId == 0)
                             entity.CustomerTypeId = 1;
                         else
                             entity.CustomerTypeId = Custom.First().CustomerTypeId;
+                        entity.FundTypeId = Custom[0].FundTypeId;
                         entity.RealLegalId = Custom.First().RealLegalId;
                         entity.RegLocation = Custom.First().RegLocation;
                         entity.StabDate = Custom.First().StabDate;
@@ -975,7 +981,12 @@ namespace CustomerWebService.Controllers
                     entity.RankingDeterminSugFee = id[0].RankingDeterminSugFee;
                     entity.ContractSugFee = id[0].ContractSugFee;
                     entity.FinancialStatementYear = id[0].FinancialStatementYear;
-
+                    if (entity.RequestSubjectId == 6)  ///StockFunds
+                    {
+                        entity.StockFundMgrName = id[0].StockFundMgrName;
+                        entity.StockFundMgrNatId = id[0].StockFundMgrNatId;
+                        entity.StockFundMgrRegNo = id[0].StockFundMgrRegNo;
+                    }
                     entities.CustomerRequests.Add(entity);
                     entities.SaveChanges();
                     output = "Inserted-" + entity.RequestId;

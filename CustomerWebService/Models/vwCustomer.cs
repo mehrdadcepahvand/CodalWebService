@@ -44,5 +44,7 @@ namespace UserWebService.Models
         public string MainActDescrForRequest { get; set; }
         public string Province { get; set; }
         public string City { get; set; }
+        public string StockRegNumber { get; set; }
+        public Nullable<int> FundTypeId { get; set; }
     }
 }

@@ -6,8 +6,10 @@
         public string Name { get; set; }
         public string LastName { get; set; }
         public string RegNumber { get; set; }
+        public string StockRegNumber { get; set; }
         public string EconomicCode { get; set; }
-        public int CustomerTypeId { get; set; }        
+        public int CustomerTypeId { get; set; }
+        public int FundTypeId { get; set; }
         public string RealLegal { get; set; }
         public int RealLegalId { get; set; }
         public string RegLocation { get; set;}

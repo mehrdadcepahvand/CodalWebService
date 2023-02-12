@@ -70,6 +70,9 @@ namespace UserWebService.Models
         public string FileName { get; set; }
         public string extension { get; set; }
         public Nullable<int> size { get; set; }
+        public string StockFundMgrName { get; set; }
+        public Nullable<long> StockFundMgrNatId { get; set; }
+        public string StockFundMgrRegNo { get; set; }
     
         public virtual Customer Customer { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

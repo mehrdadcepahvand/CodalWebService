@@ -19,13 +19,13 @@ namespace UserWebService.Models
         public string Name { get; set; }
         public string LastName { get; set; }
         public string NationalCode { get; set; }
-        public string CellPhone { get; set; }
         public string Position { get; set; }
         public string OfficialNewsNo { get; set; }
         public string OfficialNewsDate { get; set; }
         public Nullable<bool> RatingSign { get; set; }
         public Nullable<int> RequestId { get; set; }
         public string Gender { get; set; }
+        public string CellPhone { get; set; }
     
         public virtual CustomerRequest CustomerRequest { get; set; }
     }

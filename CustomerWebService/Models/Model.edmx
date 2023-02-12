@@ -40,8 +40,10 @@
           <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="LastName" Type="nvarchar" MaxLength="100" />
           <Property Name="RegNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="StockRegNumber" Type="nvarchar" MaxLength="50" />
           <Property Name="EconomicCode" Type="nvarchar" MaxLength="50" />
           <Property Name="CustomerTypeId" Type="int" Nullable="false" />
+          <Property Name="FundTypeId" Type="int" />
           <Property Name="RealLegalId" Type="int" Nullable="false" />
           <Property Name="RegLocation" Type="nvarchar" MaxLength="100" />
           <Property Name="StabDate" Type="nvarchar" MaxLength="10" />
@@ -109,6 +111,9 @@
           <Property Name="FileName" Type="nvarchar" MaxLength="250" />
           <Property Name="extension" Type="nvarchar" MaxLength="10" />
           <Property Name="size" Type="int" />
+          <Property Name="StockFundMgrName" Type="nvarchar" MaxLength="500" />
+          <Property Name="StockFundMgrNatId" Type="bigint" />
+          <Property Name="StockFundMgrRegNo" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="CustomerRequestSaleNote">
           <Key>
@@ -222,13 +227,13 @@
           <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="LastName" Type="nvarchar" MaxLength="50" />
           <Property Name="NationalCode" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="CellPhone" Type="nvarchar" MaxLength="50" />
           <Property Name="Position" Type="nvarchar" MaxLength="50" />
           <Property Name="OfficialNewsNo" Type="nvarchar" MaxLength="50" />
           <Property Name="OfficialNewsDate" Type="nvarchar" MaxLength="10" />
           <Property Name="RatingSign" Type="bit" />
           <Property Name="RequestId" Type="int" />
           <Property Name="Gender" Type="nvarchar" MaxLength="5" />
+          <Property Name="CellPhone" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="sysdiagrams">
           <Key>
@@ -344,6 +349,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomer' does not have a prima
           <Property Name="MainActDescrForRequest" Type="nvarchar(max)" />
           <Property Name="Province" Type="nvarchar" MaxLength="150" />
           <Property Name="City" Type="nvarchar" MaxLength="150" />
+          <Property Name="StockRegNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="FundTypeId" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerForExtUser' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -451,6 +458,11 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have 
           <Property Name="FileName" Type="nvarchar" MaxLength="250" />
           <Property Name="extension" Type="nvarchar" MaxLength="10" />
           <Property Name="size" Type="int" />
+          <Property Name="StockFundMgrName" Type="nvarchar" MaxLength="500" />
+          <Property Name="StockFundMgrNatId" Type="bigint" />
+          <Property Name="StockFundMgrRegNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="FundType" Type="nvarchar" MaxLength="500" />
+          <Property Name="FundTypeId" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -737,7 +749,9 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomer].[RequestId] AS [RequestId], 
     [vwCustomer].[MainActDescrForRequest] AS [MainActDescrForRequest], 
     [vwCustomer].[Province] AS [Province], 
-    [vwCustomer].[City] AS [City]
+    [vwCustomer].[City] AS [City], 
+    [vwCustomer].[StockRegNumber] AS [StockRegNumber], 
+    [vwCustomer].[FundTypeId] AS [FundTypeId]
     FROM [dbo].[vwCustomer] AS [vwCustomer]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwCustomerForExtUser" EntityType="Self.vwCustomerForExtUser" store:Type="Views" store:Schema="dbo">
@@ -833,7 +847,12 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerRequest].[Path] AS [Path], 
     [vwCustomerRequest].[FileName] AS [FileName], 
     [vwCustomerRequest].[extension] AS [extension], 
-    [vwCustomerRequest].[size] AS [size]
+    [vwCustomerRequest].[size] AS [size], 
+    [vwCustomerRequest].[StockFundMgrName] AS [StockFundMgrName], 
+    [vwCustomerRequest].[StockFundMgrNatId] AS [StockFundMgrNatId], 
+    [vwCustomerRequest].[StockFundMgrRegNo] AS [StockFundMgrRegNo], 
+    [vwCustomerRequest].[FundType] AS [FundType], 
+    [vwCustomerRequest].[FundTypeId] AS [FundTypeId]
     FROM [dbo].[vwCustomerRequest] AS [vwCustomerRequest]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwDrpCusForContract" EntityType="Self.vwDrpCusForContract" store:Type="Views" store:Schema="dbo">
@@ -1043,8 +1062,10 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="RegNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StockRegNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="EconomicCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="CustomerTypeId" Type="Int32" Nullable="false" />
+          <Property Name="FundTypeId" Type="Int32" />
           <Property Name="RealLegalId" Type="Int32" Nullable="false" />
           <Property Name="RegLocation" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="StabDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
@@ -1117,6 +1138,9 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="FileName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="extension" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="size" Type="Int32" />
+          <Property Name="StockFundMgrName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="StockFundMgrNatId" Type="Int64" />
+          <Property Name="StockFundMgrRegNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Customer" Relationship="Model.FK_CustomerRequest_Customer" FromRole="CustomerRequest" ToRole="Customer" />
           <NavigationProperty Name="Shareholders" Relationship="Model.FK_Shareholders_CustomerRequest" FromRole="CustomerRequest" ToRole="Shareholder" />
           <NavigationProperty Name="SignatureOwners" Relationship="Model.FK_SignatureOwners_CustomerRequest" FromRole="CustomerRequest" ToRole="SignatureOwner" />
@@ -1237,13 +1261,13 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="NationalCode" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="CellPhone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Position" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="OfficialNewsNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="OfficialNewsDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="RatingSign" Type="Boolean" />
           <Property Name="RequestId" Type="Int32" />
           <Property Name="Gender" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+          <Property Name="CellPhone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="CustomerRequest" Relationship="Model.FK_SignatureOwners_CustomerRequest" FromRole="SignatureOwner" ToRole="CustomerRequest" />
         </EntityType>
         <EntityType Name="sysdiagram">
@@ -1350,6 +1374,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="MainActDescrForRequest" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="Province" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="City" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="StockRegNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FundTypeId" Type="Int32" />
         </EntityType>
         <EntityType Name="vwCustomerForExtUser">
           <Key>
@@ -1453,6 +1479,11 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="FileName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="extension" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="size" Type="Int32" />
+          <Property Name="StockFundMgrName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="StockFundMgrNatId" Type="Int64" />
+          <Property Name="StockFundMgrRegNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FundType" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="FundTypeId" Type="Int32" />
         </EntityType>
         <EntityType Name="vwDrpCusForContract">
           <Key>
@@ -1687,8 +1718,10 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="StabDate" ColumnName="StabDate" />
                 <ScalarProperty Name="RegLocation" ColumnName="RegLocation" />
                 <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
+                <ScalarProperty Name="FundTypeId" ColumnName="FundTypeId" />
                 <ScalarProperty Name="CustomerTypeId" ColumnName="CustomerTypeId" />
                 <ScalarProperty Name="EconomicCode" ColumnName="EconomicCode" />
+                <ScalarProperty Name="StockRegNumber" ColumnName="StockRegNumber" />
                 <ScalarProperty Name="RegNumber" ColumnName="RegNumber" />
                 <ScalarProperty Name="LastName" ColumnName="LastName" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -1699,6 +1732,9 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="CustomerRequests">
             <EntityTypeMapping TypeName="Model.CustomerRequest">
               <MappingFragment StoreEntitySet="CustomerRequest">
+                <ScalarProperty Name="StockFundMgrRegNo" ColumnName="StockFundMgrRegNo" />
+                <ScalarProperty Name="StockFundMgrNatId" ColumnName="StockFundMgrNatId" />
+                <ScalarProperty Name="StockFundMgrName" ColumnName="StockFundMgrName" />
                 <ScalarProperty Name="size" ColumnName="size" />
                 <ScalarProperty Name="extension" ColumnName="extension" />
                 <ScalarProperty Name="FileName" ColumnName="FileName" />
@@ -1867,13 +1903,13 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="SignatureOwners">
             <EntityTypeMapping TypeName="Model.SignatureOwner">
               <MappingFragment StoreEntitySet="SignatureOwners">
+                <ScalarProperty Name="CellPhone" ColumnName="CellPhone" />
                 <ScalarProperty Name="Gender" ColumnName="Gender" />
                 <ScalarProperty Name="RequestId" ColumnName="RequestId" />
                 <ScalarProperty Name="RatingSign" ColumnName="RatingSign" />
                 <ScalarProperty Name="OfficialNewsDate" ColumnName="OfficialNewsDate" />
                 <ScalarProperty Name="OfficialNewsNo" ColumnName="OfficialNewsNo" />
                 <ScalarProperty Name="Position" ColumnName="Position" />
-                <ScalarProperty Name="CellPhone" ColumnName="CellPhone" />
                 <ScalarProperty Name="NationalCode" ColumnName="NationalCode" />
                 <ScalarProperty Name="LastName" ColumnName="LastName" />
                 <ScalarProperty Name="Name" ColumnName="Name" />
@@ -1949,6 +1985,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwCustomers">
             <EntityTypeMapping TypeName="Model.vwCustomer">
               <MappingFragment StoreEntitySet="vwCustomer">
+                <ScalarProperty Name="FundTypeId" ColumnName="FundTypeId" />
+                <ScalarProperty Name="StockRegNumber" ColumnName="StockRegNumber" />
                 <ScalarProperty Name="City" ColumnName="City" />
                 <ScalarProperty Name="Province" ColumnName="Province" />
                 <ScalarProperty Name="MainActDescrForRequest" ColumnName="MainActDescrForRequest" />
@@ -2012,6 +2050,11 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwCustomerRequests">
             <EntityTypeMapping TypeName="Model.vwCustomerRequest">
               <MappingFragment StoreEntitySet="vwCustomerRequest">
+                <ScalarProperty Name="FundTypeId" ColumnName="FundTypeId" />
+                <ScalarProperty Name="FundType" ColumnName="FundType" />
+                <ScalarProperty Name="StockFundMgrRegNo" ColumnName="StockFundMgrRegNo" />
+                <ScalarProperty Name="StockFundMgrNatId" ColumnName="StockFundMgrNatId" />
+                <ScalarProperty Name="StockFundMgrName" ColumnName="StockFundMgrName" />
                 <ScalarProperty Name="size" ColumnName="size" />
                 <ScalarProperty Name="extension" ColumnName="extension" />
                 <ScalarProperty Name="FileName" ColumnName="FileName" />
