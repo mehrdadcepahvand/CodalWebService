@@ -8,6 +8,8 @@ using System.Data.Entity.Validation;
 using UserWebService.Models;
 using CustomerWebService.Models.Customer;
 using System.Globalization;
+using System.Web;
+using CustomerWebService.Extensions;
 
 namespace CustomerWebService.Controllers
 {
@@ -957,7 +959,7 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
-        public string InsertCustomerRequestByExtUser(List<CustomerRequest> id)
+        public string InsertCustomerRequestByExtUser(List<CustomerRequestViewModel> id)
         {            
             string output = "";
             try
@@ -989,7 +991,41 @@ namespace CustomerWebService.Controllers
                     }
                     entities.CustomerRequests.Add(entity);
                     entities.SaveChanges();
-                    output = "Inserted-" + entity.RequestId;
+                    output = "Inserted-" + Convert.ToString(entity.RequestId);
+
+                    //////Sending SMS to Mr. Jannati
+                    string msg = "";
+                    if (id[0].RealLegalId == 1)
+                    {
+                        if (id[0].Gender == "آقا")
+                            msg += "آقای ";
+                        else if (id[0].Gender == "خانم")
+                            msg += "خانم ";
+                        msg += id[0].Name + " " + id[0].LastName + " با شماره ملی: " + id[0].CustomerId;
+                    }
+                    else
+                    {
+                        if (!id[0].Name.Contains("شرکت"))
+                        {
+                            msg += "شرکت";
+                            msg += " " + id[0].Name;
+                        }
+                        else
+                            msg += id[0].Name;
+                        msg += " با شناسه ملی" + id[0].CustomerId;
+                    }
+
+                    string msg2 = msg + " بعنوان شخصیت متقاضی رتبه بندی توسط " + id[0].MobileNo + " در سایت برهان به ثبت رسید و تقاضای رتبه بندی ارسال نمود، جهت اطلاعات بیشتر به بخش 'درخواستهای مشتریان' و شماره درخواست:" + entity.RequestId + " " + "در سیستم کنترل قراردادها مراجعه کنید." + "\n" + DateTime.Now.ToString("HH:mm:ss");
+                    Cls_SMS.ClsSend sms_Single = new Cls_SMS.ClsSend();
+                    string[] ret1 = new string[2];
+                    ///Send SMS to jannati
+                    string janatiCellPhone = "09363762419";
+                    string sadeghiCellPhone = "09123253200";
+                    string sepahvandCellPhone = "09127799908"; ;
+                    ret1 = sms_Single.SendSMS_Single(msg2, sepahvandCellPhone, "10000088730060", "web_borhan", "YGj3vq92MePSJMz", "http://193.104.22.14:2055/CPSMSService/Access", "BORHAN", false);
+                    ///Send SMS to Customer
+                    string msg3 = "درخواست رتبه بندی " + msg + " به شماره پیگیری: " + entity.RequestId + " " + "با موفقیت در شرکت رتبه بندی اعتباری برهان ثبت شد." + "\n" + "ضمن سپاس از شما، کارشناسان برهان در اسرع وقت با شما تماس خواهند گرفت." + "\n" + DateTime.Now.ToString("HH:mm:ss");
+                    sms_Single.SendSMS_Single(msg3, id[0].MobileNo, "10000088730060", "web_borhan", "YGj3vq92MePSJMz", "http://193.104.22.14:2055/CPSMSService/Access", "BORHAN", false);
                 }
             }
             catch (Exception ex)

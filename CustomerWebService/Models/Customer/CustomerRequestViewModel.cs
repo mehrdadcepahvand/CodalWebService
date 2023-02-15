@@ -49,5 +49,13 @@
         public string FinancialStatementYear { get; set; }
         public string ReferencedTo { get; set; }
         public string ReferencedBy { get; set; }
+        public int RealLegalId { get; set; }
+        public string StockFundMgrName { get; set; }
+        public long? StockFundMgrNatId { get; set; }
+        public string StockFundMgrRegNo { get; set; }
+        public string Gender { get; set; }
+        public string Name { get; set; }
+        public string LastName { get; set; }
+        public string MobileNo { get; set; }
     }
 }
