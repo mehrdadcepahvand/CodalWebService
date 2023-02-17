@@ -352,11 +352,25 @@ namespace CustomerWebService.Controllers
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwCustomerRequest> getCustomerRequestByExtUser(string Id)
-        {                        
-            var identity = (ClaimsIdentity)User.Identity;
+        {
+            var one = Id.Substring(0, 1);
+            var two = Id.Substring(0, 2);
+
+            string MobileWithoutZero = "", MobileWithZero = "";
+            if (one == "9")
+            {
+                MobileWithoutZero = Id;
+                MobileWithZero = "0" + Id;
+            }
+            if (two == "09")
+            {
+                MobileWithoutZero = Id.Substring(1, Id.Length - 1);
+                MobileWithZero = Id;
+            }
+                var identity = (ClaimsIdentity)User.Identity;
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                var a = entities.vwCustomerRequests.Where(x => x.ExternalUserId == Id).ToList();
+                var a = entities.vwCustomerRequests.Where(x => x.ExternalUserId == MobileWithZero | x.ExternalUserId == MobileWithoutZero).ToList();
                 return a;
             }
         }
