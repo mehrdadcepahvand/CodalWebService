@@ -53,5 +53,10 @@ namespace UserWebService.Models
         public virtual DbSet<vwIndustry> vwIndustries { get; set; }
         public virtual DbSet<vwShareholder> vwShareholders { get; set; }
         public virtual DbSet<vwSignatureOwner> vwSignatureOwners { get; set; }
+        public virtual DbSet<CustomerSatisfactionAnswer> CustomerSatisfactionAnswers { get; set; }
+        public virtual DbSet<CustomerSatisfactionAnswerType> CustomerSatisfactionAnswerTypes { get; set; }
+        public virtual DbSet<CustomerSatisfactionQuestion> CustomerSatisfactionQuestions { get; set; }
+        public virtual DbSet<CustomerSuggestion> CustomerSuggestions { get; set; }
+        public virtual DbSet<CustomerSatisfactionDone> CustomerSatisfactionDones { get; set; }
     }
 }

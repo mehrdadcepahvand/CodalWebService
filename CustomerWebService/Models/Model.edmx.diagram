@@ -41,6 +41,11 @@
         <AssociationConnector Association="Model.FK_CustomerRequest_Customer" />
         <AssociationConnector Association="Model.FK_Shareholders_CustomerRequest" />
         <AssociationConnector Association="Model.FK_SignatureOwners_CustomerRequest" />
+        <EntityTypeShape EntityType="Model.CustomerSatisfactionAnswer" Width="1.5" PointX="16.375" PointY="14.75" />
+        <EntityTypeShape EntityType="Model.CustomerSatisfactionAnswerType" Width="1.5" PointX="17.375" PointY="0.75" />
+        <EntityTypeShape EntityType="Model.CustomerSatisfactionQuestion" Width="1.5" PointX="17.375" PointY="3.75" />
+        <EntityTypeShape EntityType="Model.CustomerSuggestion" Width="1.5" PointX="12.375" PointY="17.75" />
+        <EntityTypeShape EntityType="Model.CustomerSatisfactionDone" Width="1.5" PointX="14.375" PointY="17.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

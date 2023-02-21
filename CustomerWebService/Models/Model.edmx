@@ -132,6 +132,38 @@
           <Property Name="RequestStatusId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Status" Type="nvarchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="CustomerSatisfactionAnswers">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="QuestionId" Type="int" />
+          <Property Name="AnswerTypeId" Type="int" />
+          <Property Name="ContractNo" Type="nvarchar" MaxLength="150" />
+          <Property Name="ChangeDate" Type="nvarchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="CustomerSatisfactionAnswerType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="CustomerSatisfactionDone">
+          <Key>
+            <PropertyRef Name="ContractNo" />
+          </Key>
+          <Property Name="ContractNo" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="DoneDate" Type="nvarchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="CustomerSatisfactionQuestions">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Question" Type="nvarchar(max)" />
+        </EntityType>
         <EntityType Name="CustomerSMSLog">
           <Key>
             <PropertyRef Name="Id" />
@@ -148,6 +180,14 @@
           <Property Name="Ret1" Type="nvarchar" MaxLength="500" />
           <Property Name="UserId" Type="nvarchar" MaxLength="250" />
           <Property Name="Type" Type="nvarchar" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="CustomerSuggestions">
+          <Key>
+            <PropertyRef Name="ContractNo" />
+          </Key>
+          <Property Name="ContractNo" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Suggestions" Type="nvarchar(max)" />
+          <Property Name="ChangeDate" Type="nvarchar" MaxLength="10" />
         </EntityType>
         <EntityType Name="CustomerType">
           <Key>
@@ -663,7 +703,12 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="CustomerRequest" EntityType="Self.CustomerRequest" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerRequestSaleNote" EntityType="Self.CustomerRequestSaleNote" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerRequestStatus" EntityType="Self.CustomerRequestStatus" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerSatisfactionAnswers" EntityType="Self.CustomerSatisfactionAnswers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerSatisfactionAnswerType" EntityType="Self.CustomerSatisfactionAnswerType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerSatisfactionDone" EntityType="Self.CustomerSatisfactionDone" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerSatisfactionQuestions" EntityType="Self.CustomerSatisfactionQuestions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSMSLog" EntityType="Self.CustomerSMSLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerSuggestions" EntityType="Self.CustomerSuggestions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerType" EntityType="Self.CustomerType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EconomicSectorType" EntityType="Self.EconomicSectorType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IndustryType" EntityType="Self.IndustryType" Schema="dbo" store:Type="Tables" />
@@ -1023,6 +1068,11 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <End Role="CustomerRequest" EntitySet="CustomerRequests" />
             <End Role="SignatureOwner" EntitySet="SignatureOwners" />
           </AssociationSet>
+          <EntitySet Name="CustomerSatisfactionAnswers" EntityType="Model.CustomerSatisfactionAnswer" />
+          <EntitySet Name="CustomerSatisfactionAnswerTypes" EntityType="Model.CustomerSatisfactionAnswerType" />
+          <EntitySet Name="CustomerSatisfactionQuestions" EntityType="Model.CustomerSatisfactionQuestion" />
+          <EntitySet Name="CustomerSuggestions" EntityType="Model.CustomerSuggestion" />
+          <EntitySet Name="CustomerSatisfactionDones" EntityType="Model.CustomerSatisfactionDone" />
         </EntityContainer>
         <EntityType Name="Contact">
           <Key>
@@ -1667,6 +1717,46 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="CustomerSatisfactionAnswer">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="QuestionId" Type="Int32" />
+          <Property Name="AnswerTypeId" Type="Int32" />
+          <Property Name="ContractNo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="ChangeDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="CustomerSatisfactionAnswerType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="CustomerSatisfactionQuestion">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Question" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="CustomerSuggestion">
+          <Key>
+            <PropertyRef Name="ContractNo" />
+          </Key>
+          <Property Name="ContractNo" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Suggestions" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ChangeDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="CustomerSatisfactionDone">
+          <Key>
+            <PropertyRef Name="ContractNo" />
+          </Key>
+          <Property Name="ContractNo" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="DoneDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -2202,6 +2292,51 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerSatisfactionAnswers">
+            <EntityTypeMapping TypeName="Model.CustomerSatisfactionAnswer">
+              <MappingFragment StoreEntitySet="CustomerSatisfactionAnswers">
+                <ScalarProperty Name="ChangeDate" ColumnName="ChangeDate" />
+                <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
+                <ScalarProperty Name="AnswerTypeId" ColumnName="AnswerTypeId" />
+                <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerSatisfactionAnswerTypes">
+            <EntityTypeMapping TypeName="Model.CustomerSatisfactionAnswerType">
+              <MappingFragment StoreEntitySet="CustomerSatisfactionAnswerType">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerSatisfactionQuestions">
+            <EntityTypeMapping TypeName="Model.CustomerSatisfactionQuestion">
+              <MappingFragment StoreEntitySet="CustomerSatisfactionQuestions">
+                <ScalarProperty Name="Question" ColumnName="Question" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerSuggestions">
+            <EntityTypeMapping TypeName="Model.CustomerSuggestion">
+              <MappingFragment StoreEntitySet="CustomerSuggestions">
+                <ScalarProperty Name="ChangeDate" ColumnName="ChangeDate" />
+                <ScalarProperty Name="Suggestions" ColumnName="Suggestions" />
+                <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerSatisfactionDones">
+            <EntityTypeMapping TypeName="Model.CustomerSatisfactionDone">
+              <MappingFragment StoreEntitySet="CustomerSatisfactionDone">
+                <ScalarProperty Name="DoneDate" ColumnName="DoneDate" />
+                <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

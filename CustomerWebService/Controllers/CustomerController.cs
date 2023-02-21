@@ -583,6 +583,118 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        //Example: http://localhost:4095/api/customer/GetByExternalUserId/09127799908
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public string GetCustomerSatisfactionDoneByContractNo(string id)
+        {            
+            List<CustomerSatisfactionDone> cus = new List<CustomerSatisfactionDone>();            
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {                
+                cus = entities.CustomerSatisfactionDones.Where(e => e.ContractNo == id).ToList();     
+                if (cus.Count>0)
+                return "yes";
+                else
+                    return "no";
+            }
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        ///http://localhost:4095/api/customer/InsertCustomerSatisfaction
+        public string InsertCustomerSatisfaction(List<CustomerSatisfactionAnswerViewModel> Custom)
+        {
+            string contractNo = Custom.First().ContractNo;            
+            string outputs = "";
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    foreach (var item in Custom)
+                        if (item.QuestionId <= 15)
+                        {
+                            var entity = new CustomerSatisfactionAnswer();
+                            if (!string.IsNullOrEmpty(contractNo))
+                            {
+                                if (!string.IsNullOrEmpty(contractNo))
+                                    entity.ContractNo = contractNo;
+                                entity.QuestionId = item.QuestionId;
+                                entity.AnswerTypeId = item.AnswerTypeId;
+                                entity.ChangeDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                                entities.CustomerSatisfactionAnswers.Add(entity);
+                                entities.SaveChanges();
+                                outputs = "Inserted";
+                            }
+                        }
+                        else if (item.QuestionId == 16)
+                        {
+                            var entity = new CustomerSuggestion();
+                            if (!string.IsNullOrEmpty(contractNo))
+                                entity.ContractNo = contractNo;
+                            entity.Suggestions = item.Suggestion;                            
+                            entity.ChangeDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            entities.CustomerSuggestions.Add(entity);
+                            entities.SaveChanges();
+                            outputs = "Inserted";
+                        }
+                }
+                catch (DbEntityValidationException ex)
+                {
+                    if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                        outputs = "duplicate";
+                    else
+                        outputs = ex.Message;
+                }
+            }
+            return outputs;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        ///http://localhost:4095/api/customer/InsertCustomerSatisfactionDone
+        public string InsertCustomerSatisfactionDone(List<CustomerSatisfactionDone> Custom)
+        {
+            string contractNo = Custom.First().ContractNo;
+            string outputs = "";
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    var entity = new CustomerSatisfactionDone();
+                    if (!string.IsNullOrEmpty(contractNo))
+                    {
+                        var entit = entities.CustomerSatisfactionDones.FirstOrDefault(f => f.ContractNo == contractNo);
+                        if (entit == null) ///Insert
+                        {
+                            entity.ContractNo = contractNo;
+                            entity.DoneDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            entities.CustomerSatisfactionDones.Add(entity);
+                            entities.SaveChanges();
+                            outputs = "Inserted";
+                        }
+                        else ///Update
+                        {
+                            entity.DoneDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                            entities.SaveChanges();
+                            outputs = "Updated";
+                        }
+                    }
+                }
+                catch (DbEntityValidationException ex)
+                {
+                    if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                        outputs = "duplicate";
+                    else
+                        outputs = ex.Message;
+                }
+            }
+            return outputs;
+        }
+
+
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]

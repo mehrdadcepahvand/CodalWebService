@@ -189,12 +189,29 @@
     <Compile Include="Models\CustomerRequestStatu.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\CustomerSatisfactionAnswer.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CustomerSatisfactionAnswerType.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CustomerSatisfactionDone.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CustomerSatisfactionQuestion.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\CustomerSMSLog.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CustomerSuggestion.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\CustomerType.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Customer\CustomerSuggestionViewModel.cs" />
+    <Compile Include="Models\Customer\CustomerSatisfactionAnswerViewModel.cs" />
     <Compile Include="Models\Customer\CustomerRequestSaleNoteViewModel.cs" />
     <Compile Include="Models\Customer\CustomerSMSLogViewModel.cs" />
     <Compile Include="Models\Customer\CustomerRequestViewModel.cs" />
