@@ -433,6 +433,29 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        //Example: http://localhost:4095/api/customer/getSignatureOwnersByCellPhone
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]  //Very Very Important: Roles of user in user table (SQL SERVER) shoud be the same as Roles herer: Admin or Normal
+        [HttpGet]
+        public IEnumerable<vwSignatureOwner> getSignatureOwnersByCellPhone(string id)
+        {
+            var mobileNo = id.Split(',')[0];
+            var one = id.Substring(0, 1);
+            var two = id.Substring(0, 2);
+            var pass = id.Split(',')[1];
+            List<vwSignatureOwner> s = new List<vwSignatureOwner>();
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                if (one == "9")
+                    s = entities.vwSignatureOwners.Where(x => x.CellPhone == mobileNo | x.CellPhone == ("0" + mobileNo)).ToList();
+
+                if (two == "09")
+                    s = entities.vwSignatureOwners.Where(x => x.CellPhone == mobileNo | x.CellPhone == mobileNo.Substring(1, mobileNo.Length - 1)).ToList();
+            }
+
+            return s;
+        }
+
         //Example: http://localhost:4095/api/customer/getSignatureOwners
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
