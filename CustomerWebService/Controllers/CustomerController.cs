@@ -166,6 +166,19 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        //Example: http://localhost:4095/api/customer/getWhoSignFunOrFundMgr
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<WhoSignFundOrFundMgr> getWhoSignFunOrFundMgr()
+        {
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.WhoSignFundOrFundMgrs.ToList();
+                return a;
+            }
+        }
+
         //Example: http://localhost:4095/api/customer/getApplicantMobileByContractNo
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
@@ -1137,6 +1150,7 @@ namespace CustomerWebService.Controllers
                         entity.StockFundMgrName = id[0].StockFundMgrName;
                         entity.StockFundMgrNatId = id[0].StockFundMgrNatId;
                         entity.StockFundMgrRegNo = id[0].StockFundMgrRegNo;
+                        entity.WhoSignFundOrFundMgr = id[0].WhoSignFundOrFundMgr;
                     }
                     entities.CustomerRequests.Add(entity);
                     entities.SaveChanges();

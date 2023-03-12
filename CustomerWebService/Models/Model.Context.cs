@@ -31,7 +31,12 @@ namespace UserWebService.Models
         public virtual DbSet<CustomerRequest> CustomerRequests { get; set; }
         public virtual DbSet<CustomerRequestSaleNote> CustomerRequestSaleNotes { get; set; }
         public virtual DbSet<CustomerRequestStatu> CustomerRequestStatus { get; set; }
+        public virtual DbSet<CustomerSatisfactionAnswer> CustomerSatisfactionAnswers { get; set; }
+        public virtual DbSet<CustomerSatisfactionAnswerType> CustomerSatisfactionAnswerTypes { get; set; }
+        public virtual DbSet<CustomerSatisfactionDone> CustomerSatisfactionDones { get; set; }
+        public virtual DbSet<CustomerSatisfactionQuestion> CustomerSatisfactionQuestions { get; set; }
         public virtual DbSet<CustomerSMSLog> CustomerSMSLogs { get; set; }
+        public virtual DbSet<CustomerSuggestion> CustomerSuggestions { get; set; }
         public virtual DbSet<CustomerType> CustomerTypes { get; set; }
         public virtual DbSet<EconomicSectorType> EconomicSectorTypes { get; set; }
         public virtual DbSet<IndustryType> IndustryTypes { get; set; }
@@ -41,6 +46,18 @@ namespace UserWebService.Models
         public virtual DbSet<Shareholder> Shareholders { get; set; }
         public virtual DbSet<SignatureOwner> SignatureOwners { get; set; }
         public virtual DbSet<sysdiagram> sysdiagrams { get; set; }
+        public virtual DbSet<WhoSignFundOrFundMgr> WhoSignFundOrFundMgrs { get; set; }
+        public virtual DbSet<AggregatedCounter> AggregatedCounters { get; set; }
+        public virtual DbSet<Hash> Hashes { get; set; }
+        public virtual DbSet<Job> Jobs { get; set; }
+        public virtual DbSet<JobParameter> JobParameters { get; set; }
+        public virtual DbSet<JobQueue> JobQueues { get; set; }
+        public virtual DbSet<List> Lists { get; set; }
+        public virtual DbSet<Schema> Schemata { get; set; }
+        public virtual DbSet<Server> Servers { get; set; }
+        public virtual DbSet<Set> Sets { get; set; }
+        public virtual DbSet<State> States { get; set; }
+        public virtual DbSet<Counter> Counters { get; set; }
         public virtual DbSet<vwContact> vwContacts { get; set; }
         public virtual DbSet<vwContactCu> vwContactCus { get; set; }
         public virtual DbSet<vwContractCu> vwContractCus { get; set; }
@@ -53,10 +70,5 @@ namespace UserWebService.Models
         public virtual DbSet<vwIndustry> vwIndustries { get; set; }
         public virtual DbSet<vwShareholder> vwShareholders { get; set; }
         public virtual DbSet<vwSignatureOwner> vwSignatureOwners { get; set; }
-        public virtual DbSet<CustomerSatisfactionAnswer> CustomerSatisfactionAnswers { get; set; }
-        public virtual DbSet<CustomerSatisfactionAnswerType> CustomerSatisfactionAnswerTypes { get; set; }
-        public virtual DbSet<CustomerSatisfactionQuestion> CustomerSatisfactionQuestions { get; set; }
-        public virtual DbSet<CustomerSuggestion> CustomerSuggestions { get; set; }
-        public virtual DbSet<CustomerSatisfactionDone> CustomerSatisfactionDones { get; set; }
     }
 }

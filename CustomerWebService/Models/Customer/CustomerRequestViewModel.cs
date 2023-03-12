@@ -53,6 +53,7 @@
         public string StockFundMgrName { get; set; }
         public long? StockFundMgrNatId { get; set; }
         public string StockFundMgrRegNo { get; set; }
+        public int? WhoSignFundOrFundMgr { get; set; }
         public string Gender { get; set; }
         public string Name { get; set; }
         public string LastName { get; set; }
