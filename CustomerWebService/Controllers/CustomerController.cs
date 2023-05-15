@@ -1257,9 +1257,28 @@ namespace CustomerWebService.Controllers
             }
             return output;
         }
-        
 
         [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string UpdateCustomerRequestForRepEnterStaffSalary(List<CustomerRequestViewModel> Custom)
+        {
+            int requestId = Custom[0].RequestId;
+            string output = "";            
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var entity = entities.CustomerRequests.FirstOrDefault(x => x.RequestId == requestId);
+                if (entity != null)
+                {
+                    entity.RepEnterStaffSalary = Custom[0].RepEnterStaffSalary;
+                    entities.SaveChanges();
+                    output = "Updated";
+                }
+            }
+            return output;
+        }
+
+            [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
         public string UpdateCustomerRequest(List<string> id)

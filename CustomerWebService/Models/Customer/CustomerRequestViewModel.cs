@@ -58,5 +58,6 @@
         public string Name { get; set; }
         public string LastName { get; set; }
         public string MobileNo { get; set; }
+        public string RepEnterStaffSalary { get; set; }
     }
 }
