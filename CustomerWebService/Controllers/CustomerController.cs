@@ -192,6 +192,29 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        //Example: http://localhost:4095/api/customer/getCustomerRequestByContractNo
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerRequest> getCustomerRequestByContractNo(string Id)
+        {
+            List<string> contracts = Id.Split(',').ToList();
+            List<vwCustomerRequest> finalList = new List<vwCustomerRequest>();
+            List<vwCustomerRequest> temp = new List<vwCustomerRequest>();
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                foreach (var item in contracts)
+                {
+                    temp.Clear();
+                    temp = entities.vwCustomerRequests.Where(x => x.ContractNo == item).ToList();
+                    foreach (var it in temp)
+                        finalList.Add(it);
+                }
+                return finalList;
+            }
+        }
+        
+
         //Example: http://localhost:4095/api/customer/getApplicantMobileByRequestId
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
