@@ -162,7 +162,7 @@ namespace CustomerWebService.Controllers
             List<vwCustomerRequest> a = new List<vwCustomerRequest>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                if (string.IsNullOrEmpty(id) | id == ",")
+                if (string.IsNullOrEmpty(id) | id == "," | id.Split(',').Count() > 2)
                     a = entities.vwCustomerRequests.ToList();
                 else
                 {
@@ -173,15 +173,15 @@ namespace CustomerWebService.Controllers
                     if (fromDate != "")
                     {
                         fromDate = fromDate.Replace("-", "/");
-                        var fromDateDate = new DateTime(Convert.ToInt32(fromDate.Split('/')[0]), Convert.ToInt32(fromDate.Split('/')[1]), Convert.ToInt32(fromDate.Split('/')[2]), pc);                        
+                        var fromDateDate = new DateTime(Convert.ToInt32(fromDate.Split('/')[0]), Convert.ToInt32(fromDate.Split('/')[1]), Convert.ToInt32(fromDate.Split('/')[2]), pc);
                         a = a.Where(w => new DateTime(Convert.ToInt32(w.CreationDate.Split('/')[0]), Convert.ToInt32(w.CreationDate.Split('/')[1]), Convert.ToInt32(w.CreationDate.Split('/')[2]), pc) >= fromDateDate).ToList();
                     }
                     if (toDate != "")
                     {
                         toDate = toDate.Replace("-", "/");
-                        var toDateDate = new DateTime(Convert.ToInt32(toDate.Split('/')[0]), Convert.ToInt32(toDate.Split('/')[1]), Convert.ToInt32(toDate.Split('/')[2]), pc);                        
+                        var toDateDate = new DateTime(Convert.ToInt32(toDate.Split('/')[0]), Convert.ToInt32(toDate.Split('/')[1]), Convert.ToInt32(toDate.Split('/')[2]), pc);
                         a = a.Where(w => new DateTime(Convert.ToInt32(w.CreationDate.Split('/')[0]), Convert.ToInt32(w.CreationDate.Split('/')[1]), Convert.ToInt32(w.CreationDate.Split('/')[2]), pc) <= toDateDate).ToList();
-                    }                                       
+                    }
                 }
             }
             return a;
