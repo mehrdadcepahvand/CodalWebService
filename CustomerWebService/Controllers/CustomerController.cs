@@ -157,13 +157,72 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
-        public IEnumerable<vwCustomerRequest> getCustomerRequestAll()
-        {                        
+        public IEnumerable<vwCustomerRequest> getCustomerRequestAll(string id)
+        {
+            List<vwCustomerRequest> a = new List<vwCustomerRequest>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                var a = entities.vwCustomerRequests.ToList();
-                return a;
+                if (string.IsNullOrEmpty(id) | id == ",")
+                    a = entities.vwCustomerRequests.ToList();
+                else
+                {
+                    PersianCalendar pc = new PersianCalendar();
+                    string fromDate = id.Split(',')[0];
+                    string toDate = id.Split(',')[1];
+                    a = entities.vwCustomerRequests.Where(x => x.RequestStatus == "2").ToList();  ////پذیرفته-پیش قرارداد
+                    if (fromDate != "")
+                    {
+                        fromDate = fromDate.Replace("-", "/");
+                        var fromDateDate = new DateTime(Convert.ToInt32(fromDate.Split('/')[0]), Convert.ToInt32(fromDate.Split('/')[1]), Convert.ToInt32(fromDate.Split('/')[2]), pc);                        
+                        a = a.Where(w => new DateTime(Convert.ToInt32(w.CreationDate.Split('/')[0]), Convert.ToInt32(w.CreationDate.Split('/')[1]), Convert.ToInt32(w.CreationDate.Split('/')[2]), pc) >= fromDateDate).ToList();
+                    }
+                    if (toDate != "")
+                    {
+                        toDate = toDate.Replace("-", "/");
+                        var toDateDate = new DateTime(Convert.ToInt32(toDate.Split('/')[0]), Convert.ToInt32(toDate.Split('/')[1]), Convert.ToInt32(toDate.Split('/')[2]), pc);                        
+                        a = a.Where(w => new DateTime(Convert.ToInt32(w.CreationDate.Split('/')[0]), Convert.ToInt32(w.CreationDate.Split('/')[1]), Convert.ToInt32(w.CreationDate.Split('/')[2]), pc) <= toDateDate).ToList();
+                    }                                       
+                }
             }
+            return a;
+        }
+
+        //Example: http://localhost:4095/api/customer/getCustomerRequestAllCount
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public string getCustomerRequestAllCount(string id)
+        {            
+            List<vwCustomerRequest> a = new List<vwCustomerRequest>();
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                if (string.IsNullOrEmpty(id) | id == ",")
+                    a = entities.vwCustomerRequests.ToList();
+                else
+                {
+                    PersianCalendar pc = new PersianCalendar();
+                    string fromDate = id.Split(',')[0];
+                    string toDate = id.Split(',')[1];
+                    string type = id.Split(',')[2];
+                    if (type == "0")
+                        a = entities.vwCustomerRequests.Where(x => x.RequestSubjectId == 8 & x.RequestStatus == "2").ToList();  ////پذیرفته-پیش قرارداد صمت
+                    else if (type == "1")
+                        a = entities.vwCustomerRequests.Where(x => x.RequestSubjectId == 6 & x.StockFundMgrNatId != null & x.RequestStatus == "2").ToList();  ////پذیرفته-پیش قرارداد صندوقها
+                    if (fromDate != "")
+                    {
+                        fromDate = fromDate.Replace("-", "/");
+                        var fromDateDate = new DateTime(Convert.ToInt32(fromDate.Split('/')[0]), Convert.ToInt32(fromDate.Split('/')[1]), Convert.ToInt32(fromDate.Split('/')[2]), pc);
+                        a = a.Where(w => new DateTime(Convert.ToInt32(w.CreationDate.Split('/')[0]), Convert.ToInt32(w.CreationDate.Split('/')[1]), Convert.ToInt32(w.CreationDate.Split('/')[2]), pc) >= fromDateDate).ToList();
+                    }
+                    if (toDate != "")
+                    {
+                        toDate = toDate.Replace("-", "/");
+                        var toDateDate = new DateTime(Convert.ToInt32(toDate.Split('/')[0]), Convert.ToInt32(toDate.Split('/')[1]), Convert.ToInt32(toDate.Split('/')[2]), pc);
+                        a = a.Where(w => new DateTime(Convert.ToInt32(w.CreationDate.Split('/')[0]), Convert.ToInt32(w.CreationDate.Split('/')[1]), Convert.ToInt32(w.CreationDate.Split('/')[2]), pc) <= toDateDate).ToList();
+                    }
+                }
+            }            
+            return Convert.ToString(a.Count());
         }
 
         //Example: http://localhost:4095/api/customer/getWhoSignFunOrFundMgr
