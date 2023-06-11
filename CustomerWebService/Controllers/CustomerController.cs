@@ -10,6 +10,7 @@ using CustomerWebService.Models.Customer;
 using System.Globalization;
 using System.Web;
 using CustomerWebService.Extensions;
+using CustomerWebService.Models;
 
 namespace CustomerWebService.Controllers
 {
@@ -84,6 +85,22 @@ namespace CustomerWebService.Controllers
             {
                 var a = entities.vwCustoms.Where(x=>x.ExternalUserId==Id).ToList().OrderBy(o => o.CreationDate);
                 return a;
+            }
+        }
+
+
+        //Example: http://localhost:4095/api/customer/GetExternalUserByCustomerId
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public string GetExternalUserByCustomerId(string Id)
+        {
+            long customerId = Convert.ToInt64(Id);
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.Customers.FirstOrDefault(x => x.CustomerId == customerId);
+                string mobile = a.ExternalUserId;                               
+                return mobile;
             }
         }
 
@@ -604,6 +621,18 @@ namespace CustomerWebService.Controllers
             {
                 /////Not send to ceo by rankManager or returned by ceo to rankingManager (code 3)
                 var a = entities.vwCustomers.Where(x=>string.IsNullOrEmpty(x.RankManagerReportToCeoDate) | x.CEOFeasStatusTypeId==3 | x.CEOFeasStatusTypeId==0 | x.CEOFeasStatusTypeId==null).ToList().OrderBy(o => o.Name);
+                return a;
+            }
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerLight> GetCustomers()
+        {            
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {                
+                var a = entities.vwCustomerLights.ToList();
                 return a;
             }
         }
@@ -1203,6 +1232,34 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
+        public string InsertCustomerRequestForLegalAndFeas(List<CustomerRequestViewModel> CustomerRequest)
+        {            
+            string output = "";
+            try
+            {
+                using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+                {
+                    var entity = new CustomerRequest();
+                    entity.CustomerId = CustomerRequest[0].CustomerId;
+                    //entity.RequestTypeId = 2;
+                    entity.RequestSubjectId = 2;
+                    entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+
+                    entities.CustomerRequests.Add(entity);
+                    entities.SaveChanges();
+                    output = "Inserted";
+                }
+            }
+            catch (Exception ex)
+            {
+                output = ex.Message;
+            }
+            return output;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
         public string InsertCustomerRequestByExtUser(List<CustomerRequestViewModel> id)
         {            
             string output = "";
@@ -1360,12 +1417,92 @@ namespace CustomerWebService.Controllers
             return output;
         }
 
-            [AllowAnonymous]
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string UpdateCustomerForNewRep(List<CustomerViewModel> Custom)
+        {
+            long customerId = Custom[0].CustomerId;
+            string output = "";
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var entity = entities.Customers.FirstOrDefault(x => x.CustomerId == customerId);
+                if (entity != null)
+                {
+                    entity.ExternalUserId = Custom[0].ExternalUserId;
+                    entities.SaveChanges();
+                    output = "Updated";
+                }
+            }
+            return output;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string UpdateCustomerRequestForNewRep(List<CustomerRequestViewModel> Custom)
+        {
+            long customerId = Custom[0].CustomerId;
+            string output = "";
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var entity = entities.CustomerRequests.Where(x => x.CustomerId == customerId).ToList();
+                foreach (var item in entity)
+                {
+                    item.ApplicantName = Custom[0].ApplicantName;
+                    item.ApplicantMobile = Custom[0].ApplicantMobile;
+                    entities.SaveChanges();
+                    output = "Updated";
+                }
+            }
+            return output;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string UpdateContactForNewRep(List<ContactViewModel> Contact)
+        {
+            long customerId = Contact[0].CustomerId;
+            string output = "";
+
+            string oldMobileWithZero = "", oldMobileWithoutZero = "";
+            var one = Contact[0].RepOldMobileNo.Substring(0, 1);
+            var two = Contact[0].RepOldMobileNo.Substring(0, 2);
+            if (one == "9")
+            {
+                oldMobileWithZero = "0" + Contact[0].RepOldMobileNo;
+                oldMobileWithoutZero = Contact[0].RepOldMobileNo;
+            }
+
+            if (two == "09")
+            {
+                oldMobileWithZero = Contact[0].RepOldMobileNo;
+                oldMobileWithoutZero = Contact[0].RepOldMobileNo.Substring(1, Contact[0].RepOldMobileNo.Length - 1);
+            }
+
+                using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var entity = entities.Contacts.Where(x => x.CustomerId == customerId).ToList();
+                foreach (var item in entity)
+                {
+                    if (item.RepMobileNo == oldMobileWithZero | item.RepMobileNo == oldMobileWithoutZero)
+                    {
+                        item.Represent = Contact[0].Represent;
+                        item.RepMobileNo = Contact[0].RepMobileNo;
+                        entities.SaveChanges();
+                        output = "Updated";
+                    }
+                }
+            }
+            return output;
+        }
+
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
         public string UpdateCustomerRequest(List<string> id)
         {
-
             Int64 customerId = Convert.ToInt64(id[0]);
             int requestId = Convert.ToInt32(id[1]);
             string sendByWho = id[2];

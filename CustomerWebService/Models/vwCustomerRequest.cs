@@ -84,9 +84,9 @@ namespace UserWebService.Models
         public string StockFundMgrName { get; set; }
         public Nullable<long> StockFundMgrNatId { get; set; }
         public string StockFundMgrRegNo { get; set; }
-        public Nullable<int> WhoSignFundOrFundMgr { get; set; }
-        public Nullable<int> FundTypeId { get; set; }
         public string FundType { get; set; }
+        public Nullable<int> FundTypeId { get; set; }
+        public Nullable<int> WhoSignFundOrFundMgr { get; set; }
         public string RepEnterStaffSalary { get; set; }
     }
 }

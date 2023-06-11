@@ -226,6 +226,7 @@
     <Compile Include="Models\EconomicSectorType.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\ExternalUserViewModel.cs" />
     <Compile Include="Models\Hash.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
@@ -305,6 +306,9 @@
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\vwCustomerForExtUser.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vwCustomerLight.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\vwCustomerRequest.cs">

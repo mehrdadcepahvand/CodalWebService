@@ -539,6 +539,19 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerForExtUser' does not ha
           <Property Name="Gender" Type="nvarchar" MaxLength="5" />
         </EntityType>
         <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerLight' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwCustomerLight">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="100" />
+          <Property Name="RealLegalId" Type="int" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="vwCustomerRequest">
           <Key>
@@ -987,6 +1000,14 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerForExtUser].[Gender] AS [Gender]
     FROM [dbo].[vwCustomerForExtUser] AS [vwCustomerForExtUser]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="vwCustomerLight" EntityType="Self.vwCustomerLight" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwCustomerLight].[CustomerId] AS [CustomerId], 
+    [vwCustomerLight].[Name] AS [Name], 
+    [vwCustomerLight].[LastName] AS [LastName], 
+    [vwCustomerLight].[RealLegalId] AS [RealLegalId]
+    FROM [dbo].[vwCustomerLight] AS [vwCustomerLight]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="vwCustomerRequest" EntityType="Self.vwCustomerRequest" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [vwCustomerRequest].[RequestId] AS [RequestId], 
@@ -1220,6 +1241,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="vwCustoms" EntityType="Model.vwCustom" />
           <EntitySet Name="vwCustomers" EntityType="Model.vwCustomer" />
           <EntitySet Name="vwCustomerForExtUsers" EntityType="Model.vwCustomerForExtUser" />
+          <EntitySet Name="vwCustomerLights" EntityType="Model.vwCustomerLight" />
           <EntitySet Name="vwCustomerRequests" EntityType="Model.vwCustomerRequest" />
           <EntitySet Name="vwDrpCusForContracts" EntityType="Model.vwDrpCusForContract" />
           <EntitySet Name="vwDrpCustomerForContacts" EntityType="Model.vwDrpCustomerForContact" />
@@ -1385,10 +1407,10 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="StockFundMgrNatId" Type="Int64" />
           <Property Name="StockFundMgrRegNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="WhoSignFundOrFundMgr" Type="Int32" />
+          <Property Name="RepEnterStaffSalary" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Customer" Relationship="Model.FK_CustomerRequest_Customer" FromRole="CustomerRequest" ToRole="Customer" />
           <NavigationProperty Name="Shareholders" Relationship="Model.FK_Shareholders_CustomerRequest" FromRole="CustomerRequest" ToRole="Shareholder" />
           <NavigationProperty Name="SignatureOwners" Relationship="Model.FK_SignatureOwners_CustomerRequest" FromRole="CustomerRequest" ToRole="SignatureOwner" />
-          <Property Name="RepEnterStaffSalary" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="CustomerRequestSaleNote">
           <Key>
@@ -1806,6 +1828,17 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="BirthDate" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
           <Property Name="Gender" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
         </EntityType>
+        <EntityType Name="vwCustomerLight">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RealLegalId" Type="Int32" Nullable="false" />
+        </EntityType>
         <EntityType Name="vwCustomerRequest">
           <Key>
             <PropertyRef Name="RequestId" />
@@ -1882,9 +1915,9 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="StockFundMgrName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="StockFundMgrNatId" Type="Int64" />
           <Property Name="StockFundMgrRegNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="WhoSignFundOrFundMgr" Type="Int32" />
-          <Property Name="FundTypeId" Type="Int32" />
           <Property Name="FundType" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="FundTypeId" Type="Int32" />
+          <Property Name="WhoSignFundOrFundMgr" Type="Int32" />
           <Property Name="RepEnterStaffSalary" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="vwDrpCusForContract">
@@ -2640,13 +2673,23 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomerLights">
+            <EntityTypeMapping TypeName="Model.vwCustomerLight">
+              <MappingFragment StoreEntitySet="vwCustomerLight">
+                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="vwCustomerRequests">
             <EntityTypeMapping TypeName="Model.vwCustomerRequest">
               <MappingFragment StoreEntitySet="vwCustomerRequest">
                 <ScalarProperty Name="RepEnterStaffSalary" ColumnName="RepEnterStaffSalary" />
-                <ScalarProperty Name="FundType" ColumnName="FundType" />
-                <ScalarProperty Name="FundTypeId" ColumnName="FundTypeId" />
                 <ScalarProperty Name="WhoSignFundOrFundMgr" ColumnName="WhoSignFundOrFundMgr" />
+                <ScalarProperty Name="FundTypeId" ColumnName="FundTypeId" />
+                <ScalarProperty Name="FundType" ColumnName="FundType" />
                 <ScalarProperty Name="StockFundMgrRegNo" ColumnName="StockFundMgrRegNo" />
                 <ScalarProperty Name="StockFundMgrNatId" ColumnName="StockFundMgrNatId" />
                 <ScalarProperty Name="StockFundMgrName" ColumnName="StockFundMgrName" />

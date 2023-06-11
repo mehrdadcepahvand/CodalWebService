@@ -12,6 +12,7 @@
         public string Email { get; set; }
         public string Represent { get; set; }
         public string RepMobileNo { get; set; }
+        public string RepOldMobileNo { get; set; }
         public string RepPhone { get; set; }        
         public string PostCode { get; set; }
         public string Province { get; set; }
