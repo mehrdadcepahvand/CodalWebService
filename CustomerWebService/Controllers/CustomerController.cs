@@ -1241,7 +1241,7 @@ namespace CustomerWebService.Controllers
                 {
                     var entity = new CustomerRequest();
                     entity.CustomerId = CustomerRequest[0].CustomerId;
-                    //entity.RequestTypeId = 2;
+                    entity.RequestStatus = "1";  ///در دست بررسی
                     entity.RequestSubjectId = 2;
                     entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
 
