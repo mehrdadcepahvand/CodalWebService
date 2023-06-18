@@ -118,6 +118,33 @@ namespace UserWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
+        ///http://localhost:4095/api/contact/CreateShareHolderRange
+        public string CreateShareHolderRange(List<Shareholder> Share)
+        {
+            string outputs = "";
+
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {                    
+                    entities.Shareholders.AddRange(Share);
+                    entities.SaveChanges();
+                    outputs += "Inserted";
+                }
+                catch (DbEntityValidationException ex)
+                {
+                    if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                        outputs += "duplicate ";
+                    else
+                        outputs += ex.InnerException.InnerException.Message + "_";
+                }
+            }
+            return outputs;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
         ///http://localhost:4095/api/contact/UpdateShareHolder
         public string UpdateShareHolder(List<Shareholder> Share)
         {
