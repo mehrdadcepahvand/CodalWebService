@@ -204,6 +204,68 @@ namespace CustomerWebService.Controllers
             return a;
         }
 
+        //Example: http://localhost:4095/api/customer/getCustomerSatisficationAnswers
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<CustomerSatisfactionAnswer> getCustomerSatisficationAnswers(string id)
+        {
+            List<CustomerSatisfactionAnswer> a = new List<CustomerSatisfactionAnswer>();
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {                                
+                    PersianCalendar pc = new PersianCalendar();
+                    string fromDate = id.Split(',')[0];
+                    string toDate = id.Split(',')[1];
+                    a = entities.CustomerSatisfactionAnswers.ToList(); 
+                    if (fromDate != "")
+                    {
+                        fromDate = fromDate.Replace("-", "/");
+                        var fromDateDate = new DateTime(Convert.ToInt32(fromDate.Split('/')[0]), Convert.ToInt32(fromDate.Split('/')[1]), Convert.ToInt32(fromDate.Split('/')[2]), pc);
+                        a = a.Where(w => new DateTime(Convert.ToInt32(w.ChangeDate.Split('/')[0]), Convert.ToInt32(w.ChangeDate.Split('/')[1]), Convert.ToInt32(w.ChangeDate.Split('/')[2]), pc) >= fromDateDate).ToList();
+                    }
+                    if (toDate != "")
+                    {
+                        toDate = toDate.Replace("-", "/");
+                        var toDateDate = new DateTime(Convert.ToInt32(toDate.Split('/')[0]), Convert.ToInt32(toDate.Split('/')[1]), Convert.ToInt32(toDate.Split('/')[2]), pc);
+                        a = a.Where(w => new DateTime(Convert.ToInt32(w.ChangeDate.Split('/')[0]), Convert.ToInt32(w.ChangeDate.Split('/')[1]), Convert.ToInt32(w.ChangeDate.Split('/')[2]), pc) <= toDateDate).ToList();
+                    }                
+            }
+            return a;
+        }
+
+        //Example: http://localhost:4095/api/customer/getCustomerSatisficationAnswers
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public int GetCustomerSatisfactionParticipantsNo(string id)
+        {            
+            int count = 0;
+            List<CustomerSatisfactionAnswer> a = new List<CustomerSatisfactionAnswer>();
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                PersianCalendar pc = new PersianCalendar();
+                string fromDate = id.Split(',')[0];
+                string toDate = id.Split(',')[1];
+                a = entities.CustomerSatisfactionAnswers.ToList();
+                if (fromDate != "")
+                {
+                    fromDate = fromDate.Replace("-", "/");
+                    var fromDateDate = new DateTime(Convert.ToInt32(fromDate.Split('/')[0]), Convert.ToInt32(fromDate.Split('/')[1]), Convert.ToInt32(fromDate.Split('/')[2]), pc);
+                    a = a.Where(w => new DateTime(Convert.ToInt32(w.ChangeDate.Split('/')[0]), Convert.ToInt32(w.ChangeDate.Split('/')[1]), Convert.ToInt32(w.ChangeDate.Split('/')[2]), pc) >= fromDateDate).ToList();
+                }
+                if (toDate != "")
+                {
+                    toDate = toDate.Replace("-", "/");
+                    var toDateDate = new DateTime(Convert.ToInt32(toDate.Split('/')[0]), Convert.ToInt32(toDate.Split('/')[1]), Convert.ToInt32(toDate.Split('/')[2]), pc);
+                    a = a.Where(w => new DateTime(Convert.ToInt32(w.ChangeDate.Split('/')[0]), Convert.ToInt32(w.ChangeDate.Split('/')[1]), Convert.ToInt32(w.ChangeDate.Split('/')[2]), pc) <= toDateDate).ToList();
+                }
+
+                var b = a.GroupBy(g => g.ContractNo).Select(x => x.FirstOrDefault()).ToList();
+                count = b.Count();
+            }
+            return count;
+        }
+
         //Example: http://localhost:4095/api/customer/getCustomerRequestAllCount
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
