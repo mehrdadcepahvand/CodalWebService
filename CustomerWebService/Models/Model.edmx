@@ -635,6 +635,21 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have 
           <Property Name="RepEnterStaffSalary" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfaction' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwCustomerSatisfaction">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="QuestionName" Type="nvarchar(max)" />
+          <Property Name="ContractNo" Type="nvarchar" MaxLength="150" />
+          <Property Name="ChangeDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="AnswerTypeName" Type="nvarchar" MaxLength="50" />
+          <Property Name="AnswerType" Type="nvarchar" MaxLength="50" />
+          <Property Name="AnswerTypeId" Type="int" />
+          <Property Name="QuestionId" Type="int" />
+          <Property Name="Id" Type="int" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="vwDrpCusForContract">
           <Key>
@@ -1086,6 +1101,18 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerRequest].[RepEnterStaffSalary] AS [RepEnterStaffSalary]
     FROM [dbo].[vwCustomerRequest] AS [vwCustomerRequest]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="vwCustomerSatisfaction" EntityType="Self.vwCustomerSatisfaction" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwCustomerSatisfaction].[QuestionName] AS [QuestionName], 
+    [vwCustomerSatisfaction].[ContractNo] AS [ContractNo], 
+    [vwCustomerSatisfaction].[ChangeDate] AS [ChangeDate], 
+    [vwCustomerSatisfaction].[AnswerTypeName] AS [AnswerTypeName], 
+    [vwCustomerSatisfaction].[AnswerType] AS [AnswerType], 
+    [vwCustomerSatisfaction].[AnswerTypeId] AS [AnswerTypeId], 
+    [vwCustomerSatisfaction].[QuestionId] AS [QuestionId], 
+    [vwCustomerSatisfaction].[Id] AS [Id]
+    FROM [dbo].[vwCustomerSatisfaction] AS [vwCustomerSatisfaction]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="vwDrpCusForContract" EntityType="Self.vwDrpCusForContract" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [vwDrpCusForContract].[CustomerId] AS [CustomerId], 
@@ -1243,6 +1270,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="vwCustomerForExtUsers" EntityType="Model.vwCustomerForExtUser" />
           <EntitySet Name="vwCustomerLights" EntityType="Model.vwCustomerLight" />
           <EntitySet Name="vwCustomerRequests" EntityType="Model.vwCustomerRequest" />
+          <EntitySet Name="vwCustomerSatisfactions" EntityType="Model.vwCustomerSatisfaction" />
           <EntitySet Name="vwDrpCusForContracts" EntityType="Model.vwDrpCusForContract" />
           <EntitySet Name="vwDrpCustomerForContacts" EntityType="Model.vwDrpCustomerForContact" />
           <EntitySet Name="vwIndustries" EntityType="Model.vwIndustry" />
@@ -1919,6 +1947,19 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="FundTypeId" Type="Int32" />
           <Property Name="WhoSignFundOrFundMgr" Type="Int32" />
           <Property Name="RepEnterStaffSalary" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwCustomerSatisfaction">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="QuestionName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ContractNo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="ChangeDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="AnswerTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AnswerType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AnswerTypeId" Type="Int32" />
+          <Property Name="QuestionId" Type="Int32" />
+          <Property Name="Id" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="vwDrpCusForContract">
           <Key>
@@ -2760,6 +2801,20 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="RequestTypeId" ColumnName="RequestTypeId" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
                 <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomerSatisfactions">
+            <EntityTypeMapping TypeName="Model.vwCustomerSatisfaction">
+              <MappingFragment StoreEntitySet="vwCustomerSatisfaction">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
+                <ScalarProperty Name="AnswerTypeId" ColumnName="AnswerTypeId" />
+                <ScalarProperty Name="AnswerType" ColumnName="AnswerType" />
+                <ScalarProperty Name="AnswerTypeName" ColumnName="AnswerTypeName" />
+                <ScalarProperty Name="ChangeDate" ColumnName="ChangeDate" />
+                <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
+                <ScalarProperty Name="QuestionName" ColumnName="QuestionName" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

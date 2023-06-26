@@ -66,6 +66,7 @@ namespace UserWebService.Models
         public virtual DbSet<vwCustomerForExtUser> vwCustomerForExtUsers { get; set; }
         public virtual DbSet<vwCustomerLight> vwCustomerLights { get; set; }
         public virtual DbSet<vwCustomerRequest> vwCustomerRequests { get; set; }
+        public virtual DbSet<vwCustomerSatisfaction> vwCustomerSatisfactions { get; set; }
         public virtual DbSet<vwDrpCusForContract> vwDrpCusForContracts { get; set; }
         public virtual DbSet<vwDrpCustomerForContact> vwDrpCustomerForContacts { get; set; }
         public virtual DbSet<vwIndustry> vwIndustries { get; set; }

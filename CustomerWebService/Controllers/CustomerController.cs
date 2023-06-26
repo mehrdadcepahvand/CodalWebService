@@ -208,16 +208,16 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
-        public IEnumerable<CustomerSatisfactionAnswer> getCustomerSatisficationAnswers(string id)
+        public IEnumerable<vwCustomerSatisfaction> getCustomerSatisficationAnswers(string id)
         {
-            List<CustomerSatisfactionAnswer> a = new List<CustomerSatisfactionAnswer>();
+            List<vwCustomerSatisfaction> a = new List<vwCustomerSatisfaction>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {                                
                     PersianCalendar pc = new PersianCalendar();
                     string fromDate = id.Split(',')[0];
                     string toDate = id.Split(',')[1];
-                    a = entities.CustomerSatisfactionAnswers.ToList(); 
-                    if (fromDate != "")
+                    a = entities.vwCustomerSatisfactions.ToList();   //.Where(x=>x.AnswerType== "عمومی")
+                if (fromDate != "")
                     {
                         fromDate = fromDate.Replace("-", "/");
                         var fromDateDate = new DateTime(Convert.ToInt32(fromDate.Split('/')[0]), Convert.ToInt32(fromDate.Split('/')[1]), Convert.ToInt32(fromDate.Split('/')[2]), pc);
@@ -233,7 +233,7 @@ namespace CustomerWebService.Controllers
             return a;
         }
 
-        //Example: http://localhost:4095/api/customer/getCustomerSatisficationAnswers
+        //Example: http://localhost:4095/api/customer/GetCustomerSatisfactionParticipantsNo
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
@@ -264,6 +264,32 @@ namespace CustomerWebService.Controllers
                 count = b.Count();
             }
             return count;
+        }
+
+        //Example: http://localhost:4095/api/customer/getCustomerSatisficationQuestionTypes
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<CustomerSatisfactionQuestion> getCustomerSatisficationQuestionTypes()
+        {            
+            List<CustomerSatisfactionQuestion> a = new List<CustomerSatisfactionQuestion>();
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())               
+                a = entities.CustomerSatisfactionQuestions.ToList();
+            
+            return a;
+        }
+
+        //Example: http://localhost:4095/api/customer/getCustomerSatisficationAnswerTypes
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<CustomerSatisfactionAnswerType> getCustomerSatisficationAnswerTypes()
+        {            
+            List<CustomerSatisfactionAnswerType> a = new List<CustomerSatisfactionAnswerType>();
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())            
+                a = entities.CustomerSatisfactionAnswerTypes.ToList();
+            
+            return a;
         }
 
         //Example: http://localhost:4095/api/customer/getCustomerRequestAllCount
