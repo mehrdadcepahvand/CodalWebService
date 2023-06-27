@@ -17,14 +17,14 @@
         <EntityTypeShape EntityType="Model.CustomerSatisfactionQuestion" Width="1.5" PointX="6.75" PointY="0.75" />
         <EntityTypeShape EntityType="Model.CustomerSMSLog" Width="1.5" PointX="10.75" PointY="6.75" />
         <EntityTypeShape EntityType="Model.CustomerSuggestion" Width="1.5" PointX="9.75" PointY="11.75" />
-        <EntityTypeShape EntityType="Model.CustomerType" Width="1.5" PointX="0.75" PointY="6.25" />
+        <EntityTypeShape EntityType="Model.CustomerType" Width="1.5" PointX="0.75" PointY="12.5" />
         <EntityTypeShape EntityType="Model.EconomicSectorType" Width="1.5" PointX="11.75" PointY="11.75" />
         <EntityTypeShape EntityType="Model.IndustryType" Width="1.5" PointX="0.75" PointY="9.375" />
         <EntityTypeShape EntityType="Model.LegalType" Width="1.5" PointX="12.75" PointY="6.75" />
-        <EntityTypeShape EntityType="Model.RealLegal" Width="1.5" PointX="0.75" PointY="12.5" />
+        <EntityTypeShape EntityType="Model.RealLegal" Width="1.5" PointX="0.75" PointY="6.25" />
         <EntityTypeShape EntityType="Model.RequestReference" Width="1.5" PointX="13.75" PointY="9.75" />
-        <EntityTypeShape EntityType="Model.Shareholder" Width="1.5" PointX="7.5" PointY="10.75" />
-        <EntityTypeShape EntityType="Model.SignatureOwner" Width="1.5" PointX="7.5" PointY="16.125" />
+        <EntityTypeShape EntityType="Model.Shareholder" Width="1.5" PointX="7.5" PointY="15" />
+        <EntityTypeShape EntityType="Model.SignatureOwner" Width="1.5" PointX="7.5" PointY="10.75" />
         <EntityTypeShape EntityType="Model.sysdiagram" Width="1.5" PointX="13.75" PointY="12.75" />
         <EntityTypeShape EntityType="Model.WhoSignFundOrFundMgr" Width="1.5" PointX="14.75" PointY="6.75" />
         <EntityTypeShape EntityType="Model.AggregatedCounter" Width="1.5" PointX="9.75" PointY="14.75" />

@@ -151,6 +151,7 @@
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="Type" Type="nvarchar" MaxLength="50" />
           <Property Name="Description" Type="nvarchar" MaxLength="50" />
+          <Property Name="Enable" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="CustomerSatisfactionDone">
           <Key>
@@ -650,6 +651,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfaction' does not 
           <Property Name="QuestionId" Type="int" />
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="QuestionType" Type="nvarchar" MaxLength="50" />
+          <Property Name="Enable" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -1113,7 +1115,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerSatisfaction].[AnswerTypeId] AS [AnswerTypeId], 
     [vwCustomerSatisfaction].[QuestionId] AS [QuestionId], 
     [vwCustomerSatisfaction].[Id] AS [Id], 
-    [vwCustomerSatisfaction].[QuestionType] AS [QuestionType]
+    [vwCustomerSatisfaction].[QuestionType] AS [QuestionType], 
+    [vwCustomerSatisfaction].[Enable] AS [Enable]
     FROM [dbo].[vwCustomerSatisfaction] AS [vwCustomerSatisfaction]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwDrpCusForContract" EntityType="Self.vwDrpCusForContract" store:Type="Views" store:Schema="dbo">
@@ -1477,6 +1480,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="Id" Type="Int32" Nullable="false" />
           <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Enable" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="CustomerSatisfactionDone">
           <Key>
@@ -1965,6 +1969,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="QuestionId" Type="Int32" />
           <Property Name="Id" Type="Int32" Nullable="false" />
           <Property Name="QuestionType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Enable" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="vwDrpCusForContract">
           <Key>
@@ -2331,6 +2336,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="CustomerSatisfactionAnswerTypes">
             <EntityTypeMapping TypeName="Model.CustomerSatisfactionAnswerType">
               <MappingFragment StoreEntitySet="CustomerSatisfactionAnswerType">
+                <ScalarProperty Name="Enable" ColumnName="Enable" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="Type" ColumnName="Type" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
@@ -2813,6 +2819,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwCustomerSatisfactions">
             <EntityTypeMapping TypeName="Model.vwCustomerSatisfaction">
               <MappingFragment StoreEntitySet="vwCustomerSatisfaction">
+                <ScalarProperty Name="Enable" ColumnName="Enable" />
                 <ScalarProperty Name="QuestionType" ColumnName="QuestionType" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
