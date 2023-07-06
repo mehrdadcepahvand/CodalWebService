@@ -160,11 +160,28 @@
           <Property Name="ContractNo" Type="nvarchar" MaxLength="150" Nullable="false" />
           <Property Name="DoneDate" Type="nvarchar" MaxLength="10" />
         </EntityType>
-        <EntityType Name="CustomerSatisfactionQuestions">
+        <EntityType Name="CustomerSatisfactionGroup">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="GroupId" Type="int" />
+          <Property Name="QuestionId" Type="int" />
+          <Property Name="ChangedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="ChangeDate" Type="nvarchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="CustomerSatisfactionQuesGrouping">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Group" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="CustomerSatisfactionQuestions">
+          <Key>
+            <PropertyRef Name="QuestionId" />
+          </Key>
+          <Property Name="QuestionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Question" Type="nvarchar(max)" />
           <Property Name="Type" Type="nvarchar" MaxLength="50" />
         </EntityType>
@@ -648,10 +665,61 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfaction' does not 
           <Property Name="AnswerTypeName" Type="nvarchar" MaxLength="50" />
           <Property Name="AnswerType" Type="nvarchar" MaxLength="50" />
           <Property Name="AnswerTypeId" Type="int" />
-          <Property Name="QuestionId" Type="int" />
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="QuestionType" Type="nvarchar" MaxLength="50" />
           <Property Name="Enable" Type="nvarchar" MaxLength="50" />
+          <Property Name="QuestionId" Type="int" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfactionAnswerType' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwCustomerSatisfactionAnswerType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+          <Property Name="Enable" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfactionGroup' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwCustomerSatisfactionGroup">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="GroupId" Type="int" />
+          <Property Name="QuestionId" Type="int" />
+          <Property Name="Group" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfactionGrouped' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwCustomerSatisfactionGrouped">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="QuestionName" Type="nvarchar(max)" />
+          <Property Name="ContractNo" Type="nvarchar" MaxLength="150" />
+          <Property Name="ChangeDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="AnswerTypeName" Type="nvarchar" MaxLength="50" />
+          <Property Name="AnswerType" Type="nvarchar" MaxLength="50" />
+          <Property Name="AnswerTypeId" Type="int" />
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="QuestionType" Type="nvarchar" MaxLength="50" />
+          <Property Name="Enable" Type="nvarchar" MaxLength="50" />
+          <Property Name="QuestionId" Type="int" />
+          <Property Name="GroupId" Type="int" />
+          <Property Name="GroupName" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfactionQuestion' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwCustomerSatisfactionQuestion">
+          <Key>
+            <PropertyRef Name="QuestionId" />
+          </Key>
+          <Property Name="Question" Type="nvarchar(max)" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" />
+          <Property Name="QuestionId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwDrpCusForContract' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -821,6 +889,54 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_CustomerSatisfactionAnswers_CustomerSatisfactionAnswerType">
+          <End Role="CustomerSatisfactionAnswerType" Type="Self.CustomerSatisfactionAnswerType" Multiplicity="0..1" />
+          <End Role="CustomerSatisfactionAnswers" Type="Self.CustomerSatisfactionAnswers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerSatisfactionAnswerType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CustomerSatisfactionAnswers">
+              <PropertyRef Name="AnswerTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerSatisfactionAnswers_CustomerSatisfactionQuestions">
+          <End Role="CustomerSatisfactionQuestions" Type="Self.CustomerSatisfactionQuestions" Multiplicity="0..1" />
+          <End Role="CustomerSatisfactionAnswers" Type="Self.CustomerSatisfactionAnswers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerSatisfactionQuestions">
+              <PropertyRef Name="QuestionId" />
+            </Principal>
+            <Dependent Role="CustomerSatisfactionAnswers">
+              <PropertyRef Name="QuestionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerSatisfactionGroup_CustomerSatisfactionQuesGrouping">
+          <End Role="CustomerSatisfactionQuesGrouping" Type="Self.CustomerSatisfactionQuesGrouping" Multiplicity="0..1" />
+          <End Role="CustomerSatisfactionGroup" Type="Self.CustomerSatisfactionGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerSatisfactionQuesGrouping">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CustomerSatisfactionGroup">
+              <PropertyRef Name="GroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerSatisfactionGroup_CustomerSatisfactionQuestions">
+          <End Role="CustomerSatisfactionQuestions" Type="Self.CustomerSatisfactionQuestions" Multiplicity="0..1" />
+          <End Role="CustomerSatisfactionGroup" Type="Self.CustomerSatisfactionGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerSatisfactionQuestions">
+              <PropertyRef Name="QuestionId" />
+            </Principal>
+            <Dependent Role="CustomerSatisfactionGroup">
+              <PropertyRef Name="QuestionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_HangFire_JobParameter_Job">
           <End Role="Job" Type="Self.Job" Multiplicity="1">
             <OnDelete Action="Cascade" />
@@ -883,6 +999,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="CustomerSatisfactionAnswers" EntityType="Self.CustomerSatisfactionAnswers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSatisfactionAnswerType" EntityType="Self.CustomerSatisfactionAnswerType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSatisfactionDone" EntityType="Self.CustomerSatisfactionDone" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerSatisfactionGroup" EntityType="Self.CustomerSatisfactionGroup" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerSatisfactionQuesGrouping" EntityType="Self.CustomerSatisfactionQuesGrouping" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSatisfactionQuestions" EntityType="Self.CustomerSatisfactionQuestions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSMSLog" EntityType="Self.CustomerSMSLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSuggestions" EntityType="Self.CustomerSuggestions" Schema="dbo" store:Type="Tables" />
@@ -1113,11 +1231,50 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerSatisfaction].[AnswerTypeName] AS [AnswerTypeName], 
     [vwCustomerSatisfaction].[AnswerType] AS [AnswerType], 
     [vwCustomerSatisfaction].[AnswerTypeId] AS [AnswerTypeId], 
-    [vwCustomerSatisfaction].[QuestionId] AS [QuestionId], 
     [vwCustomerSatisfaction].[Id] AS [Id], 
     [vwCustomerSatisfaction].[QuestionType] AS [QuestionType], 
-    [vwCustomerSatisfaction].[Enable] AS [Enable]
+    [vwCustomerSatisfaction].[Enable] AS [Enable], 
+    [vwCustomerSatisfaction].[QuestionId] AS [QuestionId]
     FROM [dbo].[vwCustomerSatisfaction] AS [vwCustomerSatisfaction]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwCustomerSatisfactionAnswerType" EntityType="Self.vwCustomerSatisfactionAnswerType" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwCustomerSatisfactionAnswerType].[Id] AS [Id], 
+    [vwCustomerSatisfactionAnswerType].[Type] AS [Type], 
+    [vwCustomerSatisfactionAnswerType].[Description] AS [Description], 
+    [vwCustomerSatisfactionAnswerType].[Enable] AS [Enable]
+    FROM [dbo].[vwCustomerSatisfactionAnswerType] AS [vwCustomerSatisfactionAnswerType]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwCustomerSatisfactionGroup" EntityType="Self.vwCustomerSatisfactionGroup" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwCustomerSatisfactionGroup].[Id] AS [Id], 
+    [vwCustomerSatisfactionGroup].[GroupId] AS [GroupId], 
+    [vwCustomerSatisfactionGroup].[QuestionId] AS [QuestionId], 
+    [vwCustomerSatisfactionGroup].[Group] AS [Group]
+    FROM [dbo].[vwCustomerSatisfactionGroup] AS [vwCustomerSatisfactionGroup]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwCustomerSatisfactionGrouped" EntityType="Self.vwCustomerSatisfactionGrouped" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwCustomerSatisfactionGrouped].[QuestionName] AS [QuestionName], 
+    [vwCustomerSatisfactionGrouped].[ContractNo] AS [ContractNo], 
+    [vwCustomerSatisfactionGrouped].[ChangeDate] AS [ChangeDate], 
+    [vwCustomerSatisfactionGrouped].[AnswerTypeName] AS [AnswerTypeName], 
+    [vwCustomerSatisfactionGrouped].[AnswerType] AS [AnswerType], 
+    [vwCustomerSatisfactionGrouped].[AnswerTypeId] AS [AnswerTypeId], 
+    [vwCustomerSatisfactionGrouped].[Id] AS [Id], 
+    [vwCustomerSatisfactionGrouped].[QuestionType] AS [QuestionType], 
+    [vwCustomerSatisfactionGrouped].[Enable] AS [Enable], 
+    [vwCustomerSatisfactionGrouped].[QuestionId] AS [QuestionId], 
+    [vwCustomerSatisfactionGrouped].[GroupId] AS [GroupId], 
+    [vwCustomerSatisfactionGrouped].[GroupName] AS [GroupName]
+    FROM [dbo].[vwCustomerSatisfactionGrouped] AS [vwCustomerSatisfactionGrouped]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwCustomerSatisfactionQuestion" EntityType="Self.vwCustomerSatisfactionQuestion" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwCustomerSatisfactionQuestion].[Question] AS [Question], 
+    [vwCustomerSatisfactionQuestion].[Type] AS [Type], 
+    [vwCustomerSatisfactionQuestion].[QuestionId] AS [QuestionId]
+    FROM [dbo].[vwCustomerSatisfactionQuestion] AS [vwCustomerSatisfactionQuestion]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwDrpCusForContract" EntityType="Self.vwDrpCusForContract" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -1213,6 +1370,22 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <End Role="Customer" EntitySet="Customer" />
             <End Role="CustomerRequest" EntitySet="CustomerRequest" />
           </AssociationSet>
+          <AssociationSet Name="FK_CustomerSatisfactionAnswers_CustomerSatisfactionAnswerType" Association="Self.FK_CustomerSatisfactionAnswers_CustomerSatisfactionAnswerType">
+            <End Role="CustomerSatisfactionAnswerType" EntitySet="CustomerSatisfactionAnswerType" />
+            <End Role="CustomerSatisfactionAnswers" EntitySet="CustomerSatisfactionAnswers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerSatisfactionAnswers_CustomerSatisfactionQuestions" Association="Self.FK_CustomerSatisfactionAnswers_CustomerSatisfactionQuestions">
+            <End Role="CustomerSatisfactionQuestions" EntitySet="CustomerSatisfactionQuestions" />
+            <End Role="CustomerSatisfactionAnswers" EntitySet="CustomerSatisfactionAnswers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerSatisfactionGroup_CustomerSatisfactionQuesGrouping" Association="Self.FK_CustomerSatisfactionGroup_CustomerSatisfactionQuesGrouping">
+            <End Role="CustomerSatisfactionQuesGrouping" EntitySet="CustomerSatisfactionQuesGrouping" />
+            <End Role="CustomerSatisfactionGroup" EntitySet="CustomerSatisfactionGroup" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerSatisfactionGroup_CustomerSatisfactionQuestions" Association="Self.FK_CustomerSatisfactionGroup_CustomerSatisfactionQuestions">
+            <End Role="CustomerSatisfactionQuestions" EntitySet="CustomerSatisfactionQuestions" />
+            <End Role="CustomerSatisfactionGroup" EntitySet="CustomerSatisfactionGroup" />
+          </AssociationSet>
           <AssociationSet Name="FK_HangFire_JobParameter_Job" Association="Self.FK_HangFire_JobParameter_Job">
             <End Role="Job" EntitySet="Job" />
             <End Role="JobParameter" EntitySet="JobParameter" />
@@ -1244,6 +1417,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="CustomerSatisfactionAnswers" EntityType="Model.CustomerSatisfactionAnswer" />
           <EntitySet Name="CustomerSatisfactionAnswerTypes" EntityType="Model.CustomerSatisfactionAnswerType" />
           <EntitySet Name="CustomerSatisfactionDones" EntityType="Model.CustomerSatisfactionDone" />
+          <EntitySet Name="CustomerSatisfactionGroups" EntityType="Model.CustomerSatisfactionGroup" />
+          <EntitySet Name="CustomerSatisfactionQuesGroupings" EntityType="Model.CustomerSatisfactionQuesGrouping" />
           <EntitySet Name="CustomerSatisfactionQuestions" EntityType="Model.CustomerSatisfactionQuestion" />
           <EntitySet Name="CustomerSMSLogs" EntityType="Model.CustomerSMSLog" />
           <EntitySet Name="CustomerSuggestions" EntityType="Model.CustomerSuggestion" />
@@ -1277,6 +1452,10 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="vwCustomerLights" EntityType="Model.vwCustomerLight" />
           <EntitySet Name="vwCustomerRequests" EntityType="Model.vwCustomerRequest" />
           <EntitySet Name="vwCustomerSatisfactions" EntityType="Model.vwCustomerSatisfaction" />
+          <EntitySet Name="vwCustomerSatisfactionAnswerTypes" EntityType="Model.vwCustomerSatisfactionAnswerType" />
+          <EntitySet Name="vwCustomerSatisfactionGroups" EntityType="Model.vwCustomerSatisfactionGroup" />
+          <EntitySet Name="vwCustomerSatisfactionGroupeds" EntityType="Model.vwCustomerSatisfactionGrouped" />
+          <EntitySet Name="vwCustomerSatisfactionQuestions" EntityType="Model.vwCustomerSatisfactionQuestion" />
           <EntitySet Name="vwDrpCusForContracts" EntityType="Model.vwDrpCusForContract" />
           <EntitySet Name="vwDrpCustomerForContacts" EntityType="Model.vwDrpCustomerForContact" />
           <EntitySet Name="vwIndustries" EntityType="Model.vwIndustry" />
@@ -1313,6 +1492,22 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <AssociationSet Name="FK_SignatureOwners_CustomerRequest" Association="Model.FK_SignatureOwners_CustomerRequest">
             <End Role="CustomerRequest" EntitySet="CustomerRequests" />
             <End Role="SignatureOwner" EntitySet="SignatureOwners" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerSatisfactionAnswers_CustomerSatisfactionAnswerType" Association="Model.FK_CustomerSatisfactionAnswers_CustomerSatisfactionAnswerType">
+            <End Role="CustomerSatisfactionAnswerType" EntitySet="CustomerSatisfactionAnswerTypes" />
+            <End Role="CustomerSatisfactionAnswer" EntitySet="CustomerSatisfactionAnswers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerSatisfactionAnswers_CustomerSatisfactionQuestions" Association="Model.FK_CustomerSatisfactionAnswers_CustomerSatisfactionQuestions">
+            <End Role="CustomerSatisfactionQuestion" EntitySet="CustomerSatisfactionQuestions" />
+            <End Role="CustomerSatisfactionAnswer" EntitySet="CustomerSatisfactionAnswers" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerSatisfactionGroup_CustomerSatisfactionQuesGrouping" Association="Model.FK_CustomerSatisfactionGroup_CustomerSatisfactionQuesGrouping">
+            <End Role="CustomerSatisfactionQuesGrouping" EntitySet="CustomerSatisfactionQuesGroupings" />
+            <End Role="CustomerSatisfactionGroup" EntitySet="CustomerSatisfactionGroups" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerSatisfactionGroup_CustomerSatisfactionQuestions" Association="Model.FK_CustomerSatisfactionGroup_CustomerSatisfactionQuestions">
+            <End Role="CustomerSatisfactionQuestion" EntitySet="CustomerSatisfactionQuestions" />
+            <End Role="CustomerSatisfactionGroup" EntitySet="CustomerSatisfactionGroups" />
           </AssociationSet>
           <AssociationSet Name="FK_HangFire_JobParameter_Job" Association="Model.FK_HangFire_JobParameter_Job">
             <End Role="Job" EntitySet="Jobs" />
@@ -1472,6 +1667,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="AnswerTypeId" Type="Int32" />
           <Property Name="ContractNo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="ChangeDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerSatisfactionAnswerType" Relationship="Model.FK_CustomerSatisfactionAnswers_CustomerSatisfactionAnswerType" FromRole="CustomerSatisfactionAnswer" ToRole="CustomerSatisfactionAnswerType" />
+          <NavigationProperty Name="CustomerSatisfactionQuestion" Relationship="Model.FK_CustomerSatisfactionAnswers_CustomerSatisfactionQuestions" FromRole="CustomerSatisfactionAnswer" ToRole="CustomerSatisfactionQuestion" />
         </EntityType>
         <EntityType Name="CustomerSatisfactionAnswerType">
           <Key>
@@ -1481,6 +1678,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Enable" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerSatisfactionAnswers" Relationship="Model.FK_CustomerSatisfactionAnswers_CustomerSatisfactionAnswerType" FromRole="CustomerSatisfactionAnswerType" ToRole="CustomerSatisfactionAnswer" />
         </EntityType>
         <EntityType Name="CustomerSatisfactionDone">
           <Key>
@@ -1489,13 +1687,35 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="ContractNo" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="DoneDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityType Name="CustomerSatisfactionQuestion">
+        <EntityType Name="CustomerSatisfactionGroup">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="GroupId" Type="Int32" />
+          <Property Name="QuestionId" Type="Int32" />
+          <Property Name="ChangedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ChangeDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerSatisfactionQuesGrouping" Relationship="Model.FK_CustomerSatisfactionGroup_CustomerSatisfactionQuesGrouping" FromRole="CustomerSatisfactionGroup" ToRole="CustomerSatisfactionQuesGrouping" />
+          <NavigationProperty Name="CustomerSatisfactionQuestion" Relationship="Model.FK_CustomerSatisfactionGroup_CustomerSatisfactionQuestions" FromRole="CustomerSatisfactionGroup" ToRole="CustomerSatisfactionQuestion" />
+        </EntityType>
+        <EntityType Name="CustomerSatisfactionQuesGrouping">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Group" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerSatisfactionGroups" Relationship="Model.FK_CustomerSatisfactionGroup_CustomerSatisfactionQuesGrouping" FromRole="CustomerSatisfactionQuesGrouping" ToRole="CustomerSatisfactionGroup" />
+        </EntityType>
+        <EntityType Name="CustomerSatisfactionQuestion">
+          <Key>
+            <PropertyRef Name="QuestionId" />
+          </Key>
+          <Property Name="QuestionId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Question" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerSatisfactionAnswers" Relationship="Model.FK_CustomerSatisfactionAnswers_CustomerSatisfactionQuestions" FromRole="CustomerSatisfactionQuestion" ToRole="CustomerSatisfactionAnswer" />
+          <NavigationProperty Name="CustomerSatisfactionGroups" Relationship="Model.FK_CustomerSatisfactionGroup_CustomerSatisfactionQuestions" FromRole="CustomerSatisfactionQuestion" ToRole="CustomerSatisfactionGroup" />
         </EntityType>
         <EntityType Name="CustomerSMSLog">
           <Key>
@@ -1966,10 +2186,53 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="AnswerTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="AnswerType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="AnswerTypeId" Type="Int32" />
-          <Property Name="QuestionId" Type="Int32" />
           <Property Name="Id" Type="Int32" Nullable="false" />
           <Property Name="QuestionType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Enable" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="QuestionId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="vwCustomerSatisfactionAnswerType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Enable" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwCustomerSatisfactionGroup">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="GroupId" Type="Int32" />
+          <Property Name="QuestionId" Type="Int32" />
+          <Property Name="Group" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwCustomerSatisfactionGrouped">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="QuestionName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ContractNo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="ChangeDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="AnswerTypeName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AnswerType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AnswerTypeId" Type="Int32" />
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="QuestionType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Enable" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="QuestionId" Type="Int32" />
+          <Property Name="GroupId" Type="Int32" />
+          <Property Name="GroupName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwCustomerSatisfactionQuestion">
+          <Key>
+            <PropertyRef Name="QuestionId" />
+          </Key>
+          <Property Name="Question" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="QuestionId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
         </EntityType>
         <EntityType Name="vwDrpCusForContract">
           <Key>
@@ -2150,6 +2413,54 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             </Principal>
             <Dependent Role="SignatureOwner">
               <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerSatisfactionAnswers_CustomerSatisfactionAnswerType">
+          <End Type="Model.CustomerSatisfactionAnswerType" Role="CustomerSatisfactionAnswerType" Multiplicity="0..1" />
+          <End Type="Model.CustomerSatisfactionAnswer" Role="CustomerSatisfactionAnswer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerSatisfactionAnswerType">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CustomerSatisfactionAnswer">
+              <PropertyRef Name="AnswerTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerSatisfactionAnswers_CustomerSatisfactionQuestions">
+          <End Type="Model.CustomerSatisfactionQuestion" Role="CustomerSatisfactionQuestion" Multiplicity="0..1" />
+          <End Type="Model.CustomerSatisfactionAnswer" Role="CustomerSatisfactionAnswer" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerSatisfactionQuestion">
+              <PropertyRef Name="QuestionId" />
+            </Principal>
+            <Dependent Role="CustomerSatisfactionAnswer">
+              <PropertyRef Name="QuestionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerSatisfactionGroup_CustomerSatisfactionQuesGrouping">
+          <End Type="Model.CustomerSatisfactionQuesGrouping" Role="CustomerSatisfactionQuesGrouping" Multiplicity="0..1" />
+          <End Type="Model.CustomerSatisfactionGroup" Role="CustomerSatisfactionGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerSatisfactionQuesGrouping">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CustomerSatisfactionGroup">
+              <PropertyRef Name="GroupId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerSatisfactionGroup_CustomerSatisfactionQuestions">
+          <End Type="Model.CustomerSatisfactionQuestion" Role="CustomerSatisfactionQuestion" Multiplicity="0..1" />
+          <End Type="Model.CustomerSatisfactionGroup" Role="CustomerSatisfactionGroup" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerSatisfactionQuestion">
+              <PropertyRef Name="QuestionId" />
+            </Principal>
+            <Dependent Role="CustomerSatisfactionGroup">
+              <PropertyRef Name="QuestionId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2351,12 +2662,31 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="CustomerSatisfactionGroups">
+            <EntityTypeMapping TypeName="Model.CustomerSatisfactionGroup">
+              <MappingFragment StoreEntitySet="CustomerSatisfactionGroup">
+                <ScalarProperty Name="ChangeDate" ColumnName="ChangeDate" />
+                <ScalarProperty Name="ChangedBy" ColumnName="ChangedBy" />
+                <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
+                <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerSatisfactionQuesGroupings">
+            <EntityTypeMapping TypeName="Model.CustomerSatisfactionQuesGrouping">
+              <MappingFragment StoreEntitySet="CustomerSatisfactionQuesGrouping">
+                <ScalarProperty Name="Group" ColumnName="Group" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="CustomerSatisfactionQuestions">
             <EntityTypeMapping TypeName="Model.CustomerSatisfactionQuestion">
               <MappingFragment StoreEntitySet="CustomerSatisfactionQuestions">
                 <ScalarProperty Name="Type" ColumnName="Type" />
                 <ScalarProperty Name="Question" ColumnName="Question" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -2819,16 +3149,63 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwCustomerSatisfactions">
             <EntityTypeMapping TypeName="Model.vwCustomerSatisfaction">
               <MappingFragment StoreEntitySet="vwCustomerSatisfaction">
+                <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
                 <ScalarProperty Name="Enable" ColumnName="Enable" />
                 <ScalarProperty Name="QuestionType" ColumnName="QuestionType" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
-                <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
                 <ScalarProperty Name="AnswerTypeId" ColumnName="AnswerTypeId" />
                 <ScalarProperty Name="AnswerType" ColumnName="AnswerType" />
                 <ScalarProperty Name="AnswerTypeName" ColumnName="AnswerTypeName" />
                 <ScalarProperty Name="ChangeDate" ColumnName="ChangeDate" />
                 <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
                 <ScalarProperty Name="QuestionName" ColumnName="QuestionName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomerSatisfactionAnswerTypes">
+            <EntityTypeMapping TypeName="Model.vwCustomerSatisfactionAnswerType">
+              <MappingFragment StoreEntitySet="vwCustomerSatisfactionAnswerType">
+                <ScalarProperty Name="Enable" ColumnName="Enable" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomerSatisfactionGroups">
+            <EntityTypeMapping TypeName="Model.vwCustomerSatisfactionGroup">
+              <MappingFragment StoreEntitySet="vwCustomerSatisfactionGroup">
+                <ScalarProperty Name="Group" ColumnName="Group" />
+                <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
+                <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomerSatisfactionGroupeds">
+            <EntityTypeMapping TypeName="Model.vwCustomerSatisfactionGrouped">
+              <MappingFragment StoreEntitySet="vwCustomerSatisfactionGrouped">
+                <ScalarProperty Name="GroupName" ColumnName="GroupName" />
+                <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+                <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
+                <ScalarProperty Name="Enable" ColumnName="Enable" />
+                <ScalarProperty Name="QuestionType" ColumnName="QuestionType" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="AnswerTypeId" ColumnName="AnswerTypeId" />
+                <ScalarProperty Name="AnswerType" ColumnName="AnswerType" />
+                <ScalarProperty Name="AnswerTypeName" ColumnName="AnswerTypeName" />
+                <ScalarProperty Name="ChangeDate" ColumnName="ChangeDate" />
+                <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
+                <ScalarProperty Name="QuestionName" ColumnName="QuestionName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomerSatisfactionQuestions">
+            <EntityTypeMapping TypeName="Model.vwCustomerSatisfactionQuestion">
+              <MappingFragment StoreEntitySet="vwCustomerSatisfactionQuestion">
+                <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Question" ColumnName="Question" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

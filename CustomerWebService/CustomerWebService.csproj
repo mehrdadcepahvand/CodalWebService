@@ -204,6 +204,12 @@
     <Compile Include="Models\CustomerSatisfactionDone.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\CustomerSatisfactionGroup.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CustomerSatisfactionQuesGrouping.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\CustomerSatisfactionQuestion.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
@@ -216,6 +222,7 @@
     <Compile Include="Models\CustomerType.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\Customer\CustomerSatisfactionGroupViewModel.cs" />
     <Compile Include="Models\Customer\CustomerSuggestionViewModel.cs" />
     <Compile Include="Models\Customer\CustomerSatisfactionAnswerViewModel.cs" />
     <Compile Include="Models\Customer\CustomerRequestSaleNoteViewModel.cs" />
@@ -315,6 +322,18 @@
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\vwCustomerSatisfaction.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vwCustomerSatisfactionAnswerType.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vwCustomerSatisfactionGroup.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vwCustomerSatisfactionGrouped.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vwCustomerSatisfactionQuestion.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\vwDrpCusForContract.cs">

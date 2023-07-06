@@ -118,6 +118,32 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        //Example: http://localhost:4095/api/customer/GetCustomerSatisfactionGroup
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerSatisfactionGroup> GetCustomerSatisfactionGroup()
+        {            
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomerSatisfactionGroups.ToList().OrderBy(o => o.GroupId);
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/GetCustomerSatisfactionQuestion
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerSatisfactionQuestion> GetCustomerSatisfactionQuestion()
+        {
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomerSatisfactionQuestions.ToList().OrderBy(o => o.QuestionId);
+                return a;
+            }
+        }
+
         //Example: http://localhost:4095/api/customer/getCustomerRequest
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
@@ -233,6 +259,57 @@ namespace CustomerWebService.Controllers
             return a;
         }
 
+        //Example: http://localhost:4095/api/customer/getCustomerSatisficationAnswersGrouped
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerSatisfactionGrouped> getCustomerSatisficationAnswersGrouped(string id)
+        {
+            IEnumerable<vwCustomerSatisfactionGrouped> a = new List<vwCustomerSatisfactionGrouped>();
+            IEnumerable<vwCustomerSatisfactionGrouped> Final = new List<vwCustomerSatisfactionGrouped>();
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                PersianCalendar pc = new PersianCalendar();
+                var count = id.Split(',').Count();
+                string fromMonth = id.Split(',')[0];
+                string fromYear = id.Split(',')[1];
+                string toMonth = id.Split(',')[2];
+                string toYear = id.Split(',')[3];
+
+                int group1 = 0;
+                int group2 = 0;
+                int group3 = 0;
+
+                if (count > 4)
+                    group1 = Convert.ToInt32(id.Split(',')[4]);
+                if (count > 5)
+                    group2 = Convert.ToInt32(id.Split(',')[5]);
+                if (count > 6)
+                    group3 = Convert.ToInt32(id.Split(',')[6]);
+
+                a = entities.vwCustomerSatisfactionGroupeds.Where(x=>x.GroupId != null & x.AnswerTypeId != null).ToList();   //.Where(x=>x.AnswerType== "عمومی")                
+                if (fromMonth != "" & fromYear != "")
+                {
+                    var fromDateDate = new DateTime(Convert.ToInt32(fromYear), Convert.ToInt32(fromMonth), 1, pc);
+                    a = a.Where(w => new DateTime(Convert.ToInt32(w.ChangeDate.Split('/')[0]), Convert.ToInt32(w.ChangeDate.Split('/')[1]), Convert.ToInt32(w.ChangeDate.Split('/')[2]), pc) >= fromDateDate).ToList();
+                }
+                if (toMonth != "" & toYear != "")
+                {
+                    var toDateDate = new DateTime(Convert.ToInt32(toYear), Convert.ToInt32(toMonth), 1, pc).AddMonths(1).AddDays(-1);
+                    a = a.Where(w => new DateTime(Convert.ToInt32(w.ChangeDate.Split('/')[0]), Convert.ToInt32(w.ChangeDate.Split('/')[1]), Convert.ToInt32(w.ChangeDate.Split('/')[2]), pc) <= toDateDate).ToList();
+                }
+
+                if (group1 != 0)
+                    Final = Final.Concat(a.Where(x => x.GroupId == group1).ToList());
+                if (group2 != 0)
+                    Final = Final.Concat(a.Where(x => x.GroupId == group2).ToList());
+                if (group3 != 0)
+                    Final = Final = Final.Concat(a.Where(x => x.GroupId == group3).ToList());
+                
+            }
+            return Final;
+        }
+
         //Example: http://localhost:4095/api/customer/GetCustomerSatisfactionParticipantsNo
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
@@ -244,8 +321,15 @@ namespace CustomerWebService.Controllers
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
                 PersianCalendar pc = new PersianCalendar();
-                string fromDate = id.Split(',')[0];
-                string toDate = id.Split(',')[1];
+
+                string fromDate = "", toDate = ""; ;
+
+                if (!string.IsNullOrEmpty(id))
+                {
+                    fromDate = id.Split(',')[0];
+                    toDate = id.Split(',')[1];
+                }
+
                 a = entities.CustomerSatisfactionAnswers.ToList();
                 if (fromDate != "")
                 {
@@ -270,11 +354,11 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
-        public IEnumerable<CustomerSatisfactionQuestion> getCustomerSatisficationQuestionTypes()
+        public IEnumerable<vwCustomerSatisfactionQuestion> getCustomerSatisficationQuestionTypes()
         {            
-            List<CustomerSatisfactionQuestion> a = new List<CustomerSatisfactionQuestion>();
+            List<vwCustomerSatisfactionQuestion> a = new List<vwCustomerSatisfactionQuestion>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())               
-                a = entities.CustomerSatisfactionQuestions.ToList();
+                a = entities.vwCustomerSatisfactionQuestions.ToList();
             
             return a;
         }
@@ -283,11 +367,11 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
-        public IEnumerable<CustomerSatisfactionAnswerType> getCustomerSatisficationAnswerTypes()
+        public IEnumerable<vwCustomerSatisfactionAnswerType> getCustomerSatisficationAnswerTypes()
         {            
-            List<CustomerSatisfactionAnswerType> a = new List<CustomerSatisfactionAnswerType>();
+            List<vwCustomerSatisfactionAnswerType> a = new List<vwCustomerSatisfactionAnswerType>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())            
-                a = entities.CustomerSatisfactionAnswerTypes.ToList();
+                a = entities.vwCustomerSatisfactionAnswerTypes.ToList();
             
             return a;
         }
@@ -1023,6 +1107,69 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
+        ///http://localhost:4095/api/customer/UpdateCustomerSatisfactionGroup
+        public string UpdateCustomerSatisfactionGroup(List<CustomerSatisfactionGroupViewModel> Custom)
+        {
+            Int32 Id = Convert.ToInt32(Custom[0].Id);
+            Int32 QuestionId = Convert.ToInt32(Custom[0].QuestionId);
+            string outputs = "";
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    var entity = new CustomerSatisfactionGroup();
+                    if (Id == 0)
+                    {  //Insert                            
+
+                        //var entit = entities.CustomerSatisfactionGroups.FirstOrDefault(f => f.QuestionId == QuestionId);
+                        //if (entit != null)
+                        //{                            
+                        //    entities.CustomerSatisfactionGroups.Attach(entit);
+                        //    entities.CustomerSatisfactionGroups.Remove(entit);
+                        //    entities.SaveChanges();
+                        //}
+
+                        entity.GroupId = Custom.First().GroupId;
+                        entity.QuestionId = Custom.First().QuestionId;
+                        entity.ChangeDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                        entity.ChangedBy = Custom[0].ChangedBy;
+                        entities.CustomerSatisfactionGroups.Add(entity);
+                        entities.SaveChanges();
+                        outputs = "Inserted";
+                    }
+                    else  //Update
+                    {
+                        //var entit1 = entities.CustomerSatisfactionGroups.FirstOrDefault(f => f.QuestionId == QuestionId);
+                        //if (entit1 != null)
+                        //{
+                        //    entities.CustomerSatisfactionGroups.Attach(entit1);
+                        //    entities.CustomerSatisfactionGroups.Remove(entit1);
+                        //    entities.SaveChanges();
+                        //}
+
+                        var entit = entities.CustomerSatisfactionGroups.FirstOrDefault(f => f.Id == Id);
+                        entit.GroupId = Custom.First().GroupId;
+                        entit.QuestionId = Custom.First().QuestionId;
+                        entit.ChangeDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
+                        entit.ChangedBy = Custom[0].ChangedBy;
+                        entities.SaveChanges();
+                        outputs = "Updated";
+                    }
+                }
+                catch (DbEntityValidationException ex)
+                {
+                    if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+                        outputs = "duplicate";
+                    else
+                        outputs = ex.Message;
+                }               
+            }            
+            return outputs;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
         ///http://localhost:4095/api/customer/InsertCustomer
         public string InsertCustomer(List<CustomerViewModel> Custom)
         {
@@ -1242,6 +1389,38 @@ namespace CustomerWebService.Controllers
                     outputs = ex.InnerException.InnerException.Message;
                 }                
             }            
+            return outputs;
+        }
+
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpPost]
+        public string DestroyCustomerSatisfactionGroup(List<CustomerSatisfactionGroupViewModel> Custom)
+        {
+            if (!ModelState.IsValid)
+            {
+                return "Error in input data";
+            }
+
+            string outputs = "";
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                try
+                {
+                    var entity = new CustomerSatisfactionGroup();
+
+                    entity.Id = Custom.First().Id;
+
+                    entities.CustomerSatisfactionGroups.Attach(entity);
+                    entities.CustomerSatisfactionGroups.Remove(entity);
+                    entities.SaveChanges();
+                    outputs = "Deleted";
+                }
+                catch (Exception ex)
+                {
+                    outputs = ex.InnerException.InnerException.Message;
+                }
+            }
             return outputs;
         }
 

@@ -34,6 +34,8 @@ namespace UserWebService.Models
         public virtual DbSet<CustomerSatisfactionAnswer> CustomerSatisfactionAnswers { get; set; }
         public virtual DbSet<CustomerSatisfactionAnswerType> CustomerSatisfactionAnswerTypes { get; set; }
         public virtual DbSet<CustomerSatisfactionDone> CustomerSatisfactionDones { get; set; }
+        public virtual DbSet<CustomerSatisfactionGroup> CustomerSatisfactionGroups { get; set; }
+        public virtual DbSet<CustomerSatisfactionQuesGrouping> CustomerSatisfactionQuesGroupings { get; set; }
         public virtual DbSet<CustomerSatisfactionQuestion> CustomerSatisfactionQuestions { get; set; }
         public virtual DbSet<CustomerSMSLog> CustomerSMSLogs { get; set; }
         public virtual DbSet<CustomerSuggestion> CustomerSuggestions { get; set; }
@@ -67,6 +69,10 @@ namespace UserWebService.Models
         public virtual DbSet<vwCustomerLight> vwCustomerLights { get; set; }
         public virtual DbSet<vwCustomerRequest> vwCustomerRequests { get; set; }
         public virtual DbSet<vwCustomerSatisfaction> vwCustomerSatisfactions { get; set; }
+        public virtual DbSet<vwCustomerSatisfactionAnswerType> vwCustomerSatisfactionAnswerTypes { get; set; }
+        public virtual DbSet<vwCustomerSatisfactionGroup> vwCustomerSatisfactionGroups { get; set; }
+        public virtual DbSet<vwCustomerSatisfactionGrouped> vwCustomerSatisfactionGroupeds { get; set; }
+        public virtual DbSet<vwCustomerSatisfactionQuestion> vwCustomerSatisfactionQuestions { get; set; }
         public virtual DbSet<vwDrpCusForContract> vwDrpCusForContracts { get; set; }
         public virtual DbSet<vwDrpCustomerForContact> vwDrpCustomerForContacts { get; set; }
         public virtual DbSet<vwIndustry> vwIndustries { get; set; }

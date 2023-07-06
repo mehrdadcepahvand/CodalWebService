@@ -20,9 +20,9 @@ namespace UserWebService.Models
         public string AnswerTypeName { get; set; }
         public string AnswerType { get; set; }
         public Nullable<int> AnswerTypeId { get; set; }
-        public Nullable<int> QuestionId { get; set; }
         public int Id { get; set; }
         public string QuestionType { get; set; }
         public string Enable { get; set; }
+        public Nullable<int> QuestionId { get; set; }
     }
 }

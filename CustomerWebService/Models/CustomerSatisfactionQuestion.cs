@@ -14,8 +14,20 @@ namespace UserWebService.Models
     
     public partial class CustomerSatisfactionQuestion
     {
-        public int Id { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public CustomerSatisfactionQuestion()
+        {
+            this.CustomerSatisfactionAnswers = new HashSet<CustomerSatisfactionAnswer>();
+            this.CustomerSatisfactionGroups = new HashSet<CustomerSatisfactionGroup>();
+        }
+    
+        public int QuestionId { get; set; }
         public string Question { get; set; }
         public string Type { get; set; }
+    
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CustomerSatisfactionAnswer> CustomerSatisfactionAnswers { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CustomerSatisfactionGroup> CustomerSatisfactionGroups { get; set; }
     }
 }

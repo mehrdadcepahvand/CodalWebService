@@ -19,5 +19,8 @@ namespace UserWebService.Models
         public Nullable<int> AnswerTypeId { get; set; }
         public string ContractNo { get; set; }
         public string ChangeDate { get; set; }
+    
+        public virtual CustomerSatisfactionAnswerType CustomerSatisfactionAnswerType { get; set; }
+        public virtual CustomerSatisfactionQuestion CustomerSatisfactionQuestion { get; set; }
     }
 }
