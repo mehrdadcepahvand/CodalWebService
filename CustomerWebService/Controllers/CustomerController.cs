@@ -205,6 +205,48 @@ namespace CustomerWebService.Controllers
             List<vwCustomerRequest> a = new List<vwCustomerRequest>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
+                PersianCalendar pc = new PersianCalendar();
+                string fromDate = id.Split(',')[0];
+                string toDate = id.Split(',')[1];
+                var ReqStat = id.Split(',')[2];
+                var ReqSubject = id.Split(',')[3];
+
+                a = entities.vwCustomerRequests.ToList();
+
+                if (ReqSubject != "")
+                {
+                    int? reqsub = Convert.ToInt32(ReqSubject);
+                    a = a.Where(x => x.RequestSubjectId == reqsub).ToList();
+                }
+
+                if (ReqStat != "")
+                    a = a.Where(x => x.RequestStatus == ReqStat).ToList();
+                
+                if (fromDate != "")
+                {
+                    fromDate = fromDate.Replace("-", "/");
+                    var fromDateDate = new DateTime(Convert.ToInt32(fromDate.Split('/')[0]), Convert.ToInt32(fromDate.Split('/')[1]), Convert.ToInt32(fromDate.Split('/')[2]), pc);
+                    a = a.Where(w => new DateTime(Convert.ToInt32(w.CreationDate.Split('/')[0]), Convert.ToInt32(w.CreationDate.Split('/')[1]), Convert.ToInt32(w.CreationDate.Split('/')[2]), pc) >= fromDateDate).ToList();
+                }
+                if (toDate != "")
+                {
+                    toDate = toDate.Replace("-", "/");
+                    var toDateDate = new DateTime(Convert.ToInt32(toDate.Split('/')[0]), Convert.ToInt32(toDate.Split('/')[1]), Convert.ToInt32(toDate.Split('/')[2]), pc);
+                    a = a.Where(w => new DateTime(Convert.ToInt32(w.CreationDate.Split('/')[0]), Convert.ToInt32(w.CreationDate.Split('/')[1]), Convert.ToInt32(w.CreationDate.Split('/')[2]), pc) <= toDateDate).ToList();
+                }
+            }
+            return a;
+        }
+
+        //Example: http://localhost:4095/api/customer/getCustomerRequestAllForExp
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerRequest> getCustomerRequestAllForExp(string id)
+        {
+            List<vwCustomerRequest> a = new List<vwCustomerRequest>();
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
                 if (string.IsNullOrEmpty(id) | id == "," | id.Split(',').Count() > 2)
                     a = entities.vwCustomerRequests.ToList();
                 else
@@ -212,7 +254,7 @@ namespace CustomerWebService.Controllers
                     PersianCalendar pc = new PersianCalendar();
                     string fromDate = id.Split(',')[0];
                     string toDate = id.Split(',')[1];
-                    a = entities.vwCustomerRequests.Where(x => x.RequestStatus == "2").ToList();  ////پذیرفته-پیش قرارداد
+                    //a = entities.vwCustomerRequests.Where(x => x.RequestStatus == "2").ToList();  ////پذیرفته-پیش قرارداد
                     if (fromDate != "")
                     {
                         fromDate = fromDate.Replace("-", "/");
@@ -242,6 +284,7 @@ namespace CustomerWebService.Controllers
                     PersianCalendar pc = new PersianCalendar();
                     string fromDate = id.Split(',')[0];
                     string toDate = id.Split(',')[1];
+
                     a = entities.vwCustomerSatisfactions.ToList();   //.Where(x=>x.AnswerType== "عمومی")
                 if (fromDate != "")
                     {
