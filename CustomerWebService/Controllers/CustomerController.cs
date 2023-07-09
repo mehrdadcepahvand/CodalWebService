@@ -213,13 +213,13 @@ namespace CustomerWebService.Controllers
 
                 a = entities.vwCustomerRequests.ToList();
 
-                if (ReqSubject != "")
+                if (ReqSubject != "" & ReqSubject != "0")
                 {
                     int? reqsub = Convert.ToInt32(ReqSubject);
                     a = a.Where(x => x.RequestSubjectId == reqsub).ToList();
                 }
 
-                if (ReqStat != "")
+                if (ReqStat != "" & ReqStat != "0")
                     a = a.Where(x => x.RequestStatus == ReqStat).ToList();
                 
                 if (fromDate != "")
