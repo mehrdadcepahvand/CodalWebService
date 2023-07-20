@@ -25,7 +25,8 @@ namespace CustomerWebService.Controllers
             var identity = (ClaimsIdentity)User.Identity;
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                var a = entities.vwCustomers.ToList().OrderBy(o => o.Name);
+                var a = entities.vwCustomers.ToList();
+                a = a.GroupBy(x => x.CustomerId).Select(x => x.First()).ToList();
                 return a;
             }
         }
@@ -70,6 +71,7 @@ namespace CustomerWebService.Controllers
                     a = entities.vwCustomers.Where(x => x.RequestId == reqId).ToList();
                 else
                     a = entities.vwCustomers.Where(x=>x.CustomerId==cusId).ToList();
+                a = a.GroupBy(x => x.CustomerId).Select(x => x.First()).ToList();
                 return a;
             }            
         }        
