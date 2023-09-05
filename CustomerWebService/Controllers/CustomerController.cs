@@ -854,6 +854,19 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerLightPerType> GetRankingCustomers()
+        {
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomerLightPerTypes.Where(x=>x.RequestSubjectId == 2 | x.RequestSubjectId == 3).ToList();
+                a = a.GroupBy(x => x.CustomerId).Select(x => x.First()).ToList();
+                return a;
+            }
+        }
+
         //Example: http://localhost:4095/api/customer/getDrpCusCont
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]

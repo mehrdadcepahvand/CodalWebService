@@ -571,6 +571,20 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerLight' does not have a 
           <Property Name="RealLegalId" Type="int" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerLightPerType' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwCustomerLightPerType">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="CustomerId" Type="bigint" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="100" />
+          <Property Name="RealLegalId" Type="int" Nullable="false" />
+          <Property Name="RequestSubjectId" Type="int" />
+        </EntityType>
+        <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="vwCustomerRequest">
           <Key>
@@ -1145,6 +1159,15 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerLight].[RealLegalId] AS [RealLegalId]
     FROM [dbo].[vwCustomerLight] AS [vwCustomerLight]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="vwCustomerLightPerType" EntityType="Self.vwCustomerLightPerType" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwCustomerLightPerType].[CustomerId] AS [CustomerId], 
+    [vwCustomerLightPerType].[Name] AS [Name], 
+    [vwCustomerLightPerType].[LastName] AS [LastName], 
+    [vwCustomerLightPerType].[RealLegalId] AS [RealLegalId], 
+    [vwCustomerLightPerType].[RequestSubjectId] AS [RequestSubjectId]
+    FROM [dbo].[vwCustomerLightPerType] AS [vwCustomerLightPerType]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="vwCustomerRequest" EntityType="Self.vwCustomerRequest" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [vwCustomerRequest].[RequestId] AS [RequestId], 
@@ -1517,6 +1540,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <End Role="Job" EntitySet="Jobs" />
             <End Role="State" EntitySet="States" />
           </AssociationSet>
+          <EntitySet Name="vwCustomerLightPerTypes" EntityType="Model.vwCustomerLightPerType" />
         </EntityContainer>
         <EntityType Name="Contact">
           <Key>
@@ -2492,6 +2516,18 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="vwCustomerLightPerType">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RealLegalId" Type="Int32" Nullable="false" />
+          <Property Name="RequestSubjectId" Type="Int32" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -3286,6 +3322,17 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomerLightPerTypes">
+            <EntityTypeMapping TypeName="Model.vwCustomerLightPerType">
+              <MappingFragment StoreEntitySet="vwCustomerLightPerType">
+                <ScalarProperty Name="RequestSubjectId" ColumnName="RequestSubjectId" />
+                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
