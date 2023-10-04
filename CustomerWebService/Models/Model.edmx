@@ -217,6 +217,14 @@
           <Property Name="CustomerTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
+        <EntityType Name="DefaultSaleNote">
+          <Key>
+            <PropertyRef Name="DefaultSaleNoteId" />
+          </Key>
+          <Property Name="DefaultSaleNoteId" Type="int" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="500" />
+          <Property Name="Date" Type="nvarchar" MaxLength="10" />
+        </EntityType>
         <EntityType Name="EconomicSectorType">
           <Key>
             <PropertyRef Name="EconomicSectorTypeId" />
@@ -1019,6 +1027,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="CustomerSMSLog" EntityType="Self.CustomerSMSLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSuggestions" EntityType="Self.CustomerSuggestions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerType" EntityType="Self.CustomerType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DefaultSaleNote" EntityType="Self.DefaultSaleNote" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="EconomicSectorType" EntityType="Self.EconomicSectorType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IndustryType" EntityType="Self.IndustryType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LegalType" EntityType="Self.LegalType" Schema="dbo" store:Type="Tables" />
@@ -1473,6 +1482,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="vwCustomers" EntityType="Model.vwCustomer" />
           <EntitySet Name="vwCustomerForExtUsers" EntityType="Model.vwCustomerForExtUser" />
           <EntitySet Name="vwCustomerLights" EntityType="Model.vwCustomerLight" />
+          <EntitySet Name="vwCustomerLightPerTypes" EntityType="Model.vwCustomerLightPerType" />
           <EntitySet Name="vwCustomerRequests" EntityType="Model.vwCustomerRequest" />
           <EntitySet Name="vwCustomerSatisfactions" EntityType="Model.vwCustomerSatisfaction" />
           <EntitySet Name="vwCustomerSatisfactionAnswerTypes" EntityType="Model.vwCustomerSatisfactionAnswerType" />
@@ -1540,7 +1550,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <End Role="Job" EntitySet="Jobs" />
             <End Role="State" EntitySet="States" />
           </AssociationSet>
-          <EntitySet Name="vwCustomerLightPerTypes" EntityType="Model.vwCustomerLightPerType" />
+          <EntitySet Name="DefaultSaleNotes" EntityType="Model.DefaultSaleNote" />
         </EntityContainer>
         <EntityType Name="Contact">
           <Key>
@@ -2119,6 +2129,18 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="RealLegalId" Type="Int32" Nullable="false" />
         </EntityType>
+        <EntityType Name="vwCustomerLightPerType">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+            <PropertyRef Name="Name" />
+            <PropertyRef Name="RealLegalId" />
+          </Key>
+          <Property Name="CustomerId" Type="Int64" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RealLegalId" Type="Int32" Nullable="false" />
+          <Property Name="RequestSubjectId" Type="Int32" />
+        </EntityType>
         <EntityType Name="vwCustomerRequest">
           <Key>
             <PropertyRef Name="RequestId" />
@@ -2516,17 +2538,13 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="vwCustomerLightPerType">
+        <EntityType Name="DefaultSaleNote">
           <Key>
-            <PropertyRef Name="CustomerId" />
-            <PropertyRef Name="Name" />
-            <PropertyRef Name="RealLegalId" />
+            <PropertyRef Name="DefaultSaleNoteId" />
           </Key>
-          <Property Name="CustomerId" Type="Int64" Nullable="false" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="RealLegalId" Type="Int32" Nullable="false" />
-          <Property Name="RequestSubjectId" Type="Int32" />
+          <Property Name="DefaultSaleNoteId" Type="Int32" Nullable="false" />
+          <Property Name="Title" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Date" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>
@@ -3102,6 +3120,17 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomerLightPerTypes">
+            <EntityTypeMapping TypeName="Model.vwCustomerLightPerType">
+              <MappingFragment StoreEntitySet="vwCustomerLightPerType">
+                <ScalarProperty Name="RequestSubjectId" ColumnName="RequestSubjectId" />
+                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="vwCustomerRequests">
             <EntityTypeMapping TypeName="Model.vwCustomerRequest">
               <MappingFragment StoreEntitySet="vwCustomerRequest">
@@ -3325,14 +3354,12 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="vwCustomerLightPerTypes">
-            <EntityTypeMapping TypeName="Model.vwCustomerLightPerType">
-              <MappingFragment StoreEntitySet="vwCustomerLightPerType">
-                <ScalarProperty Name="RequestSubjectId" ColumnName="RequestSubjectId" />
-                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
-                <ScalarProperty Name="LastName" ColumnName="LastName" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+          <EntitySetMapping Name="DefaultSaleNotes">
+            <EntityTypeMapping TypeName="Model.DefaultSaleNote">
+              <MappingFragment StoreEntitySet="DefaultSaleNote">
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="DefaultSaleNoteId" ColumnName="DefaultSaleNoteId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

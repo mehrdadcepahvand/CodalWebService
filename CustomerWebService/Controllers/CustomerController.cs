@@ -31,6 +31,20 @@ namespace CustomerWebService.Controllers
             }
         }
 
+        //Example: http://localhost:4095/api/customer/GetDefaultSaleNote
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<DefaultSaleNote> GetDefaultSaleNote()
+        {
+            var identity = (ClaimsIdentity)User.Identity;
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.DefaultSaleNotes.ToList();                
+                return a;
+            }
+        }
+
         [AllowAnonymous]
         // GET: ContractAttach
         //Example: http://localhost:4096/api/contractAction/GetSaleNote

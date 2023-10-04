@@ -230,6 +230,9 @@
     <Compile Include="Models\Customer\CustomerRequestViewModel.cs" />
     <Compile Include="Models\Customer\WhoSignFundOrFundMgrViewModel.cs" />
     <Compile Include="Models\Customer\CustomerViewModel.cs" />
+    <Compile Include="Models\DefaultSaleNote.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\EconomicSectorType.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
