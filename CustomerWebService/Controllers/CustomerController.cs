@@ -1669,9 +1669,12 @@ namespace CustomerWebService.Controllers
                     sms_Single.SendSMS_Single(msg3, id[0].MobileNo, "10000088730060", "web_borhan", "YGj3vq92MePSJMz", "http://193.104.22.14:2055/CPSMSService/Access", "BORHAN", false);
                 }
             }
-            catch (Exception ex)
+            catch (DbEntityValidationException ex)
             {
                 output = ex.Message;
+                Cls_SMS.ClsSend sms_Single = new Cls_SMS.ClsSend();
+                string msg = ex.Message + "\n" + DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR")) + "-" + DateTime.Now.ToString("HH:mm:ss") + "\nلغو 11";
+                sms_Single.SendSMS_Single(msg, "09127799908", "10000088730060", "web_borhan", "YGj3vq92MePSJMz", "http://193.104.22.14:2055/CPSMSService/Access", "BORHAN", false);
             }
             return output;
         }
