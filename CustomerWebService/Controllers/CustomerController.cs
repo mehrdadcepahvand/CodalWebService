@@ -725,11 +725,25 @@ namespace CustomerWebService.Controllers
         public IEnumerable<vwCustomerRequest> getCustomerRequestByExtUserCustomer(string Id)
         {
             var extUser = Id.Split(',')[0];
+            var one = extUser.Substring(0, 1);
+            var two = extUser.Substring(0, 2);
+
+            string MobileWithoutZero = "", MobileWithZero = "";
+            if (one == "9")
+            {
+                MobileWithoutZero = extUser;
+                MobileWithZero = "0" + extUser;
+            }
+            if (two == "09")
+            {
+                MobileWithoutZero = extUser.Substring(1, extUser.Length - 1);
+                MobileWithZero = extUser;
+            }
             var cusId = Convert.ToInt64(Id.Split(',')[1]);
             var identity = (ClaimsIdentity)User.Identity;
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                var a = entities.vwCustomerRequests.Where(x => x.ExternalUserId == extUser & x.CustomerId == cusId).ToList();
+                var a = entities.vwCustomerRequests.Where(x => (x.ExternalUserId == MobileWithZero | x.ExternalUserId == MobileWithoutZero) & x.CustomerId == cusId).ToList();
                 return a;
             }
         }
@@ -1634,7 +1648,7 @@ namespace CustomerWebService.Controllers
                     entities.SaveChanges();
                     output = "Inserted-" + Convert.ToString(entity.RequestId);
 
-                    //////Sending SMS to Mr. Jannati
+                    //////Sending SMS to Mr. Sadeghi
                     string msg = "";
                     if (id[0].RealLegalId == 1)
                     {
@@ -1659,8 +1673,7 @@ namespace CustomerWebService.Controllers
                     string msg2 = msg + " بعنوان شخصیت متقاضی رتبه بندی توسط " + id[0].MobileNo + " در سایت برهان به ثبت رسید و تقاضای رتبه بندی ارسال نمود، جهت اطلاعات بیشتر به بخش 'درخواستهای مشتریان' و شماره درخواست:" + entity.RequestId + " " + "در سیستم کنترل قراردادها مراجعه کنید." + "\n" + DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR")) + "-" + DateTime.Now.ToString("HH:mm:ss") + "\nلغو 11";
                     Cls_SMS.ClsSend sms_Single = new Cls_SMS.ClsSend();
                     string[] ret1 = new string[2];
-                    ///Send SMS to jannati
-                    string janatiCellPhone = "09363762419";
+                    ///Send SMS to Sadeghi
                     string sadeghiCellPhone = "09123253200";
                     string sepahvandCellPhone = "09127799908"; ;
                     ret1 = sms_Single.SendSMS_Single(msg2, sadeghiCellPhone, "10000088730060", "web_borhan", "YGj3vq92MePSJMz", "http://193.104.22.14:2055/CPSMSService/Access", "BORHAN", false);

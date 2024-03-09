@@ -46,5 +46,6 @@ namespace UserWebService.Models
         public string City { get; set; }
         public string StockRegNumber { get; set; }
         public Nullable<int> FundTypeId { get; set; }
+        public string FundType { get; set; }
     }
 }

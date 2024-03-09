@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="0e71479af3b44712802fdb55b0822081" Name="Diagram1">
+      <Diagram DiagramId="0e71479af3b44712802fdb55b0822081" Name="Diagram1" ZoomLevel="55">
         <EntityTypeShape EntityType="Model.Contact" Width="1.5" PointX="8.25" PointY="5" />
         <EntityTypeShape EntityType="Model.ContactType" Width="1.5" PointX="6" PointY="6.375" />
         <EntityTypeShape EntityType="Model.Customer" Width="1.5" PointX="3" PointY="7.125" />
