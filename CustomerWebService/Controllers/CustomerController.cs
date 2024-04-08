@@ -1693,35 +1693,35 @@ namespace CustomerWebService.Controllers
         }
 
 
-        [AllowAnonymous]
-        [Authorize(Roles = "Admin, Normal")]
-        [HttpPost]
-        public string UpdateCustomerRequestForAttach(List<CustomerRequest> id)
-        {
-            string output = "";
-            int? requestId = id[0].RequestId;
-            try
-            {
-                using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
-                {
-                    var entity = entities.CustomerRequests.FirstOrDefault(x => x.RequestId == requestId);
-                    if (entity != null)
-                    {
-                        entity.Path = id[0].Path;
-                        entity.FileName = id[0].FileName;
-                        entity.extension = id[0].extension;
-                        entity.size = id[0].size;
-                        entities.SaveChanges();
-                        output = "Updated";
-                    }                        
-                }
-            }
-            catch (Exception ex)
-            {
-                output = ex.Message;
-            }
-            return output;
-        }
+        //[AllowAnonymous]
+        //[Authorize(Roles = "Admin, Normal")]
+        //[HttpPost]
+        //public string UpdateCustomerRequestForAttach(List<CustomerRequest> id)
+        //{
+        //    string output = "";
+        //    int? requestId = id[0].RequestId;
+        //    try
+        //    {
+        //        using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+        //        {
+        //            var entity = entities.CustomerRequests.FirstOrDefault(x => x.RequestId == requestId);
+        //            if (entity != null)
+        //            {
+        //                entity.Path = id[0].Path;
+        //                entity.FileName = id[0].FileName;
+        //                entity.extension = id[0].extension;
+        //                entity.size = id[0].size;
+        //                entities.SaveChanges();
+        //                output = "Updated";
+        //            }                        
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        output = ex.Message;
+        //    }
+        //    return output;
+        //}
 
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]

@@ -107,10 +107,6 @@
           <Property Name="MainActDescr" Type="nvarchar(max)" />
           <Property Name="Discount" Type="bigint" />
           <Property Name="FinancialStatementYear" Type="nvarchar" MaxLength="4" />
-          <Property Name="Path" Type="nvarchar" MaxLength="500" />
-          <Property Name="FileName" Type="nvarchar" MaxLength="250" />
-          <Property Name="extension" Type="nvarchar" MaxLength="10" />
-          <Property Name="size" Type="int" />
           <Property Name="StockFundMgrName" Type="nvarchar" MaxLength="500" />
           <Property Name="StockFundMgrNatId" Type="bigint" />
           <Property Name="StockFundMgrRegNo" Type="nvarchar" MaxLength="50" />
@@ -664,10 +660,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have 
           <Property Name="Represent" Type="nvarchar" MaxLength="50" />
           <Property Name="RepMobileNo" Type="nvarchar" MaxLength="12" />
           <Property Name="ContractRefTo" Type="nvarchar" MaxLength="50" />
-          <Property Name="Path" Type="nvarchar" MaxLength="500" />
-          <Property Name="FileName" Type="nvarchar" MaxLength="250" />
-          <Property Name="extension" Type="nvarchar" MaxLength="10" />
-          <Property Name="size" Type="int" />
           <Property Name="StockFundMgrName" Type="nvarchar" MaxLength="500" />
           <Property Name="StockFundMgrNatId" Type="bigint" />
           <Property Name="StockFundMgrRegNo" Type="nvarchar" MaxLength="50" />
@@ -693,6 +685,14 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfaction' does not 
           <Property Name="Enable" Type="nvarchar" MaxLength="50" />
           <Property Name="QuestionId" Type="int" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'BCR_Customer.dbo.vwCustomerSatisfactionAnswersMarkentingStaff' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="vwCustomerSatisfactionAnswersMarkentingStaff">
+          <Property Name="Name" Type="nvarchar" MaxLength="100" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="100" />
+          <Property Name="ReferencedTo" Type="nvarchar" MaxLength="150" />
+          <Property Name="ContractNo" Type="nvarchar" MaxLength="150" />
+        </EntityType>-->
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfactionAnswerType' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="vwCustomerSatisfactionAnswerType">
@@ -1244,10 +1244,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerRequest].[Represent] AS [Represent], 
     [vwCustomerRequest].[RepMobileNo] AS [RepMobileNo], 
     [vwCustomerRequest].[ContractRefTo] AS [ContractRefTo], 
-    [vwCustomerRequest].[Path] AS [Path], 
-    [vwCustomerRequest].[FileName] AS [FileName], 
-    [vwCustomerRequest].[extension] AS [extension], 
-    [vwCustomerRequest].[size] AS [size], 
     [vwCustomerRequest].[StockFundMgrName] AS [StockFundMgrName], 
     [vwCustomerRequest].[StockFundMgrNatId] AS [StockFundMgrNatId], 
     [vwCustomerRequest].[StockFundMgrRegNo] AS [StockFundMgrRegNo], 
@@ -1457,6 +1453,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="CustomerSMSLogs" EntityType="Model.CustomerSMSLog" />
           <EntitySet Name="CustomerSuggestions" EntityType="Model.CustomerSuggestion" />
           <EntitySet Name="CustomerTypes" EntityType="Model.CustomerType" />
+          <EntitySet Name="DefaultSaleNotes" EntityType="Model.DefaultSaleNote" />
           <EntitySet Name="EconomicSectorTypes" EntityType="Model.EconomicSectorType" />
           <EntitySet Name="IndustryTypes" EntityType="Model.IndustryType" />
           <EntitySet Name="LegalTypes" EntityType="Model.LegalType" />
@@ -1552,7 +1549,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <End Role="Job" EntitySet="Jobs" />
             <End Role="State" EntitySet="States" />
           </AssociationSet>
-          <EntitySet Name="DefaultSaleNotes" EntityType="Model.DefaultSaleNote" />
         </EntityContainer>
         <EntityType Name="Contact">
           <Key>
@@ -1664,10 +1660,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="MainActDescr" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="Discount" Type="Int64" />
           <Property Name="FinancialStatementYear" Type="String" MaxLength="4" FixedLength="false" Unicode="true" />
-          <Property Name="Path" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="FileName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="extension" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="size" Type="Int32" />
           <Property Name="StockFundMgrName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="StockFundMgrNatId" Type="Int64" />
           <Property Name="StockFundMgrRegNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
@@ -1785,6 +1777,14 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="CustomerTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="Type" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Customers" Relationship="Model.FK_Customer_CustomerType" FromRole="CustomerType" ToRole="Customer" />
+        </EntityType>
+        <EntityType Name="DefaultSaleNote">
+          <Key>
+            <PropertyRef Name="DefaultSaleNoteId" />
+          </Key>
+          <Property Name="DefaultSaleNoteId" Type="Int32" Nullable="false" />
+          <Property Name="Title" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Date" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="EconomicSectorType">
           <Key>
@@ -2213,10 +2213,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="Represent" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="RepMobileNo" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
           <Property Name="ContractRefTo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Path" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="FileName" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="extension" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="size" Type="Int32" />
           <Property Name="StockFundMgrName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="StockFundMgrNatId" Type="Int64" />
           <Property Name="StockFundMgrRegNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
@@ -2541,14 +2537,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="DefaultSaleNote">
-          <Key>
-            <PropertyRef Name="DefaultSaleNoteId" />
-          </Key>
-          <Property Name="DefaultSaleNoteId" Type="Int32" Nullable="false" />
-          <Property Name="Title" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="Date" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -2619,10 +2607,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="StockFundMgrRegNo" ColumnName="StockFundMgrRegNo" />
                 <ScalarProperty Name="StockFundMgrNatId" ColumnName="StockFundMgrNatId" />
                 <ScalarProperty Name="StockFundMgrName" ColumnName="StockFundMgrName" />
-                <ScalarProperty Name="size" ColumnName="size" />
-                <ScalarProperty Name="extension" ColumnName="extension" />
-                <ScalarProperty Name="FileName" ColumnName="FileName" />
-                <ScalarProperty Name="Path" ColumnName="Path" />
                 <ScalarProperty Name="FinancialStatementYear" ColumnName="FinancialStatementYear" />
                 <ScalarProperty Name="Discount" ColumnName="Discount" />
                 <ScalarProperty Name="MainActDescr" ColumnName="MainActDescr" />
@@ -2779,6 +2763,15 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
               <MappingFragment StoreEntitySet="CustomerType">
                 <ScalarProperty Name="Type" ColumnName="Type" />
                 <ScalarProperty Name="CustomerTypeId" ColumnName="CustomerTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DefaultSaleNotes">
+            <EntityTypeMapping TypeName="Model.DefaultSaleNote">
+              <MappingFragment StoreEntitySet="DefaultSaleNote">
+                <ScalarProperty Name="Date" ColumnName="Date" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="DefaultSaleNoteId" ColumnName="DefaultSaleNoteId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -3145,10 +3138,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="StockFundMgrRegNo" ColumnName="StockFundMgrRegNo" />
                 <ScalarProperty Name="StockFundMgrNatId" ColumnName="StockFundMgrNatId" />
                 <ScalarProperty Name="StockFundMgrName" ColumnName="StockFundMgrName" />
-                <ScalarProperty Name="size" ColumnName="size" />
-                <ScalarProperty Name="extension" ColumnName="extension" />
-                <ScalarProperty Name="FileName" ColumnName="FileName" />
-                <ScalarProperty Name="Path" ColumnName="Path" />
                 <ScalarProperty Name="ContractRefTo" ColumnName="ContractRefTo" />
                 <ScalarProperty Name="RepMobileNo" ColumnName="RepMobileNo" />
                 <ScalarProperty Name="Represent" ColumnName="Represent" />
@@ -3355,15 +3344,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="DefaultSaleNotes">
-            <EntityTypeMapping TypeName="Model.DefaultSaleNote">
-              <MappingFragment StoreEntitySet="DefaultSaleNote">
-                <ScalarProperty Name="Date" ColumnName="Date" />
-                <ScalarProperty Name="Title" ColumnName="Title" />
-                <ScalarProperty Name="DefaultSaleNoteId" ColumnName="DefaultSaleNoteId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

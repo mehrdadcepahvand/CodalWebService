@@ -66,10 +66,6 @@ namespace UserWebService.Models
         public string MainActDescr { get; set; }
         public Nullable<long> Discount { get; set; }
         public string FinancialStatementYear { get; set; }
-        public string Path { get; set; }
-        public string FileName { get; set; }
-        public string extension { get; set; }
-        public Nullable<int> size { get; set; }
         public string StockFundMgrName { get; set; }
         public Nullable<long> StockFundMgrNatId { get; set; }
         public string StockFundMgrRegNo { get; set; }
