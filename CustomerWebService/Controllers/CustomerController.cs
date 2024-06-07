@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data.Entity;
 using System.Linq;
 using System.Security.Claims;
 using System.Web.Http;
@@ -8,13 +7,12 @@ using System.Data.Entity.Validation;
 using UserWebService.Models;
 using CustomerWebService.Models.Customer;
 using System.Globalization;
-using System.Web;
 using CustomerWebService.Extensions;
 using CustomerWebService.Models;
 
 namespace CustomerWebService.Controllers
 {
-    public class CustomerController : ApiController
+	public class CustomerController : ApiController
     {
         //Example: http://localhost:4095/api/customer/get
         [AllowAnonymous]
@@ -25,6 +23,8 @@ namespace CustomerWebService.Controllers
             var identity = (ClaimsIdentity)User.Identity;
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
+                entities.Configuration.LazyLoadingEnabled = false;
+                entities.Configuration.AutoDetectChangesEnabled = false;
                 var a = entities.vwCustomers.ToList();
                 a = a.GroupBy(x => x.CustomerId).Select(x => x.First()).ToList();
                 return a;
@@ -221,7 +221,9 @@ namespace CustomerWebService.Controllers
             List<vwCustomerRequest> a = new List<vwCustomerRequest>();
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                PersianCalendar pc = new PersianCalendar();
+                entities.Configuration.LazyLoadingEnabled = false;
+				entities.Configuration.AutoDetectChangesEnabled = false;
+				PersianCalendar pc = new PersianCalendar();
                 string fromDate = id.Split(',')[0];
                 string toDate = id.Split(',')[1];
                 var ReqStat = id.Split(',')[2];
@@ -889,14 +891,14 @@ namespace CustomerWebService.Controllers
         {
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                var a = entities.vwCustomerLightPerTypes.Where(x=>x.RequestSubjectId == 2 | x.RequestSubjectId == 3).ToList();
+                var a = entities.vwCustomerLightPerTypes.Where(x=>x.RequestSubjectId == 2 | x.RequestSubjectId == 3 | x.RequestSubjectId == 5).ToList();
                 a = a.GroupBy(x => x.CustomerId).Select(x => x.First()).ToList();
                 return a;
             }
         }
 
-        //Example: http://localhost:4095/api/customer/getDrpCusCont
-        [AllowAnonymous]
+		//Example: http://localhost:4095/api/customer/getDrpCusCont
+		[AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwDrpCustomerForContact> GetDrpCusCont()

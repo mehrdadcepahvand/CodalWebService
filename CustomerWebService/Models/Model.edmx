@@ -582,12 +582,16 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerLightPerType' does not 
             <PropertyRef Name="CustomerId" />
             <PropertyRef Name="Name" />
             <PropertyRef Name="RealLegalId" />
+            <PropertyRef Name="CreationDate" />
+            <PropertyRef Name="RequestId" />
           </Key>
           <Property Name="CustomerId" Type="bigint" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
           <Property Name="LastName" Type="nvarchar" MaxLength="100" />
           <Property Name="RealLegalId" Type="int" Nullable="false" />
           <Property Name="RequestSubjectId" Type="int" />
+          <Property Name="CreationDate" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="RequestId" Type="int" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -685,14 +689,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfaction' does not 
           <Property Name="Enable" Type="nvarchar" MaxLength="50" />
           <Property Name="QuestionId" Type="int" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6013: The table/view 'BCR_Customer.dbo.vwCustomerSatisfactionAnswersMarkentingStaff' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
-        <EntityType Name="vwCustomerSatisfactionAnswersMarkentingStaff">
-          <Property Name="Name" Type="nvarchar" MaxLength="100" />
-          <Property Name="LastName" Type="nvarchar" MaxLength="100" />
-          <Property Name="ReferencedTo" Type="nvarchar" MaxLength="150" />
-          <Property Name="ContractNo" Type="nvarchar" MaxLength="150" />
-        </EntityType>-->
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfactionAnswerType' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="vwCustomerSatisfactionAnswerType">
@@ -1176,7 +1172,9 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerLightPerType].[Name] AS [Name], 
     [vwCustomerLightPerType].[LastName] AS [LastName], 
     [vwCustomerLightPerType].[RealLegalId] AS [RealLegalId], 
-    [vwCustomerLightPerType].[RequestSubjectId] AS [RequestSubjectId]
+    [vwCustomerLightPerType].[RequestSubjectId] AS [RequestSubjectId], 
+    [vwCustomerLightPerType].[CreationDate] AS [CreationDate], 
+    [vwCustomerLightPerType].[RequestId] AS [RequestId]
     FROM [dbo].[vwCustomerLightPerType] AS [vwCustomerLightPerType]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwCustomerRequest" EntityType="Self.vwCustomerRequest" store:Type="Views" store:Schema="dbo">
@@ -2137,12 +2135,16 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <PropertyRef Name="CustomerId" />
             <PropertyRef Name="Name" />
             <PropertyRef Name="RealLegalId" />
+            <PropertyRef Name="CreationDate" />
+            <PropertyRef Name="RequestId" />
           </Key>
           <Property Name="CustomerId" Type="Int64" Nullable="false" />
           <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="RealLegalId" Type="Int32" Nullable="false" />
           <Property Name="RequestSubjectId" Type="Int32" />
+          <Property Name="CreationDate" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="RequestId" Type="Int32" Nullable="false" />
         </EntityType>
         <EntityType Name="vwCustomerRequest">
           <Key>
@@ -3120,6 +3122,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwCustomerLightPerTypes">
             <EntityTypeMapping TypeName="Model.vwCustomerLightPerType">
               <MappingFragment StoreEntitySet="vwCustomerLightPerType">
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="RequestSubjectId" ColumnName="RequestSubjectId" />
                 <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
                 <ScalarProperty Name="LastName" ColumnName="LastName" />
