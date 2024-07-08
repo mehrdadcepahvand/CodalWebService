@@ -999,9 +999,10 @@ namespace CustomerWebService.Controllers
             List<CustomerSatisfactionDone> cus = new List<CustomerSatisfactionDone>();            
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {                
-                cus = entities.CustomerSatisfactionDones.Where(e => e.ContractNo == id).ToList();     
-                if (cus.Count>0)
-                return "yes";
+                cus = entities.CustomerSatisfactionDones.Where(e => e.ContractNo == id).ToList();
+                var answered = entities.vwCustomerSatisfactions.Where(x => x.ContractNo == id & x.AnswerTypeId != null).ToList();
+                if (cus.Count > 0 & answered.Count > 0)
+                    return "yes";
                 else
                     return "no";
             }
