@@ -19,12 +19,12 @@
         <EntityTypeShape EntityType="Model.CustomerSatisfactionQuestion" Width="1.5" PointX="10.75" PointY="3.75" />
         <EntityTypeShape EntityType="Model.CustomerSMSLog" Width="1.5" PointX="4.75" PointY="1.625" />
         <EntityTypeShape EntityType="Model.CustomerSuggestion" Width="1.5" PointX="6.75" PointY="1.625" />
-        <EntityTypeShape EntityType="Model.CustomerType" Width="1.5" PointX="0.75" PointY="13" />
+        <EntityTypeShape EntityType="Model.CustomerType" Width="1.5" PointX="0.75" PointY="6.75" />
         <EntityTypeShape EntityType="Model.DefaultSaleNote" Width="1.5" PointX="10.75" PointY="7.625" />
         <EntityTypeShape EntityType="Model.EconomicSectorType" Width="1.5" PointX="12.75" PointY="7.625" />
-        <EntityTypeShape EntityType="Model.IndustryType" Width="1.5" PointX="0.75" PointY="6.75" />
+        <EntityTypeShape EntityType="Model.IndustryType" Width="1.5" PointX="0.75" PointY="9.875" />
         <EntityTypeShape EntityType="Model.LegalType" Width="1.5" PointX="0.75" PointY="15.625" />
-        <EntityTypeShape EntityType="Model.RealLegal" Width="1.5" PointX="0.75" PointY="9.875" />
+        <EntityTypeShape EntityType="Model.RealLegal" Width="1.5" PointX="0.75" PointY="13" />
         <EntityTypeShape EntityType="Model.RequestReference" Width="1.5" PointX="14.75" PointY="7.625" />
         <EntityTypeShape EntityType="Model.Shareholder" Width="1.5" PointX="7.5" PointY="11.25" />
         <EntityTypeShape EntityType="Model.SignatureOwner" Width="1.5" PointX="7.5" PointY="16.625" />
@@ -51,15 +51,16 @@
         <EntityTypeShape EntityType="Model.vwCustomerLightPerType" Width="1.5" PointX="13.75" PointY="19.625" />
         <EntityTypeShape EntityType="Model.vwCustomerRequest" Width="1.5" PointX="19.75" PointY="14.625" />
         <EntityTypeShape EntityType="Model.vwCustomerSatisfaction" Width="1.5" PointX="15.75" PointY="20.625" />
-        <EntityTypeShape EntityType="Model.vwCustomerSatisfactionAnswerType" Width="1.5" PointX="20.75" PointY="1.625" />
-        <EntityTypeShape EntityType="Model.vwCustomerSatisfactionGroup" Width="1.5" PointX="0.75" PointY="21.625" />
-        <EntityTypeShape EntityType="Model.vwCustomerSatisfactionGrouped" Width="1.5" PointX="20.75" PointY="4.625" />
-        <EntityTypeShape EntityType="Model.vwCustomerSatisfactionQuestion" Width="1.5" PointX="20.75" PointY="9.625" />
-        <EntityTypeShape EntityType="Model.vwDrpCusForContract" Width="1.5" PointX="2.75" PointY="22.625" />
-        <EntityTypeShape EntityType="Model.vwDrpCustomerForContact" Width="1.5" PointX="4.75" PointY="22.625" />
-        <EntityTypeShape EntityType="Model.vwIndustry" Width="1.5" PointX="6.75" PointY="22.625" />
-        <EntityTypeShape EntityType="Model.vwShareholder" Width="1.5" PointX="21.75" PointY="12.625" />
-        <EntityTypeShape EntityType="Model.vwSignatureOwner" Width="1.5" PointX="21.75" PointY="18.625" />
+        <EntityTypeShape EntityType="Model.vwCustomerSatisfactionAnswersMarkentingStaff" Width="1.5" PointX="20.75" PointY="1.625" />
+        <EntityTypeShape EntityType="Model.vwCustomerSatisfactionAnswerType" Width="1.5" PointX="0.75" PointY="21.625" />
+        <EntityTypeShape EntityType="Model.vwCustomerSatisfactionGroup" Width="1.5" PointX="20.75" PointY="4.625" />
+        <EntityTypeShape EntityType="Model.vwCustomerSatisfactionGrouped" Width="1.5" PointX="20.75" PointY="7.625" />
+        <EntityTypeShape EntityType="Model.vwCustomerSatisfactionQuestion" Width="1.5" PointX="2.75" PointY="22.625" />
+        <EntityTypeShape EntityType="Model.vwDrpCusForContract" Width="1.5" PointX="4.75" PointY="22.625" />
+        <EntityTypeShape EntityType="Model.vwDrpCustomerForContact" Width="1.5" PointX="6.75" PointY="22.625" />
+        <EntityTypeShape EntityType="Model.vwIndustry" Width="1.5" PointX="21.75" PointY="12.625" />
+        <EntityTypeShape EntityType="Model.vwShareholder" Width="1.5" PointX="21.75" PointY="15.625" />
+        <EntityTypeShape EntityType="Model.vwSignatureOwner" Width="1.5" PointX="21.75" PointY="21.625" />
         <AssociationConnector Association="Model.FK_Contact_ContactType" />
         <AssociationConnector Association="Model.FK_Contact_Customer" />
         <AssociationConnector Association="Model.FK_Customer_CustomerType" />

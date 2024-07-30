@@ -690,6 +690,18 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfaction' does not 
           <Property Name="QuestionId" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfactionAnswersMarkentingStaff' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwCustomerSatisfactionAnswersMarkentingStaff">
+          <Key>
+            <PropertyRef Name="ContractDate" />
+            <PropertyRef Name="ContractNo" />
+          </Key>
+          <Property Name="ContractDate" Type="nvarchar" MaxLength="11" Nullable="false" />
+          <Property Name="RefName" Type="nvarchar" MaxLength="50" />
+          <Property Name="RefLastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="ContractNo" Type="nvarchar" MaxLength="150" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfactionAnswerType' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="vwCustomerSatisfactionAnswerType">
           <Key>
@@ -1265,6 +1277,14 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerSatisfaction].[QuestionId] AS [QuestionId]
     FROM [dbo].[vwCustomerSatisfaction] AS [vwCustomerSatisfaction]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="vwCustomerSatisfactionAnswersMarkentingStaff" EntityType="Self.vwCustomerSatisfactionAnswersMarkentingStaff" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwCustomerSatisfactionAnswersMarkentingStaff].[ContractDate] AS [ContractDate], 
+    [vwCustomerSatisfactionAnswersMarkentingStaff].[RefName] AS [RefName], 
+    [vwCustomerSatisfactionAnswersMarkentingStaff].[RefLastName] AS [RefLastName], 
+    [vwCustomerSatisfactionAnswersMarkentingStaff].[ContractNo] AS [ContractNo]
+    FROM [dbo].[vwCustomerSatisfactionAnswersMarkentingStaff] AS [vwCustomerSatisfactionAnswersMarkentingStaff]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="vwCustomerSatisfactionAnswerType" EntityType="Self.vwCustomerSatisfactionAnswerType" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [vwCustomerSatisfactionAnswerType].[Id] AS [Id], 
@@ -1482,6 +1502,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="vwCustomerLightPerTypes" EntityType="Model.vwCustomerLightPerType" />
           <EntitySet Name="vwCustomerRequests" EntityType="Model.vwCustomerRequest" />
           <EntitySet Name="vwCustomerSatisfactions" EntityType="Model.vwCustomerSatisfaction" />
+          <EntitySet Name="vwCustomerSatisfactionAnswersMarkentingStaffs" EntityType="Model.vwCustomerSatisfactionAnswersMarkentingStaff" />
           <EntitySet Name="vwCustomerSatisfactionAnswerTypes" EntityType="Model.vwCustomerSatisfactionAnswerType" />
           <EntitySet Name="vwCustomerSatisfactionGroups" EntityType="Model.vwCustomerSatisfactionGroup" />
           <EntitySet Name="vwCustomerSatisfactionGroupeds" EntityType="Model.vwCustomerSatisfactionGrouped" />
@@ -2237,6 +2258,16 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="QuestionType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Enable" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="QuestionId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="vwCustomerSatisfactionAnswersMarkentingStaff">
+          <Key>
+            <PropertyRef Name="ContractDate" />
+            <PropertyRef Name="ContractNo" />
+          </Key>
+          <Property Name="ContractDate" Type="String" Nullable="false" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="RefName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RefLastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ContractNo" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="vwCustomerSatisfactionAnswerType">
           <Key>
@@ -3221,6 +3252,16 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="ChangeDate" ColumnName="ChangeDate" />
                 <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
                 <ScalarProperty Name="QuestionName" ColumnName="QuestionName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomerSatisfactionAnswersMarkentingStaffs">
+            <EntityTypeMapping TypeName="Model.vwCustomerSatisfactionAnswersMarkentingStaff">
+              <MappingFragment StoreEntitySet="vwCustomerSatisfactionAnswersMarkentingStaff">
+                <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
+                <ScalarProperty Name="RefLastName" ColumnName="RefLastName" />
+                <ScalarProperty Name="RefName" ColumnName="RefName" />
+                <ScalarProperty Name="ContractDate" ColumnName="ContractDate" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

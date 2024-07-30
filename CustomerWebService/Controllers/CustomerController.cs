@@ -424,8 +424,35 @@ namespace CustomerWebService.Controllers
             return a;
         }
 
-        //Example: http://localhost:4095/api/customer/getCustomerSatisficationAnswerTypes
-        [AllowAnonymous]
+		//Example: http://localhost:4095/api/customer/getCustomerSatisPerMarketStaff
+		[AllowAnonymous]
+		[Authorize(Roles = "Admin, Normal")]
+		[HttpGet]
+		public IEnumerable<vwCustomerSatisfactionAnswersMarkentingStaff> getCustomerSatisPerMarketStaff(string id)
+		{
+			PersianCalendar pc = new PersianCalendar();
+			string fromDate = id.Split(',')[0];
+			string toDate = id.Split(',')[1];
+			List<vwCustomerSatisfactionAnswersMarkentingStaff> a = new List<vwCustomerSatisfactionAnswersMarkentingStaff>();
+			using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+				a = entities.vwCustomerSatisfactionAnswersMarkentingStaffs.ToList();
+			if (fromDate != "")
+			{
+				fromDate = fromDate.Replace("-", "/");
+				var fromDateDate = new DateTime(Convert.ToInt32(fromDate.Split('/')[0]), Convert.ToInt32(fromDate.Split('/')[1]), Convert.ToInt32(fromDate.Split('/')[2]), pc);
+				a = a.Where(w => new DateTime(Convert.ToInt32(w.ContractDate.Split('/')[0]), Convert.ToInt32(w.ContractDate.Split('/')[1]), Convert.ToInt32(w.ContractDate.Split('/')[2]), pc) >= fromDateDate).ToList();
+			}
+			if (toDate != "")
+			{
+				toDate = toDate.Replace("-", "/");
+				var toDateDate = new DateTime(Convert.ToInt32(toDate.Split('/')[0]), Convert.ToInt32(toDate.Split('/')[1]), Convert.ToInt32(toDate.Split('/')[2]), pc);
+				a = a.Where(w => new DateTime(Convert.ToInt32(w.ContractDate.Split('/')[0]), Convert.ToInt32(w.ContractDate.Split('/')[1]), Convert.ToInt32(w.ContractDate.Split('/')[2]), pc) <= toDateDate).ToList();
+			}
+			return a;
+		}
+
+		//Example: http://localhost:4095/api/customer/getCustomerSatisficationAnswerTypes
+		[AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwCustomerSatisfactionAnswerType> getCustomerSatisficationAnswerTypes()
