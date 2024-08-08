@@ -918,7 +918,8 @@ namespace CustomerWebService.Controllers
         {
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                var a = entities.vwCustomerLightPerTypes.Where(x=>x.RequestSubjectId == 2 | x.RequestSubjectId == 3 | x.RequestSubjectId == 5).ToList();
+                var a = entities.vwCustomerLightPerTypes.Where(x=>x.RequestSubjectId == 2 | 
+                x.RequestSubjectId == 3 | x.RequestSubjectId == 5 | x.RequestSubjectId == 12).ToList();
                 a = a.GroupBy(x => x.CustomerId).Select(x => x.First()).ToList();
                 return a;
             }
