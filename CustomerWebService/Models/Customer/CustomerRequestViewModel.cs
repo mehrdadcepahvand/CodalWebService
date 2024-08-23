@@ -5,6 +5,7 @@
         public int RequestId { get; set; }
         public long CustomerId { get; set; }
         public int? RequestTypeId { get; set; }
+        public int? ContractSAMTImportExportTypeId { get; set; }
         public string CreationDate { get; set; }
         public string InterestStatus { get; set; }
         public string MatchManagerReportToCeoDate { get; set; }

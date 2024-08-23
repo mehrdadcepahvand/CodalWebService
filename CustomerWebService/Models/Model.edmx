@@ -112,6 +112,7 @@
           <Property Name="StockFundMgrRegNo" Type="nvarchar" MaxLength="50" />
           <Property Name="WhoSignFundOrFundMgr" Type="int" />
           <Property Name="RepEnterStaffSalary" Type="nvarchar" MaxLength="50" />
+          <Property Name="ContractSAMTImportExportTypeId" Type="int" />
         </EntityType>
         <EntityType Name="CustomerRequestSaleNote">
           <Key>
@@ -672,6 +673,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have 
           <Property Name="WhoSignFundOrFundMgr" Type="int" />
           <Property Name="RepEnterStaffSalary" Type="nvarchar" MaxLength="50" />
           <Property Name="FivePercentArticle38" Type="nvarchar" MaxLength="3" />
+          <Property Name="ContractSAMTImportExportTypeId" Type="int" />
+          <Property Name="ImportExportTitle" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfaction' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -1262,7 +1265,9 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerRequest].[FundTypeId] AS [FundTypeId], 
     [vwCustomerRequest].[WhoSignFundOrFundMgr] AS [WhoSignFundOrFundMgr], 
     [vwCustomerRequest].[RepEnterStaffSalary] AS [RepEnterStaffSalary], 
-    [vwCustomerRequest].[FivePercentArticle38] AS [FivePercentArticle38]
+    [vwCustomerRequest].[FivePercentArticle38] AS [FivePercentArticle38], 
+    [vwCustomerRequest].[ContractSAMTImportExportTypeId] AS [ContractSAMTImportExportTypeId], 
+    [vwCustomerRequest].[ImportExportTitle] AS [ImportExportTitle]
     FROM [dbo].[vwCustomerRequest] AS [vwCustomerRequest]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwCustomerSatisfaction" EntityType="Self.vwCustomerSatisfaction" store:Type="Views" store:Schema="dbo">
@@ -1686,6 +1691,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="StockFundMgrRegNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="WhoSignFundOrFundMgr" Type="Int32" />
           <Property Name="RepEnterStaffSalary" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ContractSAMTImportExportTypeId" Type="Int32" />
           <NavigationProperty Name="Customer" Relationship="Model.FK_CustomerRequest_Customer" FromRole="CustomerRequest" ToRole="Customer" />
           <NavigationProperty Name="Shareholders" Relationship="Model.FK_Shareholders_CustomerRequest" FromRole="CustomerRequest" ToRole="Shareholder" />
           <NavigationProperty Name="SignatureOwners" Relationship="Model.FK_SignatureOwners_CustomerRequest" FromRole="CustomerRequest" ToRole="SignatureOwner" />
@@ -2246,6 +2252,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="WhoSignFundOrFundMgr" Type="Int32" />
           <Property Name="RepEnterStaffSalary" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="FivePercentArticle38" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="ContractSAMTImportExportTypeId" Type="Int32" />
+          <Property Name="ImportExportTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="vwCustomerSatisfaction">
           <Key>
@@ -2638,6 +2646,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="CustomerRequests">
             <EntityTypeMapping TypeName="Model.CustomerRequest">
               <MappingFragment StoreEntitySet="CustomerRequest">
+                <ScalarProperty Name="ContractSAMTImportExportTypeId" ColumnName="ContractSAMTImportExportTypeId" />
                 <ScalarProperty Name="RepEnterStaffSalary" ColumnName="RepEnterStaffSalary" />
                 <ScalarProperty Name="WhoSignFundOrFundMgr" ColumnName="WhoSignFundOrFundMgr" />
                 <ScalarProperty Name="StockFundMgrRegNo" ColumnName="StockFundMgrRegNo" />
@@ -3169,6 +3178,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwCustomerRequests">
             <EntityTypeMapping TypeName="Model.vwCustomerRequest">
               <MappingFragment StoreEntitySet="vwCustomerRequest">
+                <ScalarProperty Name="ImportExportTitle" ColumnName="ImportExportTitle" />
+                <ScalarProperty Name="ContractSAMTImportExportTypeId" ColumnName="ContractSAMTImportExportTypeId" />
                 <ScalarProperty Name="FivePercentArticle38" ColumnName="FivePercentArticle38" />
                 <ScalarProperty Name="RepEnterStaffSalary" ColumnName="RepEnterStaffSalary" />
                 <ScalarProperty Name="WhoSignFundOrFundMgr" ColumnName="WhoSignFundOrFundMgr" />

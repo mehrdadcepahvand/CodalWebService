@@ -1656,6 +1656,7 @@ namespace CustomerWebService.Controllers
                     entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR")); //id[0].CreationDate;
                     entity.RequestSubjectId = id[0].RequestSubjectId;
                     entity.RequestTypeId = id[0].RequestTypeId;
+                    entity.ContractSAMTImportExportTypeId = id[0].ContractSAMTImportExportTypeId;
                     entity.StaffNoForRequest = id[0].StaffNoForRequest;
                     entity.TurnOverForRequest = id[0].TurnOverForRequest;
                     entity.ApplicantName = id[0].ApplicantName;

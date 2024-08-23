@@ -85,5 +85,7 @@ namespace UserWebService.Models
         public Nullable<int> WhoSignFundOrFundMgr { get; set; }
         public string RepEnterStaffSalary { get; set; }
         public string FivePercentArticle38 { get; set; }
+        public Nullable<int> ContractSAMTImportExportTypeId { get; set; }
+        public string ImportExportTitle { get; set; }
     }
 }
