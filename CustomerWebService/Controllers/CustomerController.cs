@@ -634,6 +634,7 @@ namespace CustomerWebService.Controllers
                             entity.Discount = Custom.First().Discount;
                             entity.IndustryTypeId = Custom.First().IndustryTypeId;
                             entity.MainActDescr = Custom.First().MainActDescr;
+                            entity.ContractSAMTImportExportTypeId = Custom.First().ContractSAMTImportExportTypeId;
                             long? a = (Custom.First().RankingDeterminSugFee == null) ? 0 : Custom.First().RankingDeterminSugFee;
                             long? b = (Custom.First().RankMonitoringSugFee == null) ? 0 : Custom.First().RankMonitoringSugFee;
                             long? c = (Custom.First().StockRankingSugFee == null) ? 0 : Custom.First().StockRankingSugFee;
