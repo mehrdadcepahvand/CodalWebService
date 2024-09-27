@@ -519,11 +519,11 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
-        public vwCustomerRequest getApplicantMobileByContractNo(string Id)
+        public vwCustomerReqForApplicantMobile getApplicantMobileByContractNo(string Id)
         {
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                var a = entities.vwCustomerRequests.FirstOrDefault(x => x.ContractNo == Id);
+                var a = entities.vwCustomerReqForApplicantMobiles.FirstOrDefault(x => x.ContractNo == Id);
                 return a;
             }
         }
