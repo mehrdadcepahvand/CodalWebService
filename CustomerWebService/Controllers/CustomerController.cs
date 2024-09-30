@@ -926,8 +926,21 @@ namespace CustomerWebService.Controllers
             }
         }
 
-		//Example: http://localhost:4095/api/customer/getDrpCusCont
-		[AllowAnonymous]
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerLight> GetAllCustomers()
+        {
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomerLights.ToList();
+                a = a.GroupBy(x => x.CustomerId).Select(x => x.First()).ToList();
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/getDrpCusCont
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwDrpCustomerForContact> GetDrpCusCont()
