@@ -724,7 +724,7 @@ namespace CustomerWebService.Controllers
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
-        public IEnumerable<vwCustomerRequestLight> getCustomerRequestByExtUser(string Id)
+        public IEnumerable<vwCustomerRequest> getCustomerRequestByExtUser(string Id)
         {
             var one = Id.Substring(0, 1);
             var two = Id.Substring(0, 2);
@@ -743,7 +743,7 @@ namespace CustomerWebService.Controllers
                 var identity = (ClaimsIdentity)User.Identity;
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
-                var a = entities.vwCustomerRequestLights.Where(x => x.ExternalUserId == MobileWithZero | x.ExternalUserId == MobileWithoutZero).ToList();
+                var a = entities.vwCustomerRequests.Where(x => x.ExternalUserId == MobileWithZero | x.ExternalUserId == MobileWithoutZero).ToList();
                 return a;
             }
         }
