@@ -330,6 +330,9 @@
     <Compile Include="Models\vwCustomerRequest.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\vwCustomerRequestLight.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\vwCustomerSatisfaction.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
