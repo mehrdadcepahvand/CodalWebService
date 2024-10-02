@@ -15,10 +15,8 @@ namespace UserWebService.Models
     public partial class vwCustomerRequestLight
     {
         public int RequestId { get; set; }
-        public long CustomerId { get; set; }
         public Nullable<int> RequestTypeId { get; set; }
         public string CreationDate { get; set; }
-        public Nullable<long> TotalCost { get; set; }
         public Nullable<long> RankingDeterminSugFee { get; set; }
         public Nullable<long> RankMonitoringSugFee { get; set; }
         public Nullable<long> StockRankingSugFee { get; set; }
@@ -45,8 +43,14 @@ namespace UserWebService.Models
         public string Industry { get; set; }
         public Nullable<long> Discount { get; set; }
         public string FinancialStatementYear { get; set; }
+        public string Description { get; set; }
+        public string ReferenceDate { get; set; }
+        public string ReferencedBy { get; set; }
+        public string RefName { get; set; }
+        public string RefLastName { get; set; }
         public string Represent { get; set; }
         public string RepMobileNo { get; set; }
+        public string ContractRefTo { get; set; }
         public string StockFundMgrName { get; set; }
         public Nullable<long> StockFundMgrNatId { get; set; }
         public string StockFundMgrRegNo { get; set; }
@@ -55,8 +59,11 @@ namespace UserWebService.Models
         public Nullable<int> WhoSignFundOrFundMgr { get; set; }
         public string RepEnterStaffSalary { get; set; }
         public string FivePercentArticle38 { get; set; }
-        public Nullable<int> ContractSAMTImportExportTypeId { get; set; }
         public string ImportExportTitle { get; set; }
         public Nullable<decimal> Article38PercentAmount { get; set; }
+        public string ReferencedTo { get; set; }
+        public Nullable<long> CustomerId { get; set; }
+        public Nullable<int> ContractSAMTImportExportTypeId { get; set; }
+        public Nullable<long> TotalCost { get; set; }
     }
 }

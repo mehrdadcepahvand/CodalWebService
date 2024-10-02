@@ -69,7 +69,9 @@ namespace UserWebService.Models
         public virtual DbSet<vwCustomerForExtUser> vwCustomerForExtUsers { get; set; }
         public virtual DbSet<vwCustomerLight> vwCustomerLights { get; set; }
         public virtual DbSet<vwCustomerLightPerType> vwCustomerLightPerTypes { get; set; }
+        public virtual DbSet<vwCustomerReqForApplicantMobile> vwCustomerReqForApplicantMobiles { get; set; }
         public virtual DbSet<vwCustomerRequest> vwCustomerRequests { get; set; }
+        public virtual DbSet<vwCustomerRequestLight> vwCustomerRequestLights { get; set; }
         public virtual DbSet<vwCustomerSatisfaction> vwCustomerSatisfactions { get; set; }
         public virtual DbSet<vwCustomerSatisfactionAnswersMarkentingStaff> vwCustomerSatisfactionAnswersMarkentingStaffs { get; set; }
         public virtual DbSet<vwCustomerSatisfactionAnswerType> vwCustomerSatisfactionAnswerTypes { get; set; }
@@ -81,7 +83,5 @@ namespace UserWebService.Models
         public virtual DbSet<vwIndustry> vwIndustries { get; set; }
         public virtual DbSet<vwShareholder> vwShareholders { get; set; }
         public virtual DbSet<vwSignatureOwner> vwSignatureOwners { get; set; }
-        public virtual DbSet<vwCustomerReqForApplicantMobile> vwCustomerReqForApplicantMobiles { get; set; }
-        public virtual DbSet<vwCustomerRequestLight> vwCustomerRequestLights { get; set; }
     }
 }

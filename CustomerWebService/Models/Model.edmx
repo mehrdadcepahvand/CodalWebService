@@ -666,7 +666,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have 
           <Property Name="Industry" Type="nvarchar" MaxLength="500" />
           <Property Name="Discount" Type="bigint" />
           <Property Name="FinancialStatementYear" Type="nvarchar" MaxLength="4" />
-          <Property Name="ReferencedTo" Type="nvarchar" MaxLength="150" />
           <Property Name="Description" Type="nvarchar" MaxLength="500" />
           <Property Name="ReferenceDate" Type="nvarchar" MaxLength="10" />
           <Property Name="ReferencedBy" Type="nvarchar" MaxLength="50" />
@@ -686,20 +685,18 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have 
           <Property Name="ContractSAMTImportExportTypeId" Type="int" />
           <Property Name="ImportExportTitle" Type="nvarchar" MaxLength="50" />
           <Property Name="Article38PercentAmount" Type="decimal" Precision="4" Scale="2" />
+          <Property Name="ReferencedTo" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequestLight' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="vwCustomerRequestLight">
           <Key>
             <PropertyRef Name="RequestId" />
-            <PropertyRef Name="CustomerId" />
             <PropertyRef Name="CreationDate" />
           </Key>
           <Property Name="RequestId" Type="int" Nullable="false" />
-          <Property Name="CustomerId" Type="bigint" Nullable="false" />
           <Property Name="RequestTypeId" Type="int" />
           <Property Name="CreationDate" Type="nvarchar" MaxLength="10" Nullable="false" />
-          <Property Name="TotalCost" Type="bigint" />
           <Property Name="RankingDeterminSugFee" Type="bigint" />
           <Property Name="RankMonitoringSugFee" Type="bigint" />
           <Property Name="StockRankingSugFee" Type="bigint" />
@@ -726,8 +723,14 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequestLight' does not 
           <Property Name="Industry" Type="nvarchar" MaxLength="500" />
           <Property Name="Discount" Type="bigint" />
           <Property Name="FinancialStatementYear" Type="nvarchar" MaxLength="4" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+          <Property Name="ReferenceDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="ReferencedBy" Type="nvarchar" MaxLength="50" />
+          <Property Name="RefName" Type="nvarchar" MaxLength="50" />
+          <Property Name="RefLastName" Type="nvarchar" MaxLength="50" />
           <Property Name="Represent" Type="nvarchar" MaxLength="50" />
           <Property Name="RepMobileNo" Type="nvarchar" MaxLength="12" />
+          <Property Name="ContractRefTo" Type="nvarchar" MaxLength="50" />
           <Property Name="StockFundMgrName" Type="nvarchar" MaxLength="500" />
           <Property Name="StockFundMgrNatId" Type="bigint" />
           <Property Name="StockFundMgrRegNo" Type="nvarchar" MaxLength="50" />
@@ -736,9 +739,12 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequestLight' does not 
           <Property Name="WhoSignFundOrFundMgr" Type="int" />
           <Property Name="RepEnterStaffSalary" Type="nvarchar" MaxLength="50" />
           <Property Name="FivePercentArticle38" Type="nvarchar" MaxLength="3" />
-          <Property Name="ContractSAMTImportExportTypeId" Type="int" />
           <Property Name="ImportExportTitle" Type="nvarchar" MaxLength="50" />
           <Property Name="Article38PercentAmount" Type="decimal" Precision="4" Scale="2" />
+          <Property Name="ReferencedTo" Type="nvarchar" MaxLength="50" />
+          <Property Name="CustomerId" Type="bigint" />
+          <Property Name="ContractSAMTImportExportTypeId" Type="int" />
+          <Property Name="TotalCost" Type="bigint" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfaction' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -1320,7 +1326,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerRequest].[Industry] AS [Industry], 
     [vwCustomerRequest].[Discount] AS [Discount], 
     [vwCustomerRequest].[FinancialStatementYear] AS [FinancialStatementYear], 
-    [vwCustomerRequest].[ReferencedTo] AS [ReferencedTo], 
     [vwCustomerRequest].[Description] AS [Description], 
     [vwCustomerRequest].[ReferenceDate] AS [ReferenceDate], 
     [vwCustomerRequest].[ReferencedBy] AS [ReferencedBy], 
@@ -1339,16 +1344,15 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerRequest].[FivePercentArticle38] AS [FivePercentArticle38], 
     [vwCustomerRequest].[ContractSAMTImportExportTypeId] AS [ContractSAMTImportExportTypeId], 
     [vwCustomerRequest].[ImportExportTitle] AS [ImportExportTitle], 
-    [vwCustomerRequest].[Article38PercentAmount] AS [Article38PercentAmount]
+    [vwCustomerRequest].[Article38PercentAmount] AS [Article38PercentAmount], 
+    [vwCustomerRequest].[ReferencedTo] AS [ReferencedTo]
     FROM [dbo].[vwCustomerRequest] AS [vwCustomerRequest]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwCustomerRequestLight" EntityType="Self.vwCustomerRequestLight" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [vwCustomerRequestLight].[RequestId] AS [RequestId], 
-    [vwCustomerRequestLight].[CustomerId] AS [CustomerId], 
     [vwCustomerRequestLight].[RequestTypeId] AS [RequestTypeId], 
     [vwCustomerRequestLight].[CreationDate] AS [CreationDate], 
-    [vwCustomerRequestLight].[TotalCost] AS [TotalCost], 
     [vwCustomerRequestLight].[RankingDeterminSugFee] AS [RankingDeterminSugFee], 
     [vwCustomerRequestLight].[RankMonitoringSugFee] AS [RankMonitoringSugFee], 
     [vwCustomerRequestLight].[StockRankingSugFee] AS [StockRankingSugFee], 
@@ -1375,8 +1379,14 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerRequestLight].[Industry] AS [Industry], 
     [vwCustomerRequestLight].[Discount] AS [Discount], 
     [vwCustomerRequestLight].[FinancialStatementYear] AS [FinancialStatementYear], 
+    [vwCustomerRequestLight].[Description] AS [Description], 
+    [vwCustomerRequestLight].[ReferenceDate] AS [ReferenceDate], 
+    [vwCustomerRequestLight].[ReferencedBy] AS [ReferencedBy], 
+    [vwCustomerRequestLight].[RefName] AS [RefName], 
+    [vwCustomerRequestLight].[RefLastName] AS [RefLastName], 
     [vwCustomerRequestLight].[Represent] AS [Represent], 
     [vwCustomerRequestLight].[RepMobileNo] AS [RepMobileNo], 
+    [vwCustomerRequestLight].[ContractRefTo] AS [ContractRefTo], 
     [vwCustomerRequestLight].[StockFundMgrName] AS [StockFundMgrName], 
     [vwCustomerRequestLight].[StockFundMgrNatId] AS [StockFundMgrNatId], 
     [vwCustomerRequestLight].[StockFundMgrRegNo] AS [StockFundMgrRegNo], 
@@ -1385,9 +1395,12 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerRequestLight].[WhoSignFundOrFundMgr] AS [WhoSignFundOrFundMgr], 
     [vwCustomerRequestLight].[RepEnterStaffSalary] AS [RepEnterStaffSalary], 
     [vwCustomerRequestLight].[FivePercentArticle38] AS [FivePercentArticle38], 
-    [vwCustomerRequestLight].[ContractSAMTImportExportTypeId] AS [ContractSAMTImportExportTypeId], 
     [vwCustomerRequestLight].[ImportExportTitle] AS [ImportExportTitle], 
-    [vwCustomerRequestLight].[Article38PercentAmount] AS [Article38PercentAmount]
+    [vwCustomerRequestLight].[Article38PercentAmount] AS [Article38PercentAmount], 
+    [vwCustomerRequestLight].[ReferencedTo] AS [ReferencedTo], 
+    [vwCustomerRequestLight].[CustomerId] AS [CustomerId], 
+    [vwCustomerRequestLight].[ContractSAMTImportExportTypeId] AS [ContractSAMTImportExportTypeId], 
+    [vwCustomerRequestLight].[TotalCost] AS [TotalCost]
     FROM [dbo].[vwCustomerRequestLight] AS [vwCustomerRequestLight]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwCustomerSatisfaction" EntityType="Self.vwCustomerSatisfaction" store:Type="Views" store:Schema="dbo">
@@ -1627,7 +1640,9 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="vwCustomerForExtUsers" EntityType="Model.vwCustomerForExtUser" />
           <EntitySet Name="vwCustomerLights" EntityType="Model.vwCustomerLight" />
           <EntitySet Name="vwCustomerLightPerTypes" EntityType="Model.vwCustomerLightPerType" />
+          <EntitySet Name="vwCustomerReqForApplicantMobiles" EntityType="Model.vwCustomerReqForApplicantMobile" />
           <EntitySet Name="vwCustomerRequests" EntityType="Model.vwCustomerRequest" />
+          <EntitySet Name="vwCustomerRequestLights" EntityType="Model.vwCustomerRequestLight" />
           <EntitySet Name="vwCustomerSatisfactions" EntityType="Model.vwCustomerSatisfaction" />
           <EntitySet Name="vwCustomerSatisfactionAnswersMarkentingStaffs" EntityType="Model.vwCustomerSatisfactionAnswersMarkentingStaff" />
           <EntitySet Name="vwCustomerSatisfactionAnswerTypes" EntityType="Model.vwCustomerSatisfactionAnswerType" />
@@ -1695,8 +1710,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <End Role="Job" EntitySet="Jobs" />
             <End Role="State" EntitySet="States" />
           </AssociationSet>
-          <EntitySet Name="vwCustomerReqForApplicantMobiles" EntityType="Model.vwCustomerReqForApplicantMobile" />
-          <EntitySet Name="vwCustomerRequestLights" EntityType="Model.vwCustomerRequestLight" />
         </EntityContainer>
         <EntityType Name="Contact">
           <Key>
@@ -2297,6 +2310,14 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="CreationDate" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="RequestId" Type="Int32" Nullable="false" />
         </EntityType>
+        <EntityType Name="vwCustomerReqForApplicantMobile">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="ContractNo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="ApplicantMobile" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="RequestId" Type="Int32" Nullable="false" />
+        </EntityType>
         <EntityType Name="vwCustomerRequest">
           <Key>
             <PropertyRef Name="RequestId" />
@@ -2357,7 +2378,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="Industry" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="Discount" Type="Int64" />
           <Property Name="FinancialStatementYear" Type="String" MaxLength="4" FixedLength="false" Unicode="true" />
-          <Property Name="ReferencedTo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
           <Property Name="ReferenceDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
           <Property Name="ReferencedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
@@ -2377,6 +2397,64 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="ContractSAMTImportExportTypeId" Type="Int32" />
           <Property Name="ImportExportTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Article38PercentAmount" Type="Decimal" Precision="4" Scale="2" />
+          <Property Name="ReferencedTo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwCustomerRequestLight">
+          <Key>
+            <PropertyRef Name="RequestId" />
+            <PropertyRef Name="CreationDate" />
+          </Key>
+          <Property Name="RequestId" Type="Int32" Nullable="false" />
+          <Property Name="RequestTypeId" Type="Int32" />
+          <Property Name="CreationDate" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="RankingDeterminSugFee" Type="Int64" />
+          <Property Name="RankMonitoringSugFee" Type="Int64" />
+          <Property Name="StockRankingSugFee" Type="Int64" />
+          <Property Name="ContractSugFee" Type="Int64" />
+          <Property Name="RequestSubjectId" Type="Int32" />
+          <Property Name="StaffNoForRequest" Type="Int32" />
+          <Property Name="TurnOverForRequest" Type="Int64" />
+          <Property Name="ApplicantName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ApplicantMobile" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="ExternalUserId" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Subject" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RequestStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RequestStatusDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="RequestStatusBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RequestStatusComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="ContractNo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="RealLegalId" Type="Int32" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="MainActDescr" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="IndustryTypeId" Type="Int32" />
+          <Property Name="Industry" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Discount" Type="Int64" />
+          <Property Name="FinancialStatementYear" Type="String" MaxLength="4" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="ReferenceDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ReferencedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RefName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RefLastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Represent" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RepMobileNo" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="ContractRefTo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="StockFundMgrName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="StockFundMgrNatId" Type="Int64" />
+          <Property Name="StockFundMgrRegNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FundType" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="FundTypeId" Type="Int32" />
+          <Property Name="WhoSignFundOrFundMgr" Type="Int32" />
+          <Property Name="RepEnterStaffSalary" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FivePercentArticle38" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
+          <Property Name="ImportExportTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Article38PercentAmount" Type="Decimal" Precision="4" Scale="2" />
+          <Property Name="ReferencedTo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerId" Type="Int64" />
+          <Property Name="ContractSAMTImportExportTypeId" Type="Int32" />
+          <Property Name="TotalCost" Type="Int64" />
         </EntityType>
         <EntityType Name="vwCustomerSatisfaction">
           <Key>
@@ -2704,65 +2782,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="vwCustomerReqForApplicantMobile">
-          <Key>
-            <PropertyRef Name="RequestId" />
-          </Key>
-          <Property Name="ContractNo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="ApplicantMobile" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
-          <Property Name="RequestId" Type="Int32" Nullable="false" />
-        </EntityType>
-        <EntityType Name="vwCustomerRequestLight">
-          <Key>
-            <PropertyRef Name="RequestId" />
-            <PropertyRef Name="CustomerId" />
-            <PropertyRef Name="CreationDate" />
-          </Key>
-          <Property Name="RequestId" Type="Int32" Nullable="false" />
-          <Property Name="CustomerId" Type="Int64" Nullable="false" />
-          <Property Name="RequestTypeId" Type="Int32" />
-          <Property Name="CreationDate" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="TotalCost" Type="Int64" />
-          <Property Name="RankingDeterminSugFee" Type="Int64" />
-          <Property Name="RankMonitoringSugFee" Type="Int64" />
-          <Property Name="StockRankingSugFee" Type="Int64" />
-          <Property Name="ContractSugFee" Type="Int64" />
-          <Property Name="RequestSubjectId" Type="Int32" />
-          <Property Name="StaffNoForRequest" Type="Int32" />
-          <Property Name="TurnOverForRequest" Type="Int64" />
-          <Property Name="ApplicantName" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
-          <Property Name="ApplicantMobile" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
-          <Property Name="ExternalUserId" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
-          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="Subject" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="RequestStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="RequestStatusDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
-          <Property Name="RequestStatusBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="RequestStatusComment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="ContractNo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="RealLegalId" Type="Int32" />
-          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="MainActDescr" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="IndustryTypeId" Type="Int32" />
-          <Property Name="Industry" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="Discount" Type="Int64" />
-          <Property Name="FinancialStatementYear" Type="String" MaxLength="4" FixedLength="false" Unicode="true" />
-          <Property Name="Represent" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="RepMobileNo" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
-          <Property Name="StockFundMgrName" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="StockFundMgrNatId" Type="Int64" />
-          <Property Name="StockFundMgrRegNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="FundType" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
-          <Property Name="FundTypeId" Type="Int32" />
-          <Property Name="WhoSignFundOrFundMgr" Type="Int32" />
-          <Property Name="RepEnterStaffSalary" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="FivePercentArticle38" Type="String" MaxLength="3" FixedLength="false" Unicode="true" />
-          <Property Name="ContractSAMTImportExportTypeId" Type="Int32" />
-          <Property Name="ImportExportTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Article38PercentAmount" Type="Decimal" Precision="4" Scale="2" />
-        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -3357,9 +3376,19 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomerReqForApplicantMobiles">
+            <EntityTypeMapping TypeName="Model.vwCustomerReqForApplicantMobile">
+              <MappingFragment StoreEntitySet="vwCustomerReqForApplicantMobile">
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="ApplicantMobile" ColumnName="ApplicantMobile" />
+                <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="vwCustomerRequests">
             <EntityTypeMapping TypeName="Model.vwCustomerRequest">
               <MappingFragment StoreEntitySet="vwCustomerRequest">
+                <ScalarProperty Name="ReferencedTo" ColumnName="ReferencedTo" />
                 <ScalarProperty Name="Article38PercentAmount" ColumnName="Article38PercentAmount" />
                 <ScalarProperty Name="ImportExportTitle" ColumnName="ImportExportTitle" />
                 <ScalarProperty Name="ContractSAMTImportExportTypeId" ColumnName="ContractSAMTImportExportTypeId" />
@@ -3379,7 +3408,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="ReferencedBy" ColumnName="ReferencedBy" />
                 <ScalarProperty Name="ReferenceDate" ColumnName="ReferenceDate" />
                 <ScalarProperty Name="Description" ColumnName="Description" />
-                <ScalarProperty Name="ReferencedTo" ColumnName="ReferencedTo" />
                 <ScalarProperty Name="FinancialStatementYear" ColumnName="FinancialStatementYear" />
                 <ScalarProperty Name="Discount" ColumnName="Discount" />
                 <ScalarProperty Name="Industry" ColumnName="Industry" />
@@ -3433,6 +3461,63 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="RequestTypeId" ColumnName="RequestTypeId" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomerRequestLights">
+            <EntityTypeMapping TypeName="Model.vwCustomerRequestLight">
+              <MappingFragment StoreEntitySet="vwCustomerRequestLight">
+                <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
+                <ScalarProperty Name="ContractSAMTImportExportTypeId" ColumnName="ContractSAMTImportExportTypeId" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="ReferencedTo" ColumnName="ReferencedTo" />
+                <ScalarProperty Name="Article38PercentAmount" ColumnName="Article38PercentAmount" />
+                <ScalarProperty Name="ImportExportTitle" ColumnName="ImportExportTitle" />
+                <ScalarProperty Name="FivePercentArticle38" ColumnName="FivePercentArticle38" />
+                <ScalarProperty Name="RepEnterStaffSalary" ColumnName="RepEnterStaffSalary" />
+                <ScalarProperty Name="WhoSignFundOrFundMgr" ColumnName="WhoSignFundOrFundMgr" />
+                <ScalarProperty Name="FundTypeId" ColumnName="FundTypeId" />
+                <ScalarProperty Name="FundType" ColumnName="FundType" />
+                <ScalarProperty Name="StockFundMgrRegNo" ColumnName="StockFundMgrRegNo" />
+                <ScalarProperty Name="StockFundMgrNatId" ColumnName="StockFundMgrNatId" />
+                <ScalarProperty Name="StockFundMgrName" ColumnName="StockFundMgrName" />
+                <ScalarProperty Name="ContractRefTo" ColumnName="ContractRefTo" />
+                <ScalarProperty Name="RepMobileNo" ColumnName="RepMobileNo" />
+                <ScalarProperty Name="Represent" ColumnName="Represent" />
+                <ScalarProperty Name="RefLastName" ColumnName="RefLastName" />
+                <ScalarProperty Name="RefName" ColumnName="RefName" />
+                <ScalarProperty Name="ReferencedBy" ColumnName="ReferencedBy" />
+                <ScalarProperty Name="ReferenceDate" ColumnName="ReferenceDate" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="FinancialStatementYear" ColumnName="FinancialStatementYear" />
+                <ScalarProperty Name="Discount" ColumnName="Discount" />
+                <ScalarProperty Name="Industry" ColumnName="Industry" />
+                <ScalarProperty Name="IndustryTypeId" ColumnName="IndustryTypeId" />
+                <ScalarProperty Name="MainActDescr" ColumnName="MainActDescr" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
+                <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
+                <ScalarProperty Name="RequestStatusComment" ColumnName="RequestStatusComment" />
+                <ScalarProperty Name="RequestStatusBy" ColumnName="RequestStatusBy" />
+                <ScalarProperty Name="RequestStatusDate" ColumnName="RequestStatusDate" />
+                <ScalarProperty Name="RequestStatus" ColumnName="RequestStatus" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Subject" ColumnName="Subject" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ExternalUserId" ColumnName="ExternalUserId" />
+                <ScalarProperty Name="ApplicantMobile" ColumnName="ApplicantMobile" />
+                <ScalarProperty Name="ApplicantName" ColumnName="ApplicantName" />
+                <ScalarProperty Name="TurnOverForRequest" ColumnName="TurnOverForRequest" />
+                <ScalarProperty Name="StaffNoForRequest" ColumnName="StaffNoForRequest" />
+                <ScalarProperty Name="RequestSubjectId" ColumnName="RequestSubjectId" />
+                <ScalarProperty Name="ContractSugFee" ColumnName="ContractSugFee" />
+                <ScalarProperty Name="StockRankingSugFee" ColumnName="StockRankingSugFee" />
+                <ScalarProperty Name="RankMonitoringSugFee" ColumnName="RankMonitoringSugFee" />
+                <ScalarProperty Name="RankingDeterminSugFee" ColumnName="RankingDeterminSugFee" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="RequestTypeId" ColumnName="RequestTypeId" />
                 <ScalarProperty Name="RequestId" ColumnName="RequestId" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -3587,65 +3672,6 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="vwCustomerReqForApplicantMobiles">
-            <EntityTypeMapping TypeName="Model.vwCustomerReqForApplicantMobile">
-              <MappingFragment StoreEntitySet="vwCustomerReqForApplicantMobile">
-                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
-                <ScalarProperty Name="ApplicantMobile" ColumnName="ApplicantMobile" />
-                <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="vwCustomerRequestLights">
-            <EntityTypeMapping TypeName="Model.vwCustomerRequestLight">
-              <MappingFragment StoreEntitySet="vwCustomerRequestLight">
-                <ScalarProperty Name="Article38PercentAmount" ColumnName="Article38PercentAmount" />
-                <ScalarProperty Name="ImportExportTitle" ColumnName="ImportExportTitle" />
-                <ScalarProperty Name="ContractSAMTImportExportTypeId" ColumnName="ContractSAMTImportExportTypeId" />
-                <ScalarProperty Name="FivePercentArticle38" ColumnName="FivePercentArticle38" />
-                <ScalarProperty Name="RepEnterStaffSalary" ColumnName="RepEnterStaffSalary" />
-                <ScalarProperty Name="WhoSignFundOrFundMgr" ColumnName="WhoSignFundOrFundMgr" />
-                <ScalarProperty Name="FundTypeId" ColumnName="FundTypeId" />
-                <ScalarProperty Name="FundType" ColumnName="FundType" />
-                <ScalarProperty Name="StockFundMgrRegNo" ColumnName="StockFundMgrRegNo" />
-                <ScalarProperty Name="StockFundMgrNatId" ColumnName="StockFundMgrNatId" />
-                <ScalarProperty Name="StockFundMgrName" ColumnName="StockFundMgrName" />
-                <ScalarProperty Name="RepMobileNo" ColumnName="RepMobileNo" />
-                <ScalarProperty Name="Represent" ColumnName="Represent" />
-                <ScalarProperty Name="FinancialStatementYear" ColumnName="FinancialStatementYear" />
-                <ScalarProperty Name="Discount" ColumnName="Discount" />
-                <ScalarProperty Name="Industry" ColumnName="Industry" />
-                <ScalarProperty Name="IndustryTypeId" ColumnName="IndustryTypeId" />
-                <ScalarProperty Name="MainActDescr" ColumnName="MainActDescr" />
-                <ScalarProperty Name="Status" ColumnName="Status" />
-                <ScalarProperty Name="RealLegalId" ColumnName="RealLegalId" />
-                <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
-                <ScalarProperty Name="RequestStatusComment" ColumnName="RequestStatusComment" />
-                <ScalarProperty Name="RequestStatusBy" ColumnName="RequestStatusBy" />
-                <ScalarProperty Name="RequestStatusDate" ColumnName="RequestStatusDate" />
-                <ScalarProperty Name="RequestStatus" ColumnName="RequestStatus" />
-                <ScalarProperty Name="Type" ColumnName="Type" />
-                <ScalarProperty Name="Subject" ColumnName="Subject" />
-                <ScalarProperty Name="LastName" ColumnName="LastName" />
-                <ScalarProperty Name="Name" ColumnName="Name" />
-                <ScalarProperty Name="ExternalUserId" ColumnName="ExternalUserId" />
-                <ScalarProperty Name="ApplicantMobile" ColumnName="ApplicantMobile" />
-                <ScalarProperty Name="ApplicantName" ColumnName="ApplicantName" />
-                <ScalarProperty Name="TurnOverForRequest" ColumnName="TurnOverForRequest" />
-                <ScalarProperty Name="StaffNoForRequest" ColumnName="StaffNoForRequest" />
-                <ScalarProperty Name="RequestSubjectId" ColumnName="RequestSubjectId" />
-                <ScalarProperty Name="ContractSugFee" ColumnName="ContractSugFee" />
-                <ScalarProperty Name="StockRankingSugFee" ColumnName="StockRankingSugFee" />
-                <ScalarProperty Name="RankMonitoringSugFee" ColumnName="RankMonitoringSugFee" />
-                <ScalarProperty Name="RankingDeterminSugFee" ColumnName="RankingDeterminSugFee" />
-                <ScalarProperty Name="TotalCost" ColumnName="TotalCost" />
-                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
-                <ScalarProperty Name="RequestTypeId" ColumnName="RequestTypeId" />
-                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
-                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

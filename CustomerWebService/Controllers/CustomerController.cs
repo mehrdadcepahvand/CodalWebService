@@ -748,8 +748,36 @@ namespace CustomerWebService.Controllers
             }
         }
 
-        //Example: http://localhost:4095/api/customer/getCustomerRequestByExtUserCustomer
-        [AllowAnonymous]
+		//Example: http://localhost:4095/api/customer/getLightCustomerRequestByExtUser
+		[AllowAnonymous]
+		[Authorize(Roles = "Admin, Normal")]
+		[HttpGet]
+		public IEnumerable<vwCustomerRequestLight> getLightCustomerRequestByExtUser(string Id)
+		{
+			var one = Id.Substring(0, 1);
+			var two = Id.Substring(0, 2);
+
+			string MobileWithoutZero = "", MobileWithZero = "";
+			if (one == "9")
+			{
+				MobileWithoutZero = Id;
+				MobileWithZero = "0" + Id;
+			}
+			if (two == "09")
+			{
+				MobileWithoutZero = Id.Substring(1, Id.Length - 1);
+				MobileWithZero = Id;
+			}
+			var identity = (ClaimsIdentity)User.Identity;
+			using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+			{
+				var a = entities.vwCustomerRequestLights.Where(x => x.ExternalUserId == MobileWithZero | x.ExternalUserId == MobileWithoutZero).ToList();
+				return a;
+			}
+		}
+
+		//Example: http://localhost:4095/api/customer/getCustomerRequestByExtUserCustomer
+		[AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwCustomerRequest> getCustomerRequestByExtUserCustomer(string Id)
