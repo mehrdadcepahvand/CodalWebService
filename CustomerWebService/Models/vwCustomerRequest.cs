@@ -68,6 +68,7 @@ namespace UserWebService.Models
         public string Industry { get; set; }
         public Nullable<long> Discount { get; set; }
         public string FinancialStatementYear { get; set; }
+        public string ReferencedTo { get; set; }
         public string Description { get; set; }
         public string ReferenceDate { get; set; }
         public string ReferencedBy { get; set; }
@@ -87,6 +88,5 @@ namespace UserWebService.Models
         public Nullable<int> ContractSAMTImportExportTypeId { get; set; }
         public string ImportExportTitle { get; set; }
         public Nullable<decimal> Article38PercentAmount { get; set; }
-        public string ReferencedTo { get; set; }
     }
 }
