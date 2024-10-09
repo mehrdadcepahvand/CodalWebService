@@ -17,5 +17,6 @@ namespace UserWebService.Models
         public string ContractNo { get; set; }
         public string ApplicantMobile { get; set; }
         public int RequestId { get; set; }
+        public Nullable<int> RequestSubjectId { get; set; }
     }
 }

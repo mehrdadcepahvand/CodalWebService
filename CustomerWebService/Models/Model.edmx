@@ -603,6 +603,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerReqForApplicantMobile' 
           <Property Name="ContractNo" Type="nvarchar" MaxLength="150" />
           <Property Name="ApplicantMobile" Type="nvarchar" MaxLength="11" />
           <Property Name="RequestId" Type="int" Nullable="false" />
+          <Property Name="RequestSubjectId" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -1267,7 +1268,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <DefiningQuery>SELECT 
     [vwCustomerReqForApplicantMobile].[ContractNo] AS [ContractNo], 
     [vwCustomerReqForApplicantMobile].[ApplicantMobile] AS [ApplicantMobile], 
-    [vwCustomerReqForApplicantMobile].[RequestId] AS [RequestId]
+    [vwCustomerReqForApplicantMobile].[RequestId] AS [RequestId], 
+    [vwCustomerReqForApplicantMobile].[RequestSubjectId] AS [RequestSubjectId]
     FROM [dbo].[vwCustomerReqForApplicantMobile] AS [vwCustomerReqForApplicantMobile]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwCustomerRequest" EntityType="Self.vwCustomerRequest" store:Type="Views" store:Schema="dbo">
@@ -2317,6 +2319,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="ContractNo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="ApplicantMobile" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
           <Property Name="RequestId" Type="Int32" Nullable="false" />
+          <Property Name="RequestSubjectId" Type="Int32" />
         </EntityType>
         <EntityType Name="vwCustomerRequest">
           <Key>
@@ -3379,6 +3382,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwCustomerReqForApplicantMobiles">
             <EntityTypeMapping TypeName="Model.vwCustomerReqForApplicantMobile">
               <MappingFragment StoreEntitySet="vwCustomerReqForApplicantMobile">
+                <ScalarProperty Name="RequestSubjectId" ColumnName="RequestSubjectId" />
                 <ScalarProperty Name="RequestId" ColumnName="RequestId" />
                 <ScalarProperty Name="ApplicantMobile" ColumnName="ApplicantMobile" />
                 <ScalarProperty Name="ContractNo" ColumnName="ContractNo" />
