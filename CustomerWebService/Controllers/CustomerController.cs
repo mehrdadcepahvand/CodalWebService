@@ -776,8 +776,21 @@ namespace CustomerWebService.Controllers
 			}
 		}
 
-		//Example: http://localhost:4095/api/customer/getCustomerRequestByExtUserCustomer
-		[AllowAnonymous]
+        //Example: http://localhost:4095/api/customer/getLightCustomerRequestByContractNo
+        [AllowAnonymous]
+        [Authorize(Roles = "Admin, Normal")]
+        [HttpGet]
+        public IEnumerable<vwCustomerRequestLight> getLightCustomerRequestByContractNo(string Id)
+        {
+            using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+            {
+                var a = entities.vwCustomerRequestLights.Where(x => x.ContractNo == Id).ToList();
+                return a;
+            }
+        }
+
+        //Example: http://localhost:4095/api/customer/getCustomerRequestByExtUserCustomer
+        [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwCustomerRequest> getCustomerRequestByExtUserCustomer(string Id)
