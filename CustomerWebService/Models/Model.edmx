@@ -687,6 +687,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have 
           <Property Name="ContractSAMTImportExportTypeId" Type="int" />
           <Property Name="ImportExportTitle" Type="nvarchar" MaxLength="50" />
           <Property Name="Article38PercentAmount" Type="decimal" Precision="4" Scale="2" />
+          <Property Name="ContractCost" Type="bigint" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequestLight' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -1347,7 +1348,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerRequest].[FivePercentArticle38] AS [FivePercentArticle38], 
     [vwCustomerRequest].[ContractSAMTImportExportTypeId] AS [ContractSAMTImportExportTypeId], 
     [vwCustomerRequest].[ImportExportTitle] AS [ImportExportTitle], 
-    [vwCustomerRequest].[Article38PercentAmount] AS [Article38PercentAmount]
+    [vwCustomerRequest].[Article38PercentAmount] AS [Article38PercentAmount], 
+    [vwCustomerRequest].[ContractCost] AS [ContractCost]
     FROM [dbo].[vwCustomerRequest] AS [vwCustomerRequest]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwCustomerRequestLight" EntityType="Self.vwCustomerRequestLight" store:Type="Views" store:Schema="dbo">
@@ -2401,6 +2403,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="ContractSAMTImportExportTypeId" Type="Int32" />
           <Property Name="ImportExportTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Article38PercentAmount" Type="Decimal" Precision="4" Scale="2" />
+          <Property Name="ContractCost" Type="Int64" />
         </EntityType>
         <EntityType Name="vwCustomerRequestLight">
           <Key>
@@ -3392,6 +3395,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwCustomerRequests">
             <EntityTypeMapping TypeName="Model.vwCustomerRequest">
               <MappingFragment StoreEntitySet="vwCustomerRequest">
+                <ScalarProperty Name="ContractCost" ColumnName="ContractCost" />
                 <ScalarProperty Name="Article38PercentAmount" ColumnName="Article38PercentAmount" />
                 <ScalarProperty Name="ImportExportTitle" ColumnName="ImportExportTitle" />
                 <ScalarProperty Name="ContractSAMTImportExportTypeId" ColumnName="ContractSAMTImportExportTypeId" />

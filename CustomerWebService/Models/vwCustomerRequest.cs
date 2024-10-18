@@ -88,5 +88,6 @@ namespace UserWebService.Models
         public Nullable<int> ContractSAMTImportExportTypeId { get; set; }
         public string ImportExportTitle { get; set; }
         public Nullable<decimal> Article38PercentAmount { get; set; }
+        public Nullable<long> ContractCost { get; set; }
     }
 }
