@@ -20,7 +20,6 @@ namespace CustomerWebService.Controllers
         [HttpGet]
         public IEnumerable<vwCustomer> Get()
         {
-            var identity = (ClaimsIdentity)User.Identity;
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
                 entities.Configuration.LazyLoadingEnabled = false;
@@ -31,13 +30,28 @@ namespace CustomerWebService.Controllers
             }
         }
 
-        //Example: http://localhost:4095/api/customer/GetDefaultSaleNote
-        [AllowAnonymous]
+		//Example: http://localhost:4095/api/customer/get
+		[AllowAnonymous]
+		[Authorize(Roles = "Admin, Normal")]
+		[HttpGet]
+		public IEnumerable<vwCustomerLight> GetLight()
+		{
+			using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+			{
+				entities.Configuration.LazyLoadingEnabled = false;
+				entities.Configuration.AutoDetectChangesEnabled = false;
+				var a = entities.vwCustomerLights.ToList();
+				a = a.GroupBy(x => x.CustomerId).Select(x => x.First()).ToList();
+				return a;
+			}
+		}
+
+		//Example: http://localhost:4095/api/customer/GetDefaultSaleNote
+		[AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<DefaultSaleNote> GetDefaultSaleNote()
         {
-            var identity = (ClaimsIdentity)User.Identity;
             using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
             {
                 var a = entities.DefaultSaleNotes.ToList();                
