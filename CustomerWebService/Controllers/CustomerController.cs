@@ -1776,7 +1776,7 @@ namespace CustomerWebService.Controllers
                     string[] ret1 = new string[2];
                     ///Send SMS to Sadeghi
                     string sadeghiCellPhone = "09123253200";
-                    string sepahvandCellPhone = "09127799908"; ;
+                    string sepahvandCellPhone = "09127799908";
                     ret1 = sms_Single.SendSMS_Single(msg2, sadeghiCellPhone, "10000088730060", "web_borhan", "YGj3vq92MePSJMz", "http://193.104.22.14:2055/CPSMSService/Access", "BORHAN", false);
                     ///Send SMS to Customer
                     string msg3 = "درخواست رتبه بندی " + msg + " به شماره پیگیری: " + entity.RequestId + " " + "با موفقیت در شرکت رتبه بندی اعتباری برهان ثبت شد." + "\n" + "ضمن سپاس از شما، کارشناسان برهان در اسرع وقت با شما تماس خواهند گرفت." + "\n" + DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR")) + "-" + DateTime.Now.ToString("HH:mm:ss") + "\nلغو 11";
