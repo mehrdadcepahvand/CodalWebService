@@ -898,8 +898,8 @@ namespace CustomerWebService.Controllers
             return s;
         }
 
-        //Example: http://localhost:4095/api/customer/getSignatureOwners
-        [AllowAnonymous]
+		//Example: http://localhost:4095/api/customer/getSignatureOwners
+		[AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwSignatureOwner> getSignatureOwners(string Id)

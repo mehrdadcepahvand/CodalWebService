@@ -307,7 +307,7 @@ namespace UserWebService.Controllers
                     entity.PostCode = Contact.First().PostCode;
                     entity.Province = Contact.First().Province;
                     entity.City = Contact.First().City;
-                    entity.City = Contact.First().City;
+                    entity.CusNatCode = Contact.First().CusNatCode;
 
                     entities.Contacts.Add(entity);
                     entities.SaveChanges();

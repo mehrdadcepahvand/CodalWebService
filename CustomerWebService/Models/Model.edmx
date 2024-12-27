@@ -24,6 +24,7 @@
           <Property Name="RequestId" Type="int" />
           <Property Name="Province" Type="nvarchar" MaxLength="150" />
           <Property Name="City" Type="nvarchar" MaxLength="150" />
+          <Property Name="CusNatCode" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="ContactType">
           <Key>
@@ -447,6 +448,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwContact' does not have a primar
           <Property Name="RepPhone" Type="nvarchar" MaxLength="50" />
           <Property Name="City" Type="nvarchar" MaxLength="150" />
           <Property Name="Province" Type="nvarchar" MaxLength="150" />
+          <Property Name="CusNatCode" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwContactCus' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -1154,7 +1156,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwContact].[RequestId] AS [RequestId], 
     [vwContact].[RepPhone] AS [RepPhone], 
     [vwContact].[City] AS [City], 
-    [vwContact].[Province] AS [Province]
+    [vwContact].[Province] AS [Province], 
+    [vwContact].[CusNatCode] AS [CusNatCode]
     FROM [dbo].[vwContact] AS [vwContact]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwContactCus" EntityType="Self.vwContactCus" store:Type="Views" store:Schema="dbo">
@@ -1734,6 +1737,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="RequestId" Type="Int32" />
           <Property Name="Province" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="City" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="CusNatCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="ContactType" Relationship="Model.FK_Contact_ContactType" FromRole="Contact" ToRole="ContactType" />
           <NavigationProperty Name="Customer" Relationship="Model.FK_Contact_Customer" FromRole="Contact" ToRole="Customer" />
         </EntityType>
@@ -2181,6 +2185,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="RepPhone" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="City" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="Province" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="CusNatCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="vwContactCu">
           <Key>
@@ -2797,6 +2802,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="Contacts">
             <EntityTypeMapping TypeName="Model.Contact">
               <MappingFragment StoreEntitySet="Contact">
+                <ScalarProperty Name="CusNatCode" ColumnName="CusNatCode" />
                 <ScalarProperty Name="City" ColumnName="City" />
                 <ScalarProperty Name="Province" ColumnName="Province" />
                 <ScalarProperty Name="RequestId" ColumnName="RequestId" />
@@ -3243,6 +3249,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwContacts">
             <EntityTypeMapping TypeName="Model.vwContact">
               <MappingFragment StoreEntitySet="vwContact">
+                <ScalarProperty Name="CusNatCode" ColumnName="CusNatCode" />
                 <ScalarProperty Name="Province" ColumnName="Province" />
                 <ScalarProperty Name="City" ColumnName="City" />
                 <ScalarProperty Name="RepPhone" ColumnName="RepPhone" />

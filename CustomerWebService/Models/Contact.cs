@@ -29,6 +29,7 @@ namespace UserWebService.Models
         public Nullable<int> RequestId { get; set; }
         public string Province { get; set; }
         public string City { get; set; }
+        public string CusNatCode { get; set; }
     
         public virtual ContactType ContactType { get; set; }
         public virtual Customer Customer { get; set; }
