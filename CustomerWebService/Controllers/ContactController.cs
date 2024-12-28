@@ -309,7 +309,7 @@ namespace UserWebService.Controllers
                     entity.City = Contact.First().City;
                     entity.CusNatCode = Contact.First().CusNatCode;
 
-                    entities.Contacts.Add(entity);
+					entities.Contacts.Add(entity);
                     entities.SaveChanges();
                     //Contact.First().ContactId = entity.ContactId; //Very very very important, if this is not, each save changes will create new recored again again and again, even update a record will update it and hit save changes button after it will create a new record, This events will occur even there is no contro on duplication.
                     outputs = "Inserted";
