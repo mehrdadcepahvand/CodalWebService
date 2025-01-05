@@ -24,5 +24,6 @@ namespace UserWebService.Models
         public string QuestionType { get; set; }
         public string Enable { get; set; }
         public Nullable<int> QuestionId { get; set; }
+        public string ReferencedTo { get; set; }
     }
 }

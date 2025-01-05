@@ -766,6 +766,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfaction' does not 
           <Property Name="QuestionType" Type="nvarchar" MaxLength="50" />
           <Property Name="Enable" Type="nvarchar" MaxLength="50" />
           <Property Name="QuestionId" Type="int" />
+          <Property Name="ReferencedTo" Type="nvarchar" MaxLength="150" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerSatisfactionAnswersMarkentingStaff' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -1421,7 +1422,8 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerSatisfaction].[Id] AS [Id], 
     [vwCustomerSatisfaction].[QuestionType] AS [QuestionType], 
     [vwCustomerSatisfaction].[Enable] AS [Enable], 
-    [vwCustomerSatisfaction].[QuestionId] AS [QuestionId]
+    [vwCustomerSatisfaction].[QuestionId] AS [QuestionId], 
+    [vwCustomerSatisfaction].[ReferencedTo] AS [ReferencedTo]
     FROM [dbo].[vwCustomerSatisfaction] AS [vwCustomerSatisfaction]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwCustomerSatisfactionAnswersMarkentingStaff" EntityType="Self.vwCustomerSatisfactionAnswersMarkentingStaff" store:Type="Views" store:Schema="dbo">
@@ -2481,6 +2483,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <Property Name="QuestionType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Enable" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="QuestionId" Type="Int32" />
+          <Property Name="ReferencedTo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="vwCustomerSatisfactionAnswersMarkentingStaff">
           <Key>
@@ -3540,6 +3543,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySetMapping Name="vwCustomerSatisfactions">
             <EntityTypeMapping TypeName="Model.vwCustomerSatisfaction">
               <MappingFragment StoreEntitySet="vwCustomerSatisfaction">
+                <ScalarProperty Name="ReferencedTo" ColumnName="ReferencedTo" />
                 <ScalarProperty Name="QuestionId" ColumnName="QuestionId" />
                 <ScalarProperty Name="Enable" ColumnName="Enable" />
                 <ScalarProperty Name="QuestionType" ColumnName="QuestionType" />
