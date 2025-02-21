@@ -653,7 +653,8 @@ namespace CustomerWebService.Controllers
                             long? b = (Custom.First().RankMonitoringSugFee == null) ? 0 : Custom.First().RankMonitoringSugFee;
                             long? c = (Custom.First().StockRankingSugFee == null) ? 0 : Custom.First().StockRankingSugFee;
                             long? d = (Custom.First().Discount == null) ? 0 : Custom.First().Discount;
-                            entity.ContractSugFee = a + b + c - d;
+                            if ((a + b + c - d) != 0)
+                                entity.ContractSugFee = a + b + c - d;
                             //entity.CreationDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR"));
                             entities.SaveChanges();
                             outputs = "Updated";
@@ -1914,7 +1915,29 @@ namespace CustomerWebService.Controllers
             return output;
         }
 
-        [AllowAnonymous]
+		[AllowAnonymous]
+		[Authorize(Roles = "Admin, Normal")]
+		[HttpPost]
+		public string UpdateCustomerRequestForLoanFee(List<CustomerRequestViewModel> Custom)
+		{
+			int RequestId = Custom[0].RequestId;
+			string output = "";
+			using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+			{
+                var entity = entities.CustomerRequests.FirstOrDefault(x => x.RequestId == RequestId);
+                if (entity != null & Custom[0].ContractSugFee != null & Custom[0].ContractSugFee != 0)
+                {
+                    entity.ContractSugFee = Custom[0].ContractSugFee;
+                    entity.RankingDeterminSugFee = Custom[0].ContractSugFee;
+                    entity.Discount = Custom[0].Discount;
+                    entities.SaveChanges();
+                    output = "Updated";
+                }
+			}
+			return output;
+		}
+
+		[AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
         public string UpdateContactForNewRep(List<ContactViewModel> Contact)
