@@ -115,6 +115,19 @@
           <Property Name="RepEnterStaffSalary" Type="nvarchar" MaxLength="50" />
           <Property Name="ContractSAMTImportExportTypeId" Type="int" />
         </EntityType>
+        <EntityType Name="CustomerRequestAttach">
+          <Key>
+            <PropertyRef Name="CustomerRequestAttachId" />
+          </Key>
+          <Property Name="CustomerRequestAttachId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestId" Type="int" />
+          <Property Name="Path" Type="nvarchar" MaxLength="500" />
+          <Property Name="name" Type="nvarchar" MaxLength="250" />
+          <Property Name="extension" Type="nvarchar" MaxLength="10" />
+          <Property Name="size" Type="int" />
+          <Property Name="AttachDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="Type" Type="nvarchar" MaxLength="250" />
+        </EntityType>
         <EntityType Name="CustomerRequestSaleNote">
           <Key>
             <PropertyRef Name="Id" />
@@ -693,6 +706,21 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequest' does not have 
           <Property Name="DraftEditedBy" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequestAttach' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwCustomerRequestAttach">
+          <Key>
+            <PropertyRef Name="CustomerRequestAttachId" />
+          </Key>
+          <Property Name="CustomerRequestAttachId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestId" Type="int" />
+          <Property Name="Path" Type="nvarchar" MaxLength="500" />
+          <Property Name="name" Type="nvarchar" MaxLength="250" />
+          <Property Name="extension" Type="nvarchar" MaxLength="10" />
+          <Property Name="size" Type="int" />
+          <Property Name="AttachDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="Type" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_Customer.dbo.vwCustomerRequestLight' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="vwCustomerRequestLight">
           <Key>
@@ -1000,6 +1028,18 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_CustomerRequestAttach_CustomerRequest">
+          <End Role="CustomerRequest" Type="Self.CustomerRequest" Multiplicity="0..1" />
+          <End Role="CustomerRequestAttach" Type="Self.CustomerRequestAttach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="CustomerRequestAttach">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_CustomerSatisfactionAnswers_CustomerSatisfactionAnswerType">
           <End Role="CustomerSatisfactionAnswerType" Type="Self.CustomerSatisfactionAnswerType" Multiplicity="0..1" />
           <End Role="CustomerSatisfactionAnswers" Type="Self.CustomerSatisfactionAnswers" Multiplicity="*" />
@@ -1105,6 +1145,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <EntitySet Name="ContactType" EntityType="Self.ContactType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerRequest" EntityType="Self.CustomerRequest" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerRequestAttach" EntityType="Self.CustomerRequestAttach" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerRequestSaleNote" EntityType="Self.CustomerRequestSaleNote" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerRequestStatus" EntityType="Self.CustomerRequestStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSatisfactionAnswers" EntityType="Self.CustomerSatisfactionAnswers" Schema="dbo" store:Type="Tables" />
@@ -1358,6 +1399,18 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
     [vwCustomerRequest].[DraftEditedBy] AS [DraftEditedBy]
     FROM [dbo].[vwCustomerRequest] AS [vwCustomerRequest]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="vwCustomerRequestAttach" EntityType="Self.vwCustomerRequestAttach" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwCustomerRequestAttach].[CustomerRequestAttachId] AS [CustomerRequestAttachId], 
+    [vwCustomerRequestAttach].[RequestId] AS [RequestId], 
+    [vwCustomerRequestAttach].[Path] AS [Path], 
+    [vwCustomerRequestAttach].[name] AS [name], 
+    [vwCustomerRequestAttach].[extension] AS [extension], 
+    [vwCustomerRequestAttach].[size] AS [size], 
+    [vwCustomerRequestAttach].[AttachDate] AS [AttachDate], 
+    [vwCustomerRequestAttach].[Type] AS [Type]
+    FROM [dbo].[vwCustomerRequestAttach] AS [vwCustomerRequestAttach]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="vwCustomerRequestLight" EntityType="Self.vwCustomerRequestLight" store:Type="Views" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [vwCustomerRequestLight].[RequestId] AS [RequestId], 
@@ -1569,6 +1622,10 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <End Role="Customer" EntitySet="Customer" />
             <End Role="CustomerRequest" EntitySet="CustomerRequest" />
           </AssociationSet>
+          <AssociationSet Name="FK_CustomerRequestAttach_CustomerRequest" Association="Self.FK_CustomerRequestAttach_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequest" />
+            <End Role="CustomerRequestAttach" EntitySet="CustomerRequestAttach" />
+          </AssociationSet>
           <AssociationSet Name="FK_CustomerSatisfactionAnswers_CustomerSatisfactionAnswerType" Association="Self.FK_CustomerSatisfactionAnswers_CustomerSatisfactionAnswerType">
             <End Role="CustomerSatisfactionAnswerType" EntitySet="CustomerSatisfactionAnswerType" />
             <End Role="CustomerSatisfactionAnswers" EntitySet="CustomerSatisfactionAnswers" />
@@ -1721,6 +1778,12 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             <End Role="Job" EntitySet="Jobs" />
             <End Role="State" EntitySet="States" />
           </AssociationSet>
+          <EntitySet Name="CustomerRequestAttaches" EntityType="Model.CustomerRequestAttach" />
+          <EntitySet Name="vwCustomerRequestAttaches" EntityType="Model.vwCustomerRequestAttach" />
+          <AssociationSet Name="FK_CustomerRequestAttach_CustomerRequest" Association="Model.FK_CustomerRequestAttach_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequests" />
+            <End Role="CustomerRequestAttach" EntitySet="CustomerRequestAttaches" />
+          </AssociationSet>
         </EntityContainer>
         <EntityType Name="Contact">
           <Key>
@@ -1842,6 +1905,7 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
           <NavigationProperty Name="Customer" Relationship="Model.FK_CustomerRequest_Customer" FromRole="CustomerRequest" ToRole="Customer" />
           <NavigationProperty Name="Shareholders" Relationship="Model.FK_Shareholders_CustomerRequest" FromRole="CustomerRequest" ToRole="Shareholder" />
           <NavigationProperty Name="SignatureOwners" Relationship="Model.FK_SignatureOwners_CustomerRequest" FromRole="CustomerRequest" ToRole="SignatureOwner" />
+          <NavigationProperty Name="CustomerRequestAttaches" Relationship="Model.FK_CustomerRequestAttach_CustomerRequest" FromRole="CustomerRequest" ToRole="CustomerRequestAttach" />
         </EntityType>
         <EntityType Name="CustomerRequestSaleNote">
           <Key>
@@ -2799,6 +2863,45 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="CustomerRequestAttach">
+          <Key>
+            <PropertyRef Name="CustomerRequestAttachId" />
+          </Key>
+          <Property Name="CustomerRequestAttachId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestId" Type="Int32" />
+          <Property Name="Path" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="name" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="extension" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="size" Type="Int32" />
+          <Property Name="AttachDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerRequest" Relationship="Model.FK_CustomerRequestAttach_CustomerRequest" FromRole="CustomerRequestAttach" ToRole="CustomerRequest" />
+          <Property Name="Type" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwCustomerRequestAttach">
+          <Key>
+            <PropertyRef Name="CustomerRequestAttachId" />
+          </Key>
+          <Property Name="CustomerRequestAttachId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestId" Type="Int32" />
+          <Property Name="Path" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="name" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="extension" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="size" Type="Int32" />
+          <Property Name="AttachDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Type" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_CustomerRequestAttach_CustomerRequest">
+          <End Type="Model.CustomerRequest" Role="CustomerRequest" Multiplicity="0..1" />
+          <End Type="Model.CustomerRequestAttach" Role="CustomerRequestAttach" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="CustomerRequestAttach">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -3695,6 +3798,34 @@ warning 6002: The table/view 'BCR_Customer.dbo.vwSignatureOwners' does not have 
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerRequestAttaches">
+            <EntityTypeMapping TypeName="Model.CustomerRequestAttach">
+              <MappingFragment StoreEntitySet="CustomerRequestAttach">
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="AttachDate" ColumnName="AttachDate" />
+                <ScalarProperty Name="size" ColumnName="size" />
+                <ScalarProperty Name="extension" ColumnName="extension" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="Path" ColumnName="Path" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="CustomerRequestAttachId" ColumnName="CustomerRequestAttachId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomerRequestAttaches">
+            <EntityTypeMapping TypeName="Model.vwCustomerRequestAttach">
+              <MappingFragment StoreEntitySet="vwCustomerRequestAttach">
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="AttachDate" ColumnName="AttachDate" />
+                <ScalarProperty Name="size" ColumnName="size" />
+                <ScalarProperty Name="extension" ColumnName="extension" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="Path" ColumnName="Path" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="CustomerRequestAttachId" ColumnName="CustomerRequestAttachId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

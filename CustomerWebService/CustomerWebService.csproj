@@ -189,6 +189,9 @@
     <Compile Include="Models\CustomerRequest.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
+    <Compile Include="Models\CustomerRequestAttach.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
     <Compile Include="Models\CustomerRequestSaleNote.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
@@ -328,6 +331,9 @@
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\vwCustomerRequest.cs">
+      <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\vwCustomerRequestAttach.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\vwCustomerRequestLight.cs">

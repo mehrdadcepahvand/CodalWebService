@@ -77,6 +77,9 @@
         <AssociationConnector Association="Model.FK_CustomerSatisfactionGroup_CustomerSatisfactionQuestions" />
         <AssociationConnector Association="Model.FK_HangFire_JobParameter_Job" />
         <AssociationConnector Association="Model.FK_HangFire_State_Job" />
+        <EntityTypeShape EntityType="Model.CustomerRequestAttach" Width="1.5" PointX="7.5" PointY="33" />
+        <EntityTypeShape EntityType="Model.vwCustomerRequestAttach" Width="1.5" PointX="23.375" PointY="6.75" />
+        <AssociationConnector Association="Model.FK_CustomerRequestAttach_CustomerRequest" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

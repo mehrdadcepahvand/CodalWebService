@@ -83,5 +83,7 @@ namespace UserWebService.Models
         public virtual DbSet<vwIndustry> vwIndustries { get; set; }
         public virtual DbSet<vwShareholder> vwShareholders { get; set; }
         public virtual DbSet<vwSignatureOwner> vwSignatureOwners { get; set; }
+        public virtual DbSet<CustomerRequestAttach> CustomerRequestAttaches { get; set; }
+        public virtual DbSet<vwCustomerRequestAttach> vwCustomerRequestAttaches { get; set; }
     }
 }

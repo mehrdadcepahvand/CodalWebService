@@ -190,8 +190,47 @@ namespace CustomerWebService.Controllers
             }
         }
 
-        //Example: http://localhost:4095/api/customer/GetAllCustomerRequests
-        [AllowAnonymous]
+		//Example: http://localhost:4095/api/customer/GetRequestFSAttachByRequestId
+		[AllowAnonymous]
+		[Authorize(Roles = "Admin, Normal")]
+		[HttpGet]
+		public IEnumerable<vwCustomerRequestAttach> GetRequestFSAttachByRequestId(int Id)
+		{
+			using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+			{
+                var a = entities.vwCustomerRequestAttaches.Where(x => x.RequestId == Id & x.Type == "FS").ToList();
+				return a;
+			}
+		}
+
+		//Example: http://localhost:4095/api/customer/GetRequestBoardReportAttachByRequestId
+		[AllowAnonymous]
+		[Authorize(Roles = "Admin, Normal")]
+		[HttpGet]
+		public IEnumerable<vwCustomerRequestAttach> GetRequestBoardReportAttachByRequestId(int Id)
+		{
+			using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+			{
+				var a = entities.vwCustomerRequestAttaches.Where(x => x.RequestId == Id & x.Type == "BoardReport").ToList();
+				return a;
+			}
+		}
+
+		//Example: http://localhost:4095/api/customer/GetRequestAttachsByRequestId
+		[AllowAnonymous]
+		[Authorize(Roles = "Admin, Normal")]
+		[HttpGet]
+		public IEnumerable<vwCustomerRequestAttach> GetRequestAttachsByRequestId(int Id)
+		{
+			using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+			{
+				var a = entities.vwCustomerRequestAttaches.Where(x => x.RequestId == Id).ToList();
+				return a;
+			}
+		}
+
+		//Example: http://localhost:4095/api/customer/GetAllCustomerRequests
+		[AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpGet]
         public IEnumerable<vwCustomerRequest> GetAllCustomerRequests(string Id)
@@ -1762,10 +1801,21 @@ namespace CustomerWebService.Controllers
                     }
                     else
                     {
-                        if (!id[0].Name.Contains("شرکت"))
+                        if (entity.RequestSubjectId == 6)
                         {
-                            msg += "شرکت";
-                            msg += " " + id[0].Name;
+							if (!id[0].Name.Contains("صندوق"))
+							{
+								msg += "صندوق";
+								msg += " " + id[0].Name;
+							}
+						}
+                        else if (entity.RequestSubjectId == 8)
+                        {
+                            if (!id[0].Name.Contains("شرکت"))
+                            {
+                                msg += "شرکت";
+                                msg += " " + id[0].Name;
+                            }
                         }
                         else
                             msg += id[0].Name;
@@ -1778,7 +1828,7 @@ namespace CustomerWebService.Controllers
                     ///Send SMS to Sadeghi
                     string sadeghiCellPhone = "09123253200";
                     string sepahvandCellPhone = "09127799908";
-                    ret1 = sms_Single.SendSMS_Single(msg2, sadeghiCellPhone, "10000088730060", "web_borhan", "YGj3vq92MePSJMz", "http://193.104.22.14:2055/CPSMSService/Access", "BORHAN", false);
+                    //ret1 = sms_Single.SendSMS_Single(msg2, sadeghiCellPhone, "10000088730060", "web_borhan", "YGj3vq92MePSJMz", "http://193.104.22.14:2055/CPSMSService/Access", "BORHAN", false);
                     ///Send SMS to Customer
                     string msg3 = "درخواست رتبه بندی " + msg + " به شماره پیگیری: " + entity.RequestId + " " + "با موفقیت در شرکت رتبه بندی اعتباری برهان ثبت شد." + "\n" + "ضمن سپاس از شما، کارشناسان برهان در اسرع وقت با شما تماس خواهند گرفت." + "\n" + DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR")) + "-" + DateTime.Now.ToString("HH:mm:ss") + "\nلغو 11";
                     sms_Single.SendSMS_Single(msg3, id[0].MobileNo, "10000088730060", "web_borhan", "YGj3vq92MePSJMz", "http://193.104.22.14:2055/CPSMSService/Access", "BORHAN", false);
@@ -1794,38 +1844,78 @@ namespace CustomerWebService.Controllers
             return output;
         }
 
+		[AllowAnonymous]
+		[Authorize(Roles = "Admin, Normal")]
+		[HttpPost]
+		public string InsertCustomerRequestAttach(List<CustomerRequestAttach> CustomerRequestAttach)
+		{
+			string outputs = "";
+			using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+			{
+				try
+				{
+                    int? reqId = CustomerRequestAttach[0].RequestId;
+                    string type = CustomerRequestAttach[0].Type;
+                    var entit = entities.CustomerRequestAttaches.FirstOrDefault(x => x.RequestId == reqId & x.Type == type);
+                    if (entit == null)
+                    {
+                        entities.CustomerRequestAttaches.AddRange(CustomerRequestAttach);
+                        entities.SaveChanges();
+                        outputs = "Inserted";
+                    }
+                    else
+                    {
+                        entit.Path = CustomerRequestAttach[0].Path;
+                        entit.name = CustomerRequestAttach[0].name;
+                        entit.extension = CustomerRequestAttach[0].extension;
+                        entit.size = CustomerRequestAttach[0].size;
+                        entit.AttachDate = CustomerRequestAttach[0].AttachDate;
+                        entities.SaveChanges();
+                        outputs = "Inserted";
+                    }
+				}
+				catch (DbEntityValidationException ex)
+				{
+					if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+						outputs = "duplicate";
+					else
+						outputs = ex.Message;
+				}
+			}
+			return outputs;
+		}
 
-        //[AllowAnonymous]
-        //[Authorize(Roles = "Admin, Normal")]
-        //[HttpPost]
-        //public string UpdateCustomerRequestForAttach(List<CustomerRequest> id)
-        //{
-        //    string output = "";
-        //    int? requestId = id[0].RequestId;
-        //    try
-        //    {
-        //        using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
-        //        {
-        //            var entity = entities.CustomerRequests.FirstOrDefault(x => x.RequestId == requestId);
-        //            if (entity != null)
-        //            {
-        //                entity.Path = id[0].Path;
-        //                entity.FileName = id[0].FileName;
-        //                entity.extension = id[0].extension;
-        //                entity.size = id[0].size;
-        //                entities.SaveChanges();
-        //                output = "Updated";
-        //            }                        
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        output = ex.Message;
-        //    }
-        //    return output;
-        //}
+		//[AllowAnonymous]
+		//[Authorize(Roles = "Admin, Normal")]
+		//[HttpPost]
+		//public string UpdateCustomerRequestForAttach(List<CustomerRequest> id)
+		//{
+		//    string output = "";
+		//    int? requestId = id[0].RequestId;
+		//    try
+		//    {
+		//        using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+		//        {
+		//            var entity = entities.CustomerRequests.FirstOrDefault(x => x.RequestId == requestId);
+		//            if (entity != null)
+		//            {
+		//                entity.Path = id[0].Path;
+		//                entity.FileName = id[0].FileName;
+		//                entity.extension = id[0].extension;
+		//                entity.size = id[0].size;
+		//                entities.SaveChanges();
+		//                output = "Updated";
+		//            }                        
+		//        }
+		//    }
+		//    catch (Exception ex)
+		//    {
+		//        output = ex.Message;
+		//    }
+		//    return output;
+		//}
 
-        [AllowAnonymous]
+		[AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
         public string updateInterestStatus(List<string> id)

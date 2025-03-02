@@ -19,6 +19,7 @@ namespace UserWebService.Models
         {
             this.Shareholders = new HashSet<Shareholder>();
             this.SignatureOwners = new HashSet<SignatureOwner>();
+            this.CustomerRequestAttaches = new HashSet<CustomerRequestAttach>();
         }
     
         public int RequestId { get; set; }
@@ -78,5 +79,7 @@ namespace UserWebService.Models
         public virtual ICollection<Shareholder> Shareholders { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<SignatureOwner> SignatureOwners { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<CustomerRequestAttach> CustomerRequestAttaches { get; set; }
     }
 }
