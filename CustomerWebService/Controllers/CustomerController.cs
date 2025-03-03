@@ -1801,7 +1801,7 @@ namespace CustomerWebService.Controllers
                     }
                     else
                     {
-                        if (entity.RequestSubjectId == 6)
+                        if (id[0].RequestSubjectId == 6)
                         {
 							if (!id[0].Name.Contains("صندوق"))
 							{
@@ -1809,7 +1809,7 @@ namespace CustomerWebService.Controllers
 								msg += " " + id[0].Name;
 							}
 						}
-                        else if (entity.RequestSubjectId == 8)
+                        else if (id[0].RequestSubjectId == 8)
                         {
                             if (!id[0].Name.Contains("شرکت"))
                             {
