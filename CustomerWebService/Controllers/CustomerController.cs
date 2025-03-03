@@ -1803,22 +1803,15 @@ namespace CustomerWebService.Controllers
                     {
                         if (id[0].RequestSubjectId == 6)
                         {
-							if (!id[0].Name.Contains("صندوق"))
-							{
-								msg += "صندوق";
-								msg += " " + id[0].Name;
-							}
-						}
+                            if (!id[0].Name.Contains("صندوق"))
+                                msg += "صندوق ";
+                        }
                         else if (id[0].RequestSubjectId == 8)
                         {
                             if (!id[0].Name.Contains("شرکت"))
-                            {
-                                msg += "شرکت";
-                                msg += " " + id[0].Name;
-                            }
+                                msg += "شرکت ";
                         }
-                        else
-                            msg += id[0].Name;
+                        msg += id[0].Name;
                         msg += " با شناسه ملی" + id[0].CustomerId;
                     }
 
