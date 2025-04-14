@@ -325,6 +325,7 @@ namespace CustomerWebService.Controllers
                     PersianCalendar pc = new PersianCalendar();
                     string fromDate = id.Split(',')[0];
                     string toDate = id.Split(',')[1];
+                    a = entities.vwCustomerRequests.ToList();
                     //a = entities.vwCustomerRequests.Where(x => x.RequestStatus == "2").ToList();  ////پذیرفته-پیش قرارداد
                     if (fromDate != "")
                     {
