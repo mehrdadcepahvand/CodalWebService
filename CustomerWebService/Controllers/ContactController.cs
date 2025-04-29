@@ -236,7 +236,6 @@ namespace UserWebService.Controllers
             return outputs;
         }
 
-
         [AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
@@ -244,7 +243,8 @@ namespace UserWebService.Controllers
         public string CreateSignOwner(List<SignatureOwner> Sign)
         {
             string outputs = "";
-            foreach (var item in Sign)
+
+			foreach (var item in Sign)
                 using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
                 {
                     try
@@ -276,8 +276,82 @@ namespace UserWebService.Controllers
             return outputs;
         }
 
+		[AllowAnonymous]
+		[Authorize(Roles = "Admin, Normal")]
+		[HttpPost]
+		public string UpdateSignOwner(List<SignatureOwner> Sign)
+		{
+			//if (!ModelState.IsValid)
+			//{
+			//    return "Error in input data";
+			//}            
 
-        [AllowAnonymous]
+			string outputs = "";
+			var nif = Sign.First().Id;
+			using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+			{
+				try
+				{
+					var entity = entities.SignatureOwners.FirstOrDefault(f => f.Id == nif);
+					if (entity != null)
+					{
+						entity.Name = Sign.First().Name;
+						entity.LastName = Sign.First().LastName;
+						entity.NationalCode = Sign.First().NationalCode;
+						entity.CellPhone = Sign.First().CellPhone;
+						entity.Position = Sign.First().Position;
+						entity.OfficialNewsDate = (Sign.First().OfficialNewsDate != null) ? ((!Sign.First().OfficialNewsDate.Contains("/")) ? new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddMilliseconds(Convert.ToDouble(Sign.First().OfficialNewsDate)).ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR")) : Sign.First().OfficialNewsDate) : null;
+						entity.OfficialNewsNo = Sign.First().OfficialNewsNo;
+						entity.Gender = Sign.First().Gender;
+						entities.SaveChanges();
+						outputs = "Updated";
+					}
+				}
+				catch (Exception ex)
+				{
+					if (ex.InnerException.InnerException != null)
+						if (ex.InnerException.InnerException.Message.Contains("duplicate key"))
+							outputs = "duplicate";
+						else
+							outputs = ex.Message;
+				}
+			}
+			return outputs;
+		}
+
+		[AllowAnonymous]
+		[Authorize(Roles = "Admin, Normal")]
+		[HttpPost]
+		public string DestroySignOwner(List<SignatureOwner> Sign)
+		{
+			if (!ModelState.IsValid)
+			{
+				return "Error in input data";
+			}
+
+			string outputs = "";
+			using (BCR_CustomerEnt entities = new BCR_CustomerEnt())
+			{
+				try
+				{
+					var entity = new SignatureOwner();
+
+					entity.Id = Convert.ToInt32(Sign.First().Id);
+
+					entities.SignatureOwners.Attach(entity);
+					entities.SignatureOwners.Remove(entity);
+					entities.SaveChanges();
+					outputs = "Deleted";
+				}
+				catch (Exception ex)
+				{
+					outputs = ex.InnerException.InnerException.Message;
+				}
+			}
+			return outputs;
+		}
+
+		[AllowAnonymous]
         [Authorize(Roles = "Admin, Normal")]
         [HttpPost]
         ///http://localhost:4095/api/contact/InsertContact
