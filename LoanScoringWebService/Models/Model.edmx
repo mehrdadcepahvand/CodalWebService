@@ -1,0 +1,1557 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BCR_LoanScoringModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="BorhanRankingLimit">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LowerBound" Type="float" />
+          <Property Name="UpperBound" Type="float" />
+          <Property Name="Score" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Contact">
+          <Key>
+            <PropertyRef Name="ContactId" />
+          </Key>
+          <Property Name="ContactId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="Province" Type="nvarchar" MaxLength="50" />
+          <Property Name="City" Type="nvarchar" MaxLength="50" />
+          <Property Name="Village" Type="nvarchar" MaxLength="50" />
+          <Property Name="PostCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="OwnershipTypeId" Type="int" />
+        </EntityType>
+        <EntityType Name="Customer">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+          </Key>
+          <Property Name="CustomerId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="50" />
+          <Property Name="BirthDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="CreationDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="ChangeDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="ChangedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="CustomerRequest">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CustomerId" Type="nvarchar" MaxLength="50" />
+          <Property Name="RequestDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="MaritalStatusTypeId" Type="int" />
+          <Property Name="ChildrenNo" Type="int" />
+          <Property Name="DependentsNo" Type="int" />
+        </EntityType>
+        <EntityType Name="DegreeType">
+          <Key>
+            <PropertyRef Name="DegreeTypeId" />
+          </Key>
+          <Property Name="DegreeTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="DegreeTypeTitle" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Education">
+          <Key>
+            <PropertyRef Name="EducationId" />
+          </Key>
+          <Property Name="EducationId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="DegreeTypeId" Type="int" />
+          <Property Name="FieldOfStudy" Type="nvarchar" MaxLength="150" />
+          <Property Name="University" Type="nvarchar" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="IranianRankingLimit">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LowerBound" Type="int" />
+          <Property Name="Score" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="IranianScoring">
+          <Key>
+            <PropertyRef Name="IranianScoringId" />
+          </Key>
+          <Property Name="IranianScoringId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="CreditScore" Type="int" />
+          <Property Name="CreditRate" Type="nvarchar" MaxLength="50" />
+          <Property Name="ScoreCreditDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="AdjustIncome" Type="int" />
+        </EntityType>
+        <EntityType Name="Job">
+          <Key>
+            <PropertyRef Name="JobId" />
+          </Key>
+          <Property Name="JobId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="JobTitleId" Type="int" />
+          <Property Name="Income" Type="bigint" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="JobTitle">
+          <Key>
+            <PropertyRef Name="JobTitleId" />
+          </Key>
+          <Property Name="JobTitleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="JobTitleContent" Type="nvarchar" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="LoanRecord">
+          <Key>
+            <PropertyRef Name="LoanRecordId" />
+          </Key>
+          <Property Name="LoanRecordId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="LoanTypeId" Type="int" />
+          <Property Name="LoanDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="LoanAmount" Type="bigint" />
+          <Property Name="MonthlyInstallment" Type="int" />
+          <Property Name="MonthlyInstallmentPeriod" Type="int" />
+          <Property Name="InstallmentNo" Type="int" />
+          <Property Name="DelayedInstallmentNo" Type="int" />
+          <Property Name="FutureInstallmentNo" Type="int" />
+        </EntityType>
+        <EntityType Name="LoanType">
+          <Key>
+            <PropertyRef Name="LoanTypeId" />
+          </Key>
+          <Property Name="LoanTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LoanTypeTitle" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="MaritalStatusType">
+          <Key>
+            <PropertyRef Name="MaritalStatusTypeId" />
+          </Key>
+          <Property Name="MaritalStatusTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MaritalStatusTypeTitle" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="OtherIncome">
+          <Key>
+            <PropertyRef Name="OtherIncomeId" />
+          </Key>
+          <Property Name="OtherIncomeId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="IncomeSource" Type="nvarchar" MaxLength="250" />
+          <Property Name="Income" Type="bigint" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="OwnershipType">
+          <Key>
+            <PropertyRef Name="OwnershipTypeId" />
+          </Key>
+          <Property Name="OwnershipTypeId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OwnershipTypeTitle" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="PersonalExpense">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PersonalExpenseTitle" Type="nvarchar" MaxLength="250" />
+          <Property Name="ExceptHousing1" Type="float" />
+          <Property Name="ExceptHousing3" Type="float" />
+          <Property Name="ExceptHousing5" Type="float" />
+          <Property Name="WithHousing1" Type="float" />
+          <Property Name="WithHousing3" Type="float" />
+          <Property Name="WithHousing5" Type="float" />
+        </EntityType>
+        <EntityType Name="RankingAdjustmentBasis">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Row" Type="nvarchar" MaxLength="50" />
+          <Property Name="Column" Type="nvarchar" MaxLength="50" />
+          <Property Name="Content" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="RequestedLoanInfo">
+          <Key>
+            <PropertyRef Name="RequestedLoanInfoId" />
+          </Key>
+          <Property Name="RequestedLoanInfoId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="RequestedLoanAmount" Type="bigint" />
+          <Property Name="MaxMonthlyNewRepayCapacity" Type="bigint" />
+          <Property Name="InstallmentNo" Type="int" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_LoanScoring.dbo.vwContact' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwContact">
+          <Key>
+            <PropertyRef Name="ContactId" />
+          </Key>
+          <Property Name="ContactId" Type="bigint" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="Province" Type="nvarchar" MaxLength="50" />
+          <Property Name="City" Type="nvarchar" MaxLength="50" />
+          <Property Name="Village" Type="nvarchar" MaxLength="50" />
+          <Property Name="PostCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="OwnershipTypeTitle" Type="nvarchar" MaxLength="50" />
+          <Property Name="OwnershipTypeId" Type="int" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_LoanScoring.dbo.vwCustomer' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwCustomer">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+          </Key>
+          <Property Name="Name" Type="nvarchar" MaxLength="100" />
+          <Property Name="CustomerId" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Gender" Type="nvarchar" MaxLength="50" />
+          <Property Name="BirthDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="CreationDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="ChangeDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="ChangedBy" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_LoanScoring.dbo.vwCustomerRequest' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwCustomerRequest">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="bigint" Nullable="false" />
+          <Property Name="CustomerId" Type="nvarchar" MaxLength="50" />
+          <Property Name="RequestDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="ChildrenNo" Type="int" />
+          <Property Name="DependentsNo" Type="int" />
+          <Property Name="MaritalStatusTypeId" Type="int" />
+          <Property Name="MaritalStatusTypeTitle" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_LoanScoring.dbo.vwEducation' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwEducation">
+          <Key>
+            <PropertyRef Name="EducationId" />
+          </Key>
+          <Property Name="EducationId" Type="bigint" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="FieldOfStudy" Type="nvarchar" MaxLength="150" />
+          <Property Name="University" Type="nvarchar" MaxLength="150" />
+          <Property Name="DegreeTypeId" Type="int" />
+          <Property Name="DegreeTypeTitle" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_LoanScoring.dbo.vwIranianScoring' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwIranianScoring">
+          <Key>
+            <PropertyRef Name="IranianScoringId" />
+          </Key>
+          <Property Name="IranianScoringId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="CreditScore" Type="int" />
+          <Property Name="CreditRate" Type="nvarchar" MaxLength="50" />
+          <Property Name="ScoreCreditDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="Expr1" Type="int" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_LoanScoring.dbo.vwJob' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwJob">
+          <Key>
+            <PropertyRef Name="JobId" />
+          </Key>
+          <Property Name="JobId" Type="bigint" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="Income" Type="bigint" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+          <Property Name="JobTitleId" Type="int" />
+          <Property Name="JobTitleContent" Type="nvarchar" MaxLength="150" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_LoanScoring.dbo.vwLoanRecord' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwLoanRecord">
+          <Key>
+            <PropertyRef Name="LoanRecordId" />
+          </Key>
+          <Property Name="LoanRecordId" Type="bigint" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="LoanDate" Type="nvarchar" MaxLength="10" />
+          <Property Name="LoanAmount" Type="bigint" />
+          <Property Name="MonthlyInstallment" Type="int" />
+          <Property Name="MonthlyInstallmentPeriod" Type="int" />
+          <Property Name="InstallmentNo" Type="int" />
+          <Property Name="DelayedInstallmentNo" Type="int" />
+          <Property Name="FutureInstallmentNo" Type="int" />
+          <Property Name="LoanTypeId" Type="int" />
+          <Property Name="LoanTypeTitle" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_LoanScoring.dbo.vwOtherIncome' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwOtherIncome">
+          <Key>
+            <PropertyRef Name="OtherIncomeId" />
+          </Key>
+          <Property Name="OtherIncomeId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="IncomeSource" Type="nvarchar" MaxLength="250" />
+          <Property Name="Income" Type="bigint" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'BCR_LoanScoring.dbo.vwRequestedLoanInfo' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="vwRequestedLoanInfo">
+          <Key>
+            <PropertyRef Name="RequestedLoanInfoId" />
+          </Key>
+          <Property Name="RequestedLoanInfoId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RequestId" Type="bigint" />
+          <Property Name="RequestedLoanAmount" Type="bigint" />
+          <Property Name="MaxMonthlyNewRepayCapacity" Type="bigint" />
+          <Property Name="InstallmentNo" Type="int" />
+        </EntityType>
+        <Association Name="FK_Contact_CustomerRequest">
+          <End Role="CustomerRequest" Type="Self.CustomerRequest" Multiplicity="0..1" />
+          <End Role="Contact" Type="Self.Contact" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="Contact">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contact_OwnershipType">
+          <End Role="OwnershipType" Type="Self.OwnershipType" Multiplicity="0..1" />
+          <End Role="Contact" Type="Self.Contact" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OwnershipType">
+              <PropertyRef Name="OwnershipTypeId" />
+            </Principal>
+            <Dependent Role="Contact">
+              <PropertyRef Name="OwnershipTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerRequest_Customer">
+          <End Role="Customer" Type="Self.Customer" Multiplicity="0..1" />
+          <End Role="CustomerRequest" Type="Self.CustomerRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="CustomerRequest">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerRequest_MaritalStatusType">
+          <End Role="MaritalStatusType" Type="Self.MaritalStatusType" Multiplicity="0..1" />
+          <End Role="CustomerRequest" Type="Self.CustomerRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MaritalStatusType">
+              <PropertyRef Name="MaritalStatusTypeId" />
+            </Principal>
+            <Dependent Role="CustomerRequest">
+              <PropertyRef Name="MaritalStatusTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Education_CustomerRequest">
+          <End Role="CustomerRequest" Type="Self.CustomerRequest" Multiplicity="0..1" />
+          <End Role="Education" Type="Self.Education" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="Education">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Education_DegreeType">
+          <End Role="DegreeType" Type="Self.DegreeType" Multiplicity="0..1" />
+          <End Role="Education" Type="Self.Education" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DegreeType">
+              <PropertyRef Name="DegreeTypeId" />
+            </Principal>
+            <Dependent Role="Education">
+              <PropertyRef Name="DegreeTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_IranianScoring_CustomerRequest">
+          <End Role="CustomerRequest" Type="Self.CustomerRequest" Multiplicity="0..1" />
+          <End Role="IranianScoring" Type="Self.IranianScoring" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="IranianScoring">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Job_CustomerRequest">
+          <End Role="CustomerRequest" Type="Self.CustomerRequest" Multiplicity="0..1" />
+          <End Role="Job" Type="Self.Job" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="Job">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Job_JobTitle">
+          <End Role="JobTitle" Type="Self.JobTitle" Multiplicity="0..1" />
+          <End Role="Job" Type="Self.Job" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="JobTitle">
+              <PropertyRef Name="JobTitleId" />
+            </Principal>
+            <Dependent Role="Job">
+              <PropertyRef Name="JobTitleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LoanRecord_CustomerRequest">
+          <End Role="CustomerRequest" Type="Self.CustomerRequest" Multiplicity="0..1" />
+          <End Role="LoanRecord" Type="Self.LoanRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="LoanRecord">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LoanRecord_LoanType">
+          <End Role="LoanType" Type="Self.LoanType" Multiplicity="0..1" />
+          <End Role="LoanRecord" Type="Self.LoanRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoanType">
+              <PropertyRef Name="LoanTypeId" />
+            </Principal>
+            <Dependent Role="LoanRecord">
+              <PropertyRef Name="LoanTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OtherIncome_CustomerRequest">
+          <End Role="CustomerRequest" Type="Self.CustomerRequest" Multiplicity="0..1" />
+          <End Role="OtherIncome" Type="Self.OtherIncome" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="OtherIncome">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RequestedLoanInfo_CustomerRequest">
+          <End Role="CustomerRequest" Type="Self.CustomerRequest" Multiplicity="0..1" />
+          <End Role="RequestedLoanInfo" Type="Self.RequestedLoanInfo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="RequestedLoanInfo">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BCR_LoanScoringModelStoreContainer">
+          <EntitySet Name="BorhanRankingLimit" EntityType="Self.BorhanRankingLimit" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Contact" EntityType="Self.Contact" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Customer" EntityType="Self.Customer" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerRequest" EntityType="Self.CustomerRequest" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DegreeType" EntityType="Self.DegreeType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Education" EntityType="Self.Education" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="IranianRankingLimit" EntityType="Self.IranianRankingLimit" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="IranianScoring" EntityType="Self.IranianScoring" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Job" EntityType="Self.Job" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="JobTitle" EntityType="Self.JobTitle" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LoanRecord" EntityType="Self.LoanRecord" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LoanType" EntityType="Self.LoanType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MaritalStatusType" EntityType="Self.MaritalStatusType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OtherIncome" EntityType="Self.OtherIncome" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OwnershipType" EntityType="Self.OwnershipType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PersonalExpense" EntityType="Self.PersonalExpense" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RankingAdjustmentBasis" EntityType="Self.RankingAdjustmentBasis" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="RequestedLoanInfo" EntityType="Self.RequestedLoanInfo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="vwContact" EntityType="Self.vwContact" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwContact].[ContactId] AS [ContactId], 
+    [vwContact].[RequestId] AS [RequestId], 
+    [vwContact].[Province] AS [Province], 
+    [vwContact].[City] AS [City], 
+    [vwContact].[Village] AS [Village], 
+    [vwContact].[PostCode] AS [PostCode], 
+    [vwContact].[OwnershipTypeTitle] AS [OwnershipTypeTitle], 
+    [vwContact].[OwnershipTypeId] AS [OwnershipTypeId]
+    FROM [dbo].[vwContact] AS [vwContact]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwCustomer" EntityType="Self.vwCustomer" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwCustomer].[Name] AS [Name], 
+    [vwCustomer].[CustomerId] AS [CustomerId], 
+    [vwCustomer].[LastName] AS [LastName], 
+    [vwCustomer].[Gender] AS [Gender], 
+    [vwCustomer].[BirthDate] AS [BirthDate], 
+    [vwCustomer].[CreationDate] AS [CreationDate], 
+    [vwCustomer].[ChangeDate] AS [ChangeDate], 
+    [vwCustomer].[ChangedBy] AS [ChangedBy]
+    FROM [dbo].[vwCustomer] AS [vwCustomer]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwCustomerRequest" EntityType="Self.vwCustomerRequest" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwCustomerRequest].[RequestId] AS [RequestId], 
+    [vwCustomerRequest].[CustomerId] AS [CustomerId], 
+    [vwCustomerRequest].[RequestDate] AS [RequestDate], 
+    [vwCustomerRequest].[ChildrenNo] AS [ChildrenNo], 
+    [vwCustomerRequest].[DependentsNo] AS [DependentsNo], 
+    [vwCustomerRequest].[MaritalStatusTypeId] AS [MaritalStatusTypeId], 
+    [vwCustomerRequest].[MaritalStatusTypeTitle] AS [MaritalStatusTypeTitle]
+    FROM [dbo].[vwCustomerRequest] AS [vwCustomerRequest]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwEducation" EntityType="Self.vwEducation" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwEducation].[EducationId] AS [EducationId], 
+    [vwEducation].[RequestId] AS [RequestId], 
+    [vwEducation].[FieldOfStudy] AS [FieldOfStudy], 
+    [vwEducation].[University] AS [University], 
+    [vwEducation].[DegreeTypeId] AS [DegreeTypeId], 
+    [vwEducation].[DegreeTypeTitle] AS [DegreeTypeTitle]
+    FROM [dbo].[vwEducation] AS [vwEducation]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwIranianScoring" EntityType="Self.vwIranianScoring" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwIranianScoring].[IranianScoringId] AS [IranianScoringId], 
+    [vwIranianScoring].[RequestId] AS [RequestId], 
+    [vwIranianScoring].[CreditScore] AS [CreditScore], 
+    [vwIranianScoring].[CreditRate] AS [CreditRate], 
+    [vwIranianScoring].[ScoreCreditDate] AS [ScoreCreditDate], 
+    [vwIranianScoring].[Expr1] AS [Expr1]
+    FROM [dbo].[vwIranianScoring] AS [vwIranianScoring]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwJob" EntityType="Self.vwJob" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwJob].[JobId] AS [JobId], 
+    [vwJob].[RequestId] AS [RequestId], 
+    [vwJob].[Income] AS [Income], 
+    [vwJob].[Description] AS [Description], 
+    [vwJob].[JobTitleId] AS [JobTitleId], 
+    [vwJob].[JobTitleContent] AS [JobTitleContent]
+    FROM [dbo].[vwJob] AS [vwJob]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwLoanRecord" EntityType="Self.vwLoanRecord" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwLoanRecord].[LoanRecordId] AS [LoanRecordId], 
+    [vwLoanRecord].[RequestId] AS [RequestId], 
+    [vwLoanRecord].[LoanDate] AS [LoanDate], 
+    [vwLoanRecord].[LoanAmount] AS [LoanAmount], 
+    [vwLoanRecord].[MonthlyInstallment] AS [MonthlyInstallment], 
+    [vwLoanRecord].[MonthlyInstallmentPeriod] AS [MonthlyInstallmentPeriod], 
+    [vwLoanRecord].[InstallmentNo] AS [InstallmentNo], 
+    [vwLoanRecord].[DelayedInstallmentNo] AS [DelayedInstallmentNo], 
+    [vwLoanRecord].[FutureInstallmentNo] AS [FutureInstallmentNo], 
+    [vwLoanRecord].[LoanTypeId] AS [LoanTypeId], 
+    [vwLoanRecord].[LoanTypeTitle] AS [LoanTypeTitle]
+    FROM [dbo].[vwLoanRecord] AS [vwLoanRecord]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwOtherIncome" EntityType="Self.vwOtherIncome" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwOtherIncome].[OtherIncomeId] AS [OtherIncomeId], 
+    [vwOtherIncome].[RequestId] AS [RequestId], 
+    [vwOtherIncome].[IncomeSource] AS [IncomeSource], 
+    [vwOtherIncome].[Income] AS [Income], 
+    [vwOtherIncome].[Description] AS [Description]
+    FROM [dbo].[vwOtherIncome] AS [vwOtherIncome]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vwRequestedLoanInfo" EntityType="Self.vwRequestedLoanInfo" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vwRequestedLoanInfo].[RequestedLoanInfoId] AS [RequestedLoanInfoId], 
+    [vwRequestedLoanInfo].[RequestId] AS [RequestId], 
+    [vwRequestedLoanInfo].[RequestedLoanAmount] AS [RequestedLoanAmount], 
+    [vwRequestedLoanInfo].[MaxMonthlyNewRepayCapacity] AS [MaxMonthlyNewRepayCapacity], 
+    [vwRequestedLoanInfo].[InstallmentNo] AS [InstallmentNo]
+    FROM [dbo].[vwRequestedLoanInfo] AS [vwRequestedLoanInfo]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_Contact_CustomerRequest" Association="Self.FK_Contact_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequest" />
+            <End Role="Contact" EntitySet="Contact" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contact_OwnershipType" Association="Self.FK_Contact_OwnershipType">
+            <End Role="OwnershipType" EntitySet="OwnershipType" />
+            <End Role="Contact" EntitySet="Contact" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerRequest_Customer" Association="Self.FK_CustomerRequest_Customer">
+            <End Role="Customer" EntitySet="Customer" />
+            <End Role="CustomerRequest" EntitySet="CustomerRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerRequest_MaritalStatusType" Association="Self.FK_CustomerRequest_MaritalStatusType">
+            <End Role="MaritalStatusType" EntitySet="MaritalStatusType" />
+            <End Role="CustomerRequest" EntitySet="CustomerRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Education_CustomerRequest" Association="Self.FK_Education_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequest" />
+            <End Role="Education" EntitySet="Education" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Education_DegreeType" Association="Self.FK_Education_DegreeType">
+            <End Role="DegreeType" EntitySet="DegreeType" />
+            <End Role="Education" EntitySet="Education" />
+          </AssociationSet>
+          <AssociationSet Name="FK_IranianScoring_CustomerRequest" Association="Self.FK_IranianScoring_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequest" />
+            <End Role="IranianScoring" EntitySet="IranianScoring" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Job_CustomerRequest" Association="Self.FK_Job_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequest" />
+            <End Role="Job" EntitySet="Job" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Job_JobTitle" Association="Self.FK_Job_JobTitle">
+            <End Role="JobTitle" EntitySet="JobTitle" />
+            <End Role="Job" EntitySet="Job" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LoanRecord_CustomerRequest" Association="Self.FK_LoanRecord_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequest" />
+            <End Role="LoanRecord" EntitySet="LoanRecord" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LoanRecord_LoanType" Association="Self.FK_LoanRecord_LoanType">
+            <End Role="LoanType" EntitySet="LoanType" />
+            <End Role="LoanRecord" EntitySet="LoanRecord" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OtherIncome_CustomerRequest" Association="Self.FK_OtherIncome_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequest" />
+            <End Role="OtherIncome" EntitySet="OtherIncome" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RequestedLoanInfo_CustomerRequest" Association="Self.FK_RequestedLoanInfo_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequest" />
+            <End Role="RequestedLoanInfo" EntitySet="RequestedLoanInfo" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BCR_LoanScoringModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="BCR_LoanScoringEnt" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="BorhanRankingLimits" EntityType="BCR_LoanScoringModel.BorhanRankingLimit" />
+          <EntitySet Name="Contacts" EntityType="BCR_LoanScoringModel.Contact" />
+          <EntitySet Name="Customers" EntityType="BCR_LoanScoringModel.Customer" />
+          <EntitySet Name="CustomerRequests" EntityType="BCR_LoanScoringModel.CustomerRequest" />
+          <EntitySet Name="DegreeTypes" EntityType="BCR_LoanScoringModel.DegreeType" />
+          <EntitySet Name="Educations" EntityType="BCR_LoanScoringModel.Education" />
+          <EntitySet Name="IranianRankingLimits" EntityType="BCR_LoanScoringModel.IranianRankingLimit" />
+          <EntitySet Name="IranianScorings" EntityType="BCR_LoanScoringModel.IranianScoring" />
+          <EntitySet Name="Jobs" EntityType="BCR_LoanScoringModel.Job" />
+          <EntitySet Name="JobTitles" EntityType="BCR_LoanScoringModel.JobTitle" />
+          <EntitySet Name="LoanRecords" EntityType="BCR_LoanScoringModel.LoanRecord" />
+          <EntitySet Name="LoanTypes" EntityType="BCR_LoanScoringModel.LoanType" />
+          <EntitySet Name="MaritalStatusTypes" EntityType="BCR_LoanScoringModel.MaritalStatusType" />
+          <EntitySet Name="OtherIncomes" EntityType="BCR_LoanScoringModel.OtherIncome" />
+          <EntitySet Name="OwnershipTypes" EntityType="BCR_LoanScoringModel.OwnershipType" />
+          <EntitySet Name="PersonalExpenses" EntityType="BCR_LoanScoringModel.PersonalExpense" />
+          <EntitySet Name="RankingAdjustmentBasis" EntityType="BCR_LoanScoringModel.RankingAdjustmentBasi" />
+          <EntitySet Name="RequestedLoanInfoes" EntityType="BCR_LoanScoringModel.RequestedLoanInfo" />
+          <EntitySet Name="sysdiagrams" EntityType="BCR_LoanScoringModel.sysdiagram" />
+          <EntitySet Name="vwContacts" EntityType="BCR_LoanScoringModel.vwContact" />
+          <EntitySet Name="vwCustomers" EntityType="BCR_LoanScoringModel.vwCustomer" />
+          <EntitySet Name="vwCustomerRequests" EntityType="BCR_LoanScoringModel.vwCustomerRequest" />
+          <EntitySet Name="vwEducations" EntityType="BCR_LoanScoringModel.vwEducation" />
+          <EntitySet Name="vwIranianScorings" EntityType="BCR_LoanScoringModel.vwIranianScoring" />
+          <EntitySet Name="vwJobs" EntityType="BCR_LoanScoringModel.vwJob" />
+          <EntitySet Name="vwLoanRecords" EntityType="BCR_LoanScoringModel.vwLoanRecord" />
+          <EntitySet Name="vwOtherIncomes" EntityType="BCR_LoanScoringModel.vwOtherIncome" />
+          <EntitySet Name="vwRequestedLoanInfoes" EntityType="BCR_LoanScoringModel.vwRequestedLoanInfo" />
+          <AssociationSet Name="FK_Contact_CustomerRequest" Association="BCR_LoanScoringModel.FK_Contact_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequests" />
+            <End Role="Contact" EntitySet="Contacts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Contact_OwnershipType" Association="BCR_LoanScoringModel.FK_Contact_OwnershipType">
+            <End Role="OwnershipType" EntitySet="OwnershipTypes" />
+            <End Role="Contact" EntitySet="Contacts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerRequest_Customer" Association="BCR_LoanScoringModel.FK_CustomerRequest_Customer">
+            <End Role="Customer" EntitySet="Customers" />
+            <End Role="CustomerRequest" EntitySet="CustomerRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerRequest_MaritalStatusType" Association="BCR_LoanScoringModel.FK_CustomerRequest_MaritalStatusType">
+            <End Role="MaritalStatusType" EntitySet="MaritalStatusTypes" />
+            <End Role="CustomerRequest" EntitySet="CustomerRequests" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Education_CustomerRequest" Association="BCR_LoanScoringModel.FK_Education_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequests" />
+            <End Role="Education" EntitySet="Educations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_IranianScoring_CustomerRequest" Association="BCR_LoanScoringModel.FK_IranianScoring_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequests" />
+            <End Role="IranianScoring" EntitySet="IranianScorings" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Job_CustomerRequest" Association="BCR_LoanScoringModel.FK_Job_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequests" />
+            <End Role="Job" EntitySet="Jobs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LoanRecord_CustomerRequest" Association="BCR_LoanScoringModel.FK_LoanRecord_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequests" />
+            <End Role="LoanRecord" EntitySet="LoanRecords" />
+          </AssociationSet>
+          <AssociationSet Name="FK_OtherIncome_CustomerRequest" Association="BCR_LoanScoringModel.FK_OtherIncome_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequests" />
+            <End Role="OtherIncome" EntitySet="OtherIncomes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_RequestedLoanInfo_CustomerRequest" Association="BCR_LoanScoringModel.FK_RequestedLoanInfo_CustomerRequest">
+            <End Role="CustomerRequest" EntitySet="CustomerRequests" />
+            <End Role="RequestedLoanInfo" EntitySet="RequestedLoanInfoes" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Education_DegreeType" Association="BCR_LoanScoringModel.FK_Education_DegreeType">
+            <End Role="DegreeType" EntitySet="DegreeTypes" />
+            <End Role="Education" EntitySet="Educations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Job_JobTitle" Association="BCR_LoanScoringModel.FK_Job_JobTitle">
+            <End Role="JobTitle" EntitySet="JobTitles" />
+            <End Role="Job" EntitySet="Jobs" />
+          </AssociationSet>
+          <AssociationSet Name="FK_LoanRecord_LoanType" Association="BCR_LoanScoringModel.FK_LoanRecord_LoanType">
+            <End Role="LoanType" EntitySet="LoanTypes" />
+            <End Role="LoanRecord" EntitySet="LoanRecords" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="BorhanRankingLimit">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LowerBound" Type="Double" />
+          <Property Name="UpperBound" Type="Double" />
+          <Property Name="Score" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Contact">
+          <Key>
+            <PropertyRef Name="ContactId" />
+          </Key>
+          <Property Name="ContactId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="Province" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Village" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PostCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OwnershipTypeId" Type="Int32" />
+          <NavigationProperty Name="CustomerRequest" Relationship="BCR_LoanScoringModel.FK_Contact_CustomerRequest" FromRole="Contact" ToRole="CustomerRequest" />
+          <NavigationProperty Name="OwnershipType" Relationship="BCR_LoanScoringModel.FK_Contact_OwnershipType" FromRole="Contact" ToRole="OwnershipType" />
+        </EntityType>
+        <EntityType Name="Customer">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+          </Key>
+          <Property Name="CustomerId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Gender" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BirthDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CreationDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ChangeDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ChangedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerRequests" Relationship="BCR_LoanScoringModel.FK_CustomerRequest_Customer" FromRole="Customer" ToRole="CustomerRequest" />
+        </EntityType>
+        <EntityType Name="CustomerRequest">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CustomerId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RequestDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="MaritalStatusTypeId" Type="Int32" />
+          <Property Name="ChildrenNo" Type="Int32" />
+          <Property Name="DependentsNo" Type="Int32" />
+          <NavigationProperty Name="Contacts" Relationship="BCR_LoanScoringModel.FK_Contact_CustomerRequest" FromRole="CustomerRequest" ToRole="Contact" />
+          <NavigationProperty Name="Customer" Relationship="BCR_LoanScoringModel.FK_CustomerRequest_Customer" FromRole="CustomerRequest" ToRole="Customer" />
+          <NavigationProperty Name="MaritalStatusType" Relationship="BCR_LoanScoringModel.FK_CustomerRequest_MaritalStatusType" FromRole="CustomerRequest" ToRole="MaritalStatusType" />
+          <NavigationProperty Name="Educations" Relationship="BCR_LoanScoringModel.FK_Education_CustomerRequest" FromRole="CustomerRequest" ToRole="Education" />
+          <NavigationProperty Name="IranianScorings" Relationship="BCR_LoanScoringModel.FK_IranianScoring_CustomerRequest" FromRole="CustomerRequest" ToRole="IranianScoring" />
+          <NavigationProperty Name="Jobs" Relationship="BCR_LoanScoringModel.FK_Job_CustomerRequest" FromRole="CustomerRequest" ToRole="Job" />
+          <NavigationProperty Name="LoanRecords" Relationship="BCR_LoanScoringModel.FK_LoanRecord_CustomerRequest" FromRole="CustomerRequest" ToRole="LoanRecord" />
+          <NavigationProperty Name="OtherIncomes" Relationship="BCR_LoanScoringModel.FK_OtherIncome_CustomerRequest" FromRole="CustomerRequest" ToRole="OtherIncome" />
+          <NavigationProperty Name="RequestedLoanInfoes" Relationship="BCR_LoanScoringModel.FK_RequestedLoanInfo_CustomerRequest" FromRole="CustomerRequest" ToRole="RequestedLoanInfo" />
+        </EntityType>
+        <EntityType Name="DegreeType">
+          <Key>
+            <PropertyRef Name="DegreeTypeId" />
+          </Key>
+          <Property Name="DegreeTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="DegreeTypeTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Educations" Relationship="BCR_LoanScoringModel.FK_Education_DegreeType" FromRole="DegreeType" ToRole="Education" />
+        </EntityType>
+        <EntityType Name="Education">
+          <Key>
+            <PropertyRef Name="EducationId" />
+          </Key>
+          <Property Name="EducationId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="DegreeTypeId" Type="Int32" />
+          <Property Name="FieldOfStudy" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="University" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerRequest" Relationship="BCR_LoanScoringModel.FK_Education_CustomerRequest" FromRole="Education" ToRole="CustomerRequest" />
+          <NavigationProperty Name="DegreeType" Relationship="BCR_LoanScoringModel.FK_Education_DegreeType" FromRole="Education" ToRole="DegreeType" />
+        </EntityType>
+        <EntityType Name="IranianRankingLimit">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LowerBound" Type="Int32" />
+          <Property Name="Score" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="IranianScoring">
+          <Key>
+            <PropertyRef Name="IranianScoringId" />
+          </Key>
+          <Property Name="IranianScoringId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="CreditScore" Type="Int32" />
+          <Property Name="CreditRate" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ScoreCreditDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="AdjustIncome" Type="Int32" />
+          <NavigationProperty Name="CustomerRequest" Relationship="BCR_LoanScoringModel.FK_IranianScoring_CustomerRequest" FromRole="IranianScoring" ToRole="CustomerRequest" />
+        </EntityType>
+        <EntityType Name="Job">
+          <Key>
+            <PropertyRef Name="JobId" />
+          </Key>
+          <Property Name="JobId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="JobTitleId" Type="Int32" />
+          <Property Name="Income" Type="Int64" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerRequest" Relationship="BCR_LoanScoringModel.FK_Job_CustomerRequest" FromRole="Job" ToRole="CustomerRequest" />
+          <NavigationProperty Name="JobTitle" Relationship="BCR_LoanScoringModel.FK_Job_JobTitle" FromRole="Job" ToRole="JobTitle" />
+        </EntityType>
+        <EntityType Name="JobTitle">
+          <Key>
+            <PropertyRef Name="JobTitleId" />
+          </Key>
+          <Property Name="JobTitleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="JobTitleContent" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Jobs" Relationship="BCR_LoanScoringModel.FK_Job_JobTitle" FromRole="JobTitle" ToRole="Job" />
+        </EntityType>
+        <EntityType Name="LoanRecord">
+          <Key>
+            <PropertyRef Name="LoanRecordId" />
+          </Key>
+          <Property Name="LoanRecordId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="LoanTypeId" Type="Int32" />
+          <Property Name="LoanDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="LoanAmount" Type="Int64" />
+          <Property Name="MonthlyInstallment" Type="Int32" />
+          <Property Name="MonthlyInstallmentPeriod" Type="Int32" />
+          <Property Name="InstallmentNo" Type="Int32" />
+          <Property Name="DelayedInstallmentNo" Type="Int32" />
+          <Property Name="FutureInstallmentNo" Type="Int32" />
+          <NavigationProperty Name="CustomerRequest" Relationship="BCR_LoanScoringModel.FK_LoanRecord_CustomerRequest" FromRole="LoanRecord" ToRole="CustomerRequest" />
+          <NavigationProperty Name="LoanType" Relationship="BCR_LoanScoringModel.FK_LoanRecord_LoanType" FromRole="LoanRecord" ToRole="LoanType" />
+        </EntityType>
+        <EntityType Name="LoanType">
+          <Key>
+            <PropertyRef Name="LoanTypeId" />
+          </Key>
+          <Property Name="LoanTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LoanTypeTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="LoanRecords" Relationship="BCR_LoanScoringModel.FK_LoanRecord_LoanType" FromRole="LoanType" ToRole="LoanRecord" />
+        </EntityType>
+        <EntityType Name="MaritalStatusType">
+          <Key>
+            <PropertyRef Name="MaritalStatusTypeId" />
+          </Key>
+          <Property Name="MaritalStatusTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MaritalStatusTypeTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerRequests" Relationship="BCR_LoanScoringModel.FK_CustomerRequest_MaritalStatusType" FromRole="MaritalStatusType" ToRole="CustomerRequest" />
+        </EntityType>
+        <EntityType Name="OtherIncome">
+          <Key>
+            <PropertyRef Name="OtherIncomeId" />
+          </Key>
+          <Property Name="OtherIncomeId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="IncomeSource" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Income" Type="Int64" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="CustomerRequest" Relationship="BCR_LoanScoringModel.FK_OtherIncome_CustomerRequest" FromRole="OtherIncome" ToRole="CustomerRequest" />
+        </EntityType>
+        <EntityType Name="OwnershipType">
+          <Key>
+            <PropertyRef Name="OwnershipTypeId" />
+          </Key>
+          <Property Name="OwnershipTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OwnershipTypeTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Contacts" Relationship="BCR_LoanScoringModel.FK_Contact_OwnershipType" FromRole="OwnershipType" ToRole="Contact" />
+        </EntityType>
+        <EntityType Name="PersonalExpense">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PersonalExpenseTitle" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="ExceptHousing1" Type="Double" />
+          <Property Name="ExceptHousing3" Type="Double" />
+          <Property Name="ExceptHousing5" Type="Double" />
+          <Property Name="WithHousing1" Type="Double" />
+          <Property Name="WithHousing3" Type="Double" />
+          <Property Name="WithHousing5" Type="Double" />
+        </EntityType>
+        <EntityType Name="RankingAdjustmentBasi">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Row" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Column" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Content" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="RequestedLoanInfo">
+          <Key>
+            <PropertyRef Name="RequestedLoanInfoId" />
+          </Key>
+          <Property Name="RequestedLoanInfoId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="RequestedLoanAmount" Type="Int64" />
+          <Property Name="MaxMonthlyNewRepayCapacity" Type="Int64" />
+          <Property Name="InstallmentNo" Type="Int32" />
+          <NavigationProperty Name="CustomerRequest" Relationship="BCR_LoanScoringModel.FK_RequestedLoanInfo_CustomerRequest" FromRole="RequestedLoanInfo" ToRole="CustomerRequest" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="vwContact">
+          <Key>
+            <PropertyRef Name="ContactId" />
+          </Key>
+          <Property Name="ContactId" Type="Int64" Nullable="false" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="Province" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Village" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PostCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OwnershipTypeTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OwnershipTypeId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="vwCustomer">
+          <Key>
+            <PropertyRef Name="CustomerId" />
+          </Key>
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerId" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Gender" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BirthDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CreationDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ChangeDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ChangedBy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwCustomerRequest">
+          <Key>
+            <PropertyRef Name="RequestId" />
+          </Key>
+          <Property Name="RequestId" Type="Int64" Nullable="false" />
+          <Property Name="CustomerId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RequestDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="ChildrenNo" Type="Int32" />
+          <Property Name="DependentsNo" Type="Int32" />
+          <Property Name="MaritalStatusTypeId" Type="Int32" />
+          <Property Name="MaritalStatusTypeTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwEducation">
+          <Key>
+            <PropertyRef Name="EducationId" />
+          </Key>
+          <Property Name="EducationId" Type="Int64" Nullable="false" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="FieldOfStudy" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="University" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="DegreeTypeId" Type="Int32" />
+          <Property Name="DegreeTypeTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwIranianScoring">
+          <Key>
+            <PropertyRef Name="IranianScoringId" />
+          </Key>
+          <Property Name="IranianScoringId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="CreditScore" Type="Int32" />
+          <Property Name="CreditRate" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ScoreCreditDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Expr1" Type="Int32" />
+        </EntityType>
+        <EntityType Name="vwJob">
+          <Key>
+            <PropertyRef Name="JobId" />
+          </Key>
+          <Property Name="JobId" Type="Int64" Nullable="false" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="Income" Type="Int64" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="JobTitleId" Type="Int32" />
+          <Property Name="JobTitleContent" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwLoanRecord">
+          <Key>
+            <PropertyRef Name="LoanRecordId" />
+          </Key>
+          <Property Name="LoanRecordId" Type="Int64" Nullable="false" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="LoanDate" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="LoanAmount" Type="Int64" />
+          <Property Name="MonthlyInstallment" Type="Int32" />
+          <Property Name="MonthlyInstallmentPeriod" Type="Int32" />
+          <Property Name="InstallmentNo" Type="Int32" />
+          <Property Name="DelayedInstallmentNo" Type="Int32" />
+          <Property Name="FutureInstallmentNo" Type="Int32" />
+          <Property Name="LoanTypeId" Type="Int32" />
+          <Property Name="LoanTypeTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwOtherIncome">
+          <Key>
+            <PropertyRef Name="OtherIncomeId" />
+          </Key>
+          <Property Name="OtherIncomeId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="IncomeSource" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Income" Type="Int64" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="vwRequestedLoanInfo">
+          <Key>
+            <PropertyRef Name="RequestedLoanInfoId" />
+          </Key>
+          <Property Name="RequestedLoanInfoId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RequestId" Type="Int64" />
+          <Property Name="RequestedLoanAmount" Type="Int64" />
+          <Property Name="MaxMonthlyNewRepayCapacity" Type="Int64" />
+          <Property Name="InstallmentNo" Type="Int32" />
+        </EntityType>
+        <Association Name="FK_Contact_CustomerRequest">
+          <End Type="BCR_LoanScoringModel.CustomerRequest" Role="CustomerRequest" Multiplicity="0..1" />
+          <End Type="BCR_LoanScoringModel.Contact" Role="Contact" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="Contact">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Contact_OwnershipType">
+          <End Type="BCR_LoanScoringModel.OwnershipType" Role="OwnershipType" Multiplicity="0..1" />
+          <End Type="BCR_LoanScoringModel.Contact" Role="Contact" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="OwnershipType">
+              <PropertyRef Name="OwnershipTypeId" />
+            </Principal>
+            <Dependent Role="Contact">
+              <PropertyRef Name="OwnershipTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerRequest_Customer">
+          <End Type="BCR_LoanScoringModel.Customer" Role="Customer" Multiplicity="0..1" />
+          <End Type="BCR_LoanScoringModel.CustomerRequest" Role="CustomerRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Customer">
+              <PropertyRef Name="CustomerId" />
+            </Principal>
+            <Dependent Role="CustomerRequest">
+              <PropertyRef Name="CustomerId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_CustomerRequest_MaritalStatusType">
+          <End Type="BCR_LoanScoringModel.MaritalStatusType" Role="MaritalStatusType" Multiplicity="0..1" />
+          <End Type="BCR_LoanScoringModel.CustomerRequest" Role="CustomerRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="MaritalStatusType">
+              <PropertyRef Name="MaritalStatusTypeId" />
+            </Principal>
+            <Dependent Role="CustomerRequest">
+              <PropertyRef Name="MaritalStatusTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Education_CustomerRequest">
+          <End Type="BCR_LoanScoringModel.CustomerRequest" Role="CustomerRequest" Multiplicity="0..1" />
+          <End Type="BCR_LoanScoringModel.Education" Role="Education" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="Education">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_IranianScoring_CustomerRequest">
+          <End Type="BCR_LoanScoringModel.CustomerRequest" Role="CustomerRequest" Multiplicity="0..1" />
+          <End Type="BCR_LoanScoringModel.IranianScoring" Role="IranianScoring" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="IranianScoring">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Job_CustomerRequest">
+          <End Type="BCR_LoanScoringModel.CustomerRequest" Role="CustomerRequest" Multiplicity="0..1" />
+          <End Type="BCR_LoanScoringModel.Job" Role="Job" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="Job">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LoanRecord_CustomerRequest">
+          <End Type="BCR_LoanScoringModel.CustomerRequest" Role="CustomerRequest" Multiplicity="0..1" />
+          <End Type="BCR_LoanScoringModel.LoanRecord" Role="LoanRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="LoanRecord">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_OtherIncome_CustomerRequest">
+          <End Type="BCR_LoanScoringModel.CustomerRequest" Role="CustomerRequest" Multiplicity="0..1" />
+          <End Type="BCR_LoanScoringModel.OtherIncome" Role="OtherIncome" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="OtherIncome">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_RequestedLoanInfo_CustomerRequest">
+          <End Type="BCR_LoanScoringModel.CustomerRequest" Role="CustomerRequest" Multiplicity="0..1" />
+          <End Type="BCR_LoanScoringModel.RequestedLoanInfo" Role="RequestedLoanInfo" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CustomerRequest">
+              <PropertyRef Name="RequestId" />
+            </Principal>
+            <Dependent Role="RequestedLoanInfo">
+              <PropertyRef Name="RequestId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Education_DegreeType">
+          <End Type="BCR_LoanScoringModel.DegreeType" Role="DegreeType" Multiplicity="0..1" />
+          <End Type="BCR_LoanScoringModel.Education" Role="Education" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DegreeType">
+              <PropertyRef Name="DegreeTypeId" />
+            </Principal>
+            <Dependent Role="Education">
+              <PropertyRef Name="DegreeTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Job_JobTitle">
+          <End Type="BCR_LoanScoringModel.JobTitle" Role="JobTitle" Multiplicity="0..1" />
+          <End Type="BCR_LoanScoringModel.Job" Role="Job" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="JobTitle">
+              <PropertyRef Name="JobTitleId" />
+            </Principal>
+            <Dependent Role="Job">
+              <PropertyRef Name="JobTitleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_LoanRecord_LoanType">
+          <End Type="BCR_LoanScoringModel.LoanType" Role="LoanType" Multiplicity="0..1" />
+          <End Type="BCR_LoanScoringModel.LoanRecord" Role="LoanRecord" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LoanType">
+              <PropertyRef Name="LoanTypeId" />
+            </Principal>
+            <Dependent Role="LoanRecord">
+              <PropertyRef Name="LoanTypeId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BCR_LoanScoringModelStoreContainer" CdmEntityContainer="BCR_LoanScoringEnt">
+          <EntitySetMapping Name="BorhanRankingLimits">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.BorhanRankingLimit">
+              <MappingFragment StoreEntitySet="BorhanRankingLimit">
+                <ScalarProperty Name="Score" ColumnName="Score" />
+                <ScalarProperty Name="UpperBound" ColumnName="UpperBound" />
+                <ScalarProperty Name="LowerBound" ColumnName="LowerBound" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Contacts">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.Contact">
+              <MappingFragment StoreEntitySet="Contact">
+                <ScalarProperty Name="OwnershipTypeId" ColumnName="OwnershipTypeId" />
+                <ScalarProperty Name="PostCode" ColumnName="PostCode" />
+                <ScalarProperty Name="Village" ColumnName="Village" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Province" ColumnName="Province" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="ContactId" ColumnName="ContactId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Customers">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.Customer">
+              <MappingFragment StoreEntitySet="Customer">
+                <ScalarProperty Name="ChangedBy" ColumnName="ChangedBy" />
+                <ScalarProperty Name="ChangeDate" ColumnName="ChangeDate" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerRequests">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.CustomerRequest">
+              <MappingFragment StoreEntitySet="CustomerRequest">
+                <ScalarProperty Name="DependentsNo" ColumnName="DependentsNo" />
+                <ScalarProperty Name="ChildrenNo" ColumnName="ChildrenNo" />
+                <ScalarProperty Name="MaritalStatusTypeId" ColumnName="MaritalStatusTypeId" />
+                <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DegreeTypes">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.DegreeType">
+              <MappingFragment StoreEntitySet="DegreeType">
+                <ScalarProperty Name="DegreeTypeTitle" ColumnName="DegreeTypeTitle" />
+                <ScalarProperty Name="DegreeTypeId" ColumnName="DegreeTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Educations">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.Education">
+              <MappingFragment StoreEntitySet="Education">
+                <ScalarProperty Name="University" ColumnName="University" />
+                <ScalarProperty Name="FieldOfStudy" ColumnName="FieldOfStudy" />
+                <ScalarProperty Name="DegreeTypeId" ColumnName="DegreeTypeId" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="EducationId" ColumnName="EducationId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IranianRankingLimits">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.IranianRankingLimit">
+              <MappingFragment StoreEntitySet="IranianRankingLimit">
+                <ScalarProperty Name="Score" ColumnName="Score" />
+                <ScalarProperty Name="LowerBound" ColumnName="LowerBound" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="IranianScorings">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.IranianScoring">
+              <MappingFragment StoreEntitySet="IranianScoring">
+                <ScalarProperty Name="AdjustIncome" ColumnName="AdjustIncome" />
+                <ScalarProperty Name="ScoreCreditDate" ColumnName="ScoreCreditDate" />
+                <ScalarProperty Name="CreditRate" ColumnName="CreditRate" />
+                <ScalarProperty Name="CreditScore" ColumnName="CreditScore" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="IranianScoringId" ColumnName="IranianScoringId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Jobs">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.Job">
+              <MappingFragment StoreEntitySet="Job">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Income" ColumnName="Income" />
+                <ScalarProperty Name="JobTitleId" ColumnName="JobTitleId" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="JobId" ColumnName="JobId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="JobTitles">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.JobTitle">
+              <MappingFragment StoreEntitySet="JobTitle">
+                <ScalarProperty Name="JobTitleContent" ColumnName="JobTitleContent" />
+                <ScalarProperty Name="JobTitleId" ColumnName="JobTitleId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LoanRecords">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.LoanRecord">
+              <MappingFragment StoreEntitySet="LoanRecord">
+                <ScalarProperty Name="FutureInstallmentNo" ColumnName="FutureInstallmentNo" />
+                <ScalarProperty Name="DelayedInstallmentNo" ColumnName="DelayedInstallmentNo" />
+                <ScalarProperty Name="InstallmentNo" ColumnName="InstallmentNo" />
+                <ScalarProperty Name="MonthlyInstallmentPeriod" ColumnName="MonthlyInstallmentPeriod" />
+                <ScalarProperty Name="MonthlyInstallment" ColumnName="MonthlyInstallment" />
+                <ScalarProperty Name="LoanAmount" ColumnName="LoanAmount" />
+                <ScalarProperty Name="LoanDate" ColumnName="LoanDate" />
+                <ScalarProperty Name="LoanTypeId" ColumnName="LoanTypeId" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="LoanRecordId" ColumnName="LoanRecordId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LoanTypes">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.LoanType">
+              <MappingFragment StoreEntitySet="LoanType">
+                <ScalarProperty Name="LoanTypeTitle" ColumnName="LoanTypeTitle" />
+                <ScalarProperty Name="LoanTypeId" ColumnName="LoanTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MaritalStatusTypes">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.MaritalStatusType">
+              <MappingFragment StoreEntitySet="MaritalStatusType">
+                <ScalarProperty Name="MaritalStatusTypeTitle" ColumnName="MaritalStatusTypeTitle" />
+                <ScalarProperty Name="MaritalStatusTypeId" ColumnName="MaritalStatusTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OtherIncomes">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.OtherIncome">
+              <MappingFragment StoreEntitySet="OtherIncome">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Income" ColumnName="Income" />
+                <ScalarProperty Name="IncomeSource" ColumnName="IncomeSource" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="OtherIncomeId" ColumnName="OtherIncomeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OwnershipTypes">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.OwnershipType">
+              <MappingFragment StoreEntitySet="OwnershipType">
+                <ScalarProperty Name="OwnershipTypeTitle" ColumnName="OwnershipTypeTitle" />
+                <ScalarProperty Name="OwnershipTypeId" ColumnName="OwnershipTypeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PersonalExpenses">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.PersonalExpense">
+              <MappingFragment StoreEntitySet="PersonalExpense">
+                <ScalarProperty Name="WithHousing5" ColumnName="WithHousing5" />
+                <ScalarProperty Name="WithHousing3" ColumnName="WithHousing3" />
+                <ScalarProperty Name="WithHousing1" ColumnName="WithHousing1" />
+                <ScalarProperty Name="ExceptHousing5" ColumnName="ExceptHousing5" />
+                <ScalarProperty Name="ExceptHousing3" ColumnName="ExceptHousing3" />
+                <ScalarProperty Name="ExceptHousing1" ColumnName="ExceptHousing1" />
+                <ScalarProperty Name="PersonalExpenseTitle" ColumnName="PersonalExpenseTitle" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RankingAdjustmentBasis">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.RankingAdjustmentBasi">
+              <MappingFragment StoreEntitySet="RankingAdjustmentBasis">
+                <ScalarProperty Name="Content" ColumnName="Content" />
+                <ScalarProperty Name="Column" ColumnName="Column" />
+                <ScalarProperty Name="Row" ColumnName="Row" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RequestedLoanInfoes">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.RequestedLoanInfo">
+              <MappingFragment StoreEntitySet="RequestedLoanInfo">
+                <ScalarProperty Name="InstallmentNo" ColumnName="InstallmentNo" />
+                <ScalarProperty Name="MaxMonthlyNewRepayCapacity" ColumnName="MaxMonthlyNewRepayCapacity" />
+                <ScalarProperty Name="RequestedLoanAmount" ColumnName="RequestedLoanAmount" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="RequestedLoanInfoId" ColumnName="RequestedLoanInfoId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="definition" ColumnName="definition" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwContacts">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.vwContact">
+              <MappingFragment StoreEntitySet="vwContact">
+                <ScalarProperty Name="OwnershipTypeId" ColumnName="OwnershipTypeId" />
+                <ScalarProperty Name="OwnershipTypeTitle" ColumnName="OwnershipTypeTitle" />
+                <ScalarProperty Name="PostCode" ColumnName="PostCode" />
+                <ScalarProperty Name="Village" ColumnName="Village" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Province" ColumnName="Province" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="ContactId" ColumnName="ContactId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomers">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.vwCustomer">
+              <MappingFragment StoreEntitySet="vwCustomer">
+                <ScalarProperty Name="ChangedBy" ColumnName="ChangedBy" />
+                <ScalarProperty Name="ChangeDate" ColumnName="ChangeDate" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="BirthDate" ColumnName="BirthDate" />
+                <ScalarProperty Name="Gender" ColumnName="Gender" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwCustomerRequests">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.vwCustomerRequest">
+              <MappingFragment StoreEntitySet="vwCustomerRequest">
+                <ScalarProperty Name="MaritalStatusTypeTitle" ColumnName="MaritalStatusTypeTitle" />
+                <ScalarProperty Name="MaritalStatusTypeId" ColumnName="MaritalStatusTypeId" />
+                <ScalarProperty Name="DependentsNo" ColumnName="DependentsNo" />
+                <ScalarProperty Name="ChildrenNo" ColumnName="ChildrenNo" />
+                <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
+                <ScalarProperty Name="CustomerId" ColumnName="CustomerId" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwEducations">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.vwEducation">
+              <MappingFragment StoreEntitySet="vwEducation">
+                <ScalarProperty Name="DegreeTypeTitle" ColumnName="DegreeTypeTitle" />
+                <ScalarProperty Name="DegreeTypeId" ColumnName="DegreeTypeId" />
+                <ScalarProperty Name="University" ColumnName="University" />
+                <ScalarProperty Name="FieldOfStudy" ColumnName="FieldOfStudy" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="EducationId" ColumnName="EducationId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwIranianScorings">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.vwIranianScoring">
+              <MappingFragment StoreEntitySet="vwIranianScoring">
+                <ScalarProperty Name="Expr1" ColumnName="Expr1" />
+                <ScalarProperty Name="ScoreCreditDate" ColumnName="ScoreCreditDate" />
+                <ScalarProperty Name="CreditRate" ColumnName="CreditRate" />
+                <ScalarProperty Name="CreditScore" ColumnName="CreditScore" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="IranianScoringId" ColumnName="IranianScoringId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwJobs">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.vwJob">
+              <MappingFragment StoreEntitySet="vwJob">
+                <ScalarProperty Name="JobTitleContent" ColumnName="JobTitleContent" />
+                <ScalarProperty Name="JobTitleId" ColumnName="JobTitleId" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Income" ColumnName="Income" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="JobId" ColumnName="JobId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwLoanRecords">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.vwLoanRecord">
+              <MappingFragment StoreEntitySet="vwLoanRecord">
+                <ScalarProperty Name="LoanTypeTitle" ColumnName="LoanTypeTitle" />
+                <ScalarProperty Name="LoanTypeId" ColumnName="LoanTypeId" />
+                <ScalarProperty Name="FutureInstallmentNo" ColumnName="FutureInstallmentNo" />
+                <ScalarProperty Name="DelayedInstallmentNo" ColumnName="DelayedInstallmentNo" />
+                <ScalarProperty Name="InstallmentNo" ColumnName="InstallmentNo" />
+                <ScalarProperty Name="MonthlyInstallmentPeriod" ColumnName="MonthlyInstallmentPeriod" />
+                <ScalarProperty Name="MonthlyInstallment" ColumnName="MonthlyInstallment" />
+                <ScalarProperty Name="LoanAmount" ColumnName="LoanAmount" />
+                <ScalarProperty Name="LoanDate" ColumnName="LoanDate" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="LoanRecordId" ColumnName="LoanRecordId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwOtherIncomes">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.vwOtherIncome">
+              <MappingFragment StoreEntitySet="vwOtherIncome">
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Income" ColumnName="Income" />
+                <ScalarProperty Name="IncomeSource" ColumnName="IncomeSource" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="OtherIncomeId" ColumnName="OtherIncomeId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vwRequestedLoanInfoes">
+            <EntityTypeMapping TypeName="BCR_LoanScoringModel.vwRequestedLoanInfo">
+              <MappingFragment StoreEntitySet="vwRequestedLoanInfo">
+                <ScalarProperty Name="InstallmentNo" ColumnName="InstallmentNo" />
+                <ScalarProperty Name="MaxMonthlyNewRepayCapacity" ColumnName="MaxMonthlyNewRepayCapacity" />
+                <ScalarProperty Name="RequestedLoanAmount" ColumnName="RequestedLoanAmount" />
+                <ScalarProperty Name="RequestId" ColumnName="RequestId" />
+                <ScalarProperty Name="RequestedLoanInfoId" ColumnName="RequestedLoanInfoId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
