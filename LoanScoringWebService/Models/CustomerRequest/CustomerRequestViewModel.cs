@@ -10,5 +10,7 @@ namespace LoanScoringWebService.Models
 		public int MaritalStatusTypeId { get; set; }
 		public int? ChildrenNo { get; set; }
 		public int? DependentsNo { get; set; }
+		public string CellPhoneNo { get; set; }	
+		public string Email { get;}
 	}
 }

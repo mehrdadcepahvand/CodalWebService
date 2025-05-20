@@ -6,33 +6,33 @@
     <edmx:Diagrams>
       <Diagram DiagramId="f9ac76dc7e6f463fbe12865cf6796a91" Name="Diagram1">
         <EntityTypeShape EntityType="BCR_LoanScoringModel.BorhanRankingLimit" Width="1.5" PointX="0.75" PointY="0.75" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.Contact" Width="1.5" PointX="5.25" PointY="7.5" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.Contact" Width="1.5" PointX="8.25" PointY="11.5" />
         <EntityTypeShape EntityType="BCR_LoanScoringModel.Customer" Width="1.5" PointX="0.75" PointY="11.5" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.CustomerRequest" Width="1.5" PointX="3" PointY="11" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.DegreeType" Width="1.5" PointX="3" PointY="19.125" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.Education" Width="1.5" PointX="5.25" PointY="15.75" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.CustomerRequest" Width="1.5" PointX="3" PointY="10.75" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.DegreeType" Width="1.5" PointX="6" PointY="19.125" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.Education" Width="1.5" PointX="8.25" PointY="15.75" />
         <EntityTypeShape EntityType="BCR_LoanScoringModel.IranianRankingLimit" Width="1.5" PointX="2.75" PointY="0.75" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.IranianScoring" Width="1.5" PointX="5.25" PointY="22.625" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.Job" Width="1.5" PointX="8.25" PointY="11.75" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.IranianScoring" Width="1.5" PointX="5.25" PointY="12.875" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.Job" Width="1.5" PointX="8.25" PointY="7.75" />
         <EntityTypeShape EntityType="BCR_LoanScoringModel.JobTitle" Width="1.5" PointX="6" PointY="5.125" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.LoanRecord" Width="1.5" PointX="5.25" PointY="11.25" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.LoanType" Width="1.5" PointX="3" PointY="16.125" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.LoanRecord" Width="1.5" PointX="5.25" PointY="8.25" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.LoanType" Width="1.5" PointX="3" PointY="8.125" />
         <EntityTypeShape EntityType="BCR_LoanScoringModel.MaritalStatusType" Width="1.5" PointX="0.75" PointY="9.125" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.OtherIncome" Width="1.5" PointX="5.25" PointY="28.625" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.OwnershipType" Width="1.5" PointX="3" PointY="8.125" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.OtherIncome" Width="1.5" PointX="5.25" PointY="25.75" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.OwnershipType" Width="1.5" PointX="6" PointY="16.125" />
         <EntityTypeShape EntityType="BCR_LoanScoringModel.PersonalExpense" Width="1.5" PointX="0.75" PointY="3.75" />
         <EntityTypeShape EntityType="BCR_LoanScoringModel.RankingAdjustmentBasi" Width="1.5" PointX="2.75" PointY="3.75" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.RequestedLoanInfo" Width="1.5" PointX="5.25" PointY="25.75" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.RequestedLoanInfo" Width="1.5" PointX="5.25" PointY="28.625" />
         <EntityTypeShape EntityType="BCR_LoanScoringModel.sysdiagram" Width="1.5" PointX="4.75" PointY="0.75" />
         <EntityTypeShape EntityType="BCR_LoanScoringModel.vwContact" Width="1.5" PointX="6.75" PointY="0.75" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwCustomer" Width="1.5" PointX="7.75" PointY="7.75" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwCustomerRequest" Width="1.5" PointX="8.75" PointY="0.75" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwCustomer" Width="1.5" PointX="8.75" PointY="0.75" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwCustomerRequest" Width="1.5" PointX="10.75" PointY="0.75" />
         <EntityTypeShape EntityType="BCR_LoanScoringModel.vwEducation" Width="1.5" PointX="8.75" PointY="4.75" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwIranianScoring" Width="1.5" PointX="9.75" PointY="7.75" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwJob" Width="1.5" PointX="10.75" PointY="0.75" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwLoanRecord" Width="1.5" PointX="10.75" PointY="3.75" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwOtherIncome" Width="1.5" PointX="10.75" PointY="10.75" />
-        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwRequestedLoanInfo" Width="1.5" PointX="11.75" PointY="7.75" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwIranianScoring" Width="1.5" PointX="10.75" PointY="4.75" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwJob" Width="1.5" PointX="10.75" PointY="7.75" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwLoanRecord" Width="1.5" PointX="10.75" PointY="10.75" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwOtherIncome" Width="1.5" PointX="12.75" PointY="0.75" />
+        <EntityTypeShape EntityType="BCR_LoanScoringModel.vwRequestedLoanInfo" Width="1.5" PointX="12.75" PointY="3.75" />
         <AssociationConnector Association="BCR_LoanScoringModel.FK_Contact_CustomerRequest" />
         <AssociationConnector Association="BCR_LoanScoringModel.FK_Contact_OwnershipType" />
         <AssociationConnector Association="BCR_LoanScoringModel.FK_CustomerRequest_Customer" />

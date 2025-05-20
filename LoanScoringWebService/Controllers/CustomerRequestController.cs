@@ -257,8 +257,10 @@ namespace LoanScoringWebService.Controllers
                             RequestDate = DateTime.Now.ToLocalTime().ToString("yyyy/MM/dd", new CultureInfo("fa-IR")),
                             MaritalStatusTypeId = CustomReg[0].CustomerRequest.MaritalStatusTypeId,
                             ChildrenNo = CustomReg[0].CustomerRequest.ChildrenNo,
-                            DependentsNo = CustomReg[0].CustomerRequest.DependentsNo
-                        };
+                            DependentsNo = CustomReg[0].CustomerRequest.DependentsNo,
+							CellPhoneNo = CustomReg[0].CustomerRequest.CellPhoneNo,
+							Email = CustomReg[0].CustomerRequest.Email
+						};
                         entities.CustomerRequests.Add(CustomerReqEntity);
 						entities.SaveChanges();
 						long ReqId = CustomerReqEntity.RequestId;
@@ -397,6 +399,8 @@ namespace LoanScoringWebService.Controllers
 							entCustomerReq.MaritalStatusTypeId = CustomReg[0].CustomerRequest.MaritalStatusTypeId;
 							entCustomerReq.ChildrenNo = CustomReg[0].CustomerRequest.ChildrenNo;
 							entCustomerReq.DependentsNo = CustomReg[0].CustomerRequest.DependentsNo;
+							entCustomerReq.CellPhoneNo = CustomReg[0].CustomerRequest.CellPhoneNo;
+							entCustomerReq.Email = CustomReg[0].CustomerRequest.Email;
 							entities.SaveChanges();
 						}
 

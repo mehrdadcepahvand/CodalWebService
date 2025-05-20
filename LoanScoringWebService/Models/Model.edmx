@@ -49,6 +49,8 @@
           <Property Name="MaritalStatusTypeId" Type="int" />
           <Property Name="ChildrenNo" Type="int" />
           <Property Name="DependentsNo" Type="int" />
+          <Property Name="CellPhoneNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="DegreeType">
           <Key>
@@ -234,6 +236,8 @@ warning 6002: The table/view 'BCR_LoanScoring.dbo.vwCustomerRequest' does not ha
           <Property Name="DependentsNo" Type="int" />
           <Property Name="MaritalStatusTypeId" Type="int" />
           <Property Name="MaritalStatusTypeTitle" Type="nvarchar" MaxLength="50" />
+          <Property Name="CellPhoneNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'BCR_LoanScoring.dbo.vwEducation' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -524,7 +528,9 @@ warning 6002: The table/view 'BCR_LoanScoring.dbo.vwRequestedLoanInfo' does not 
     [vwCustomerRequest].[ChildrenNo] AS [ChildrenNo], 
     [vwCustomerRequest].[DependentsNo] AS [DependentsNo], 
     [vwCustomerRequest].[MaritalStatusTypeId] AS [MaritalStatusTypeId], 
-    [vwCustomerRequest].[MaritalStatusTypeTitle] AS [MaritalStatusTypeTitle]
+    [vwCustomerRequest].[MaritalStatusTypeTitle] AS [MaritalStatusTypeTitle], 
+    [vwCustomerRequest].[CellPhoneNo] AS [CellPhoneNo], 
+    [vwCustomerRequest].[Email] AS [Email]
     FROM [dbo].[vwCustomerRequest] AS [vwCustomerRequest]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="vwEducation" EntityType="Self.vwEducation" store:Type="Views" store:Schema="dbo">
@@ -776,6 +782,8 @@ warning 6002: The table/view 'BCR_LoanScoring.dbo.vwRequestedLoanInfo' does not 
           <Property Name="MaritalStatusTypeId" Type="Int32" />
           <Property Name="ChildrenNo" Type="Int32" />
           <Property Name="DependentsNo" Type="Int32" />
+          <Property Name="CellPhoneNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Contacts" Relationship="BCR_LoanScoringModel.FK_Contact_CustomerRequest" FromRole="CustomerRequest" ToRole="Contact" />
           <NavigationProperty Name="Customer" Relationship="BCR_LoanScoringModel.FK_CustomerRequest_Customer" FromRole="CustomerRequest" ToRole="Customer" />
           <NavigationProperty Name="MaritalStatusType" Relationship="BCR_LoanScoringModel.FK_CustomerRequest_MaritalStatusType" FromRole="CustomerRequest" ToRole="MaritalStatusType" />
@@ -978,6 +986,8 @@ warning 6002: The table/view 'BCR_LoanScoring.dbo.vwRequestedLoanInfo' does not 
           <Property Name="DependentsNo" Type="Int32" />
           <Property Name="MaritalStatusTypeId" Type="Int32" />
           <Property Name="MaritalStatusTypeTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CellPhoneNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="vwEducation">
           <Key>
@@ -1250,6 +1260,8 @@ warning 6002: The table/view 'BCR_LoanScoring.dbo.vwRequestedLoanInfo' does not 
           <EntitySetMapping Name="CustomerRequests">
             <EntityTypeMapping TypeName="BCR_LoanScoringModel.CustomerRequest">
               <MappingFragment StoreEntitySet="CustomerRequest">
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="CellPhoneNo" ColumnName="CellPhoneNo" />
                 <ScalarProperty Name="DependentsNo" ColumnName="DependentsNo" />
                 <ScalarProperty Name="ChildrenNo" ColumnName="ChildrenNo" />
                 <ScalarProperty Name="MaritalStatusTypeId" ColumnName="MaritalStatusTypeId" />
@@ -1446,6 +1458,8 @@ warning 6002: The table/view 'BCR_LoanScoring.dbo.vwRequestedLoanInfo' does not 
           <EntitySetMapping Name="vwCustomerRequests">
             <EntityTypeMapping TypeName="BCR_LoanScoringModel.vwCustomerRequest">
               <MappingFragment StoreEntitySet="vwCustomerRequest">
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="CellPhoneNo" ColumnName="CellPhoneNo" />
                 <ScalarProperty Name="MaritalStatusTypeTitle" ColumnName="MaritalStatusTypeTitle" />
                 <ScalarProperty Name="MaritalStatusTypeId" ColumnName="MaritalStatusTypeId" />
                 <ScalarProperty Name="DependentsNo" ColumnName="DependentsNo" />

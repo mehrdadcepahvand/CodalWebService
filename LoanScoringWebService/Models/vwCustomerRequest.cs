@@ -21,5 +21,7 @@ namespace LoanScoringWebService.Models
         public Nullable<int> DependentsNo { get; set; }
         public Nullable<int> MaritalStatusTypeId { get; set; }
         public string MaritalStatusTypeTitle { get; set; }
+        public string CellPhoneNo { get; set; }
+        public string Email { get; set; }
     }
 }

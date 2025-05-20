@@ -32,6 +32,8 @@ namespace LoanScoringWebService.Models
         public Nullable<int> MaritalStatusTypeId { get; set; }
         public Nullable<int> ChildrenNo { get; set; }
         public Nullable<int> DependentsNo { get; set; }
+        public string CellPhoneNo { get; set; }
+        public string Email { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Contact> Contacts { get; set; }
