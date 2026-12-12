@@ -1,0 +1,519 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BCR_CodalModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="CodalFS">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TracingNo" Type="int" Nullable="false" />
+          <Property Name="EndingTo" Type="nvarchar" MaxLength="50" />
+          <Property Name="Period" Type="int" />
+          <Property Name="FSCode" Type="int" />
+          <Property Name="Value" Type="nvarchar" MaxLength="250" />
+          <Property Name="Cell" Type="nvarchar" MaxLength="50" />
+          <Property Name="RowNo" Type="int" />
+          <Property Name="ColumnNo" Type="int" />
+          <Property Name="ValueNumberType" Type="decimal" Precision="28" Scale="0" />
+          <Property Name="FormullaCell" Type="nvarchar" MaxLength="250" />
+          <Property Name="IsAudited" Type="int" />
+          <Property Name="LetterId" Type="int" />
+          <Property Name="Kind" Type="int" />
+          <Property Name="Type" Type="int" />
+          <Property Name="State" Type="int" />
+          <Property Name="TitleEn" Type="nvarchar" MaxLength="250" />
+          <Property Name="TitleFa" Type="nvarchar" MaxLength="250" />
+          <Property Name="AuditState" Type="int" />
+          <Property Name="IsConsolidated" Type="int" />
+          <Property Name="CodeSheets" Type="int" />
+          <Property Name="SequenceSheets" Type="int" />
+          <Property Name="TitleEnSheets" Type="nvarchar" MaxLength="250" />
+          <Property Name="TitleFaSheets" Type="nvarchar" MaxLength="250" />
+          <Property Name="AliasNameSheets" Type="nvarchar" MaxLength="250" />
+          <Property Name="VersionNoSheets" Type="int" />
+          <Property Name="CodeTables" Type="int" />
+          <Property Name="SequenceTables" Type="int" />
+          <Property Name="TitleEnTables" Type="nvarchar" MaxLength="250" />
+          <Property Name="TitleFaTables" Type="nvarchar" MaxLength="250" />
+          <Property Name="AliasNameTables" Type="nvarchar" MaxLength="250" />
+          <Property Name="SheetCodeTable" Type="int" />
+          <Property Name="VersionNoTables" Type="int" />
+          <Property Name="DescriptionTables" Type="nvarchar" MaxLength="250" />
+          <Property Name="MetaTableIdTables" Type="int" />
+          <Property Name="ColSpanCells" Type="int" />
+          <Property Name="RowSpanCells" Type="int" />
+          <Property Name="CategoryCells" Type="int" />
+          <Property Name="RowCodeCells" Type="int" />
+          <Property Name="ColumnCodeCells" Type="int" />
+          <Property Name="MetaTableIdCells" Type="int" />
+          <Property Name="CellGroupNameCells" Type="nvarchar" MaxLength="250" />
+          <Property Name="RowSequenceCells" Type="int" />
+          <Property Name="MetaTableCodeCells" Type="int" />
+          <Property Name="ValueTypeNameCells" Type="nvarchar" MaxLength="250" />
+          <Property Name="YearEndToDateCells" Type="nvarchar" MaxLength="50" />
+          <Property Name="ColumnSequenceCells" Type="int" />
+        </EntityType>
+        <EntityType Name="Company">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="list_page_number" Type="float" />
+          <Property Name="list_row_number" Type="float" />
+          <Property Name="list_symbol" Type="nvarchar" MaxLength="255" />
+          <Property Name="list_company_name" Type="nvarchar" MaxLength="255" />
+          <Property Name="list_isic" Type="float" />
+          <Property Name="company_name_fa" Type="nvarchar" MaxLength="255" />
+          <Property Name="symbol_fa" Type="nvarchar" MaxLength="255" />
+          <Property Name="display_symbol_en" Type="nvarchar" MaxLength="255" />
+          <Property Name="registered_capital" Type="float" />
+          <Property Name="unregistered_capital" Type="float" />
+          <Property Name="isic" Type="float" />
+          <Property Name="isin" Type="nvarchar" MaxLength="255" />
+          <Property Name="national_code" Type="nvarchar" MaxLength="50" />
+          <Property Name="status_fa" Type="nvarchar" MaxLength="255" />
+          <Property Name="financial_year_end" Type="datetime" />
+          <Property Name="reporting_type_fa" Type="nvarchar" MaxLength="255" />
+          <Property Name="hdfReportingType" Type="float" />
+          <Property Name="hdfState" Type="float" />
+          <Property Name="hdfCompanyAuditorSerial" Type="float" />
+        </EntityType>
+        <EntityType Name="CompanyIsic">
+          <Key>
+            <PropertyRef Name="i" />
+          </Key>
+          <Property Name="i" Type="float" Nullable="false" />
+          <Property Name="ig" Type="int" />
+          <Property Name="n" Type="nvarchar" MaxLength="250" />
+          <Property Name="rt" Type="int" />
+          <Property Name="st" Type="int" />
+          <Property Name="sy" Type="nvarchar" MaxLength="250" />
+          <Property Name="t" Type="int" />
+        </EntityType>
+        <EntityType Name="EtlMappingRules01">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Version_From" Type="nvarchar" MaxLength="250" />
+          <Property Name="VersionTo" Type="nvarchar" MaxLength="250" />
+          <Property Name="StandardTitleEn" Type="nvarchar" MaxLength="250" />
+          <Property Name="Formula" Type="nvarchar" MaxLength="250" />
+          <Property Name="Priority" Type="int" />
+          <Property Name="RowSequence" Type="int" />
+          <Property Name="IsActive" Type="nvarchar" MaxLength="2" />
+          <Property Name="CreationDate" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="header">
+          <Key>
+            <PropertyRef Name="tracingno" />
+          </Key>
+          <Property Name="tracingno" Type="int" Nullable="false" />
+          <Property Name="name" Type="nvarchar" MaxLength="1500" />
+          <Property Name="registeredcapital" Type="float" />
+          <Property Name="unregisteredcapital" Type="float" />
+          <Property Name="symbol" Type="nvarchar" MaxLength="1500" />
+          <Property Name="isic" Type="float" />
+          <Property Name="type" Type="nvarchar" MaxLength="500" />
+          <Property Name="period" Type="int" />
+          <Property Name="auditstatus" Type="nvarchar" MaxLength="250" />
+          <Property Name="financialyear" Type="nvarchar" MaxLength="150" />
+          <Property Name="entitystatus" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="PreMapping">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Type" Type="int" />
+          <Property Name="TitleEn" Type="nvarchar" MaxLength="250" />
+          <Property Name="CodeSheets" Type="int" />
+          <Property Name="CodeTables" Type="int" />
+          <Property Name="TitleEnTables" Type="nvarchar" MaxLength="250" />
+          <Property Name="SheetCodeTables" Type="int" />
+          <Property Name="MetaTableIdTables" Type="int" />
+          <Property Name="Row_Code_Cells" Type="int" />
+          <Property Name="ColumnCodeCells" Type="int" />
+          <Property Name="MetaTableIdCells" Type="int" />
+          <Property Name="RowSequenceCells" Type="int" />
+          <Property Name="MetaTableCodeCells" Type="int" />
+          <Property Name="ColumnSequenceCells" Type="int" />
+          <Property Name="MapTitle" Type="nvarchar" MaxLength="250" />
+          <Property Name="Version" Type="nvarchar" MaxLength="250" />
+        </EntityType>
+        <EntityType Name="TracingNoCompany">
+          <Key>
+            <PropertyRef Name="TracingNo" />
+          </Key>
+          <Property Name="TracingNo" Type="int" Nullable="false" />
+          <Property Name="CompanyName" Type="nvarchar" MaxLength="1500" />
+          <Property Name="Symbol" Type="nvarchar" MaxLength="1500" />
+          <Property Name="Title" Type="nvarchar" MaxLength="1500" />
+          <Property Name="SentDate" Type="nvarchar" MaxLength="50" />
+          <Property Name="CompanyId" Type="int" />
+        </EntityType>
+        <EntityContainer Name="BCR_CodalModelStoreContainer">
+          <EntitySet Name="CodalFS" EntityType="Self.CodalFS" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Company" EntityType="Self.Company" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CompanyIsic" EntityType="Self.CompanyIsic" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EtlMappingRules01" EntityType="Self.EtlMappingRules01" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="header" EntityType="Self.header" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PreMapping" EntityType="Self.PreMapping" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TracingNoCompany" EntityType="Self.TracingNoCompany" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BCR_CodalModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="BCR_CodalEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CodalFS" EntityType="BCR_CodalModel.CodalF" />
+          <EntitySet Name="Companies" EntityType="BCR_CodalModel.Company" />
+          <EntitySet Name="CompanyIsics" EntityType="BCR_CodalModel.CompanyIsic" />
+          <EntitySet Name="EtlMappingRules01" EntityType="BCR_CodalModel.EtlMappingRules01" />
+          <EntitySet Name="PreMappings" EntityType="BCR_CodalModel.PreMapping" />
+          <EntitySet Name="TracingNoCompanies" EntityType="BCR_CodalModel.TracingNoCompany" />
+          <EntitySet Name="headers" EntityType="BCR_CodalModel.header" />
+        </EntityContainer>
+        <EntityType Name="CodalF">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TracingNo" Type="Int32" Nullable="false" />
+          <Property Name="EndingTo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Period" Type="Int32" />
+          <Property Name="FSCode" Type="Int32" />
+          <Property Name="Value" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Cell" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RowNo" Type="Int32" />
+          <Property Name="ColumnNo" Type="Int32" />
+          <Property Name="ValueNumberType" Type="Decimal" Precision="28" Scale="0" />
+          <Property Name="FormullaCell" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IsAudited" Type="Int32" />
+          <Property Name="LetterId" Type="Int32" />
+          <Property Name="Kind" Type="Int32" />
+          <Property Name="Type" Type="Int32" />
+          <Property Name="State" Type="Int32" />
+          <Property Name="TitleEn" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="TitleFa" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="AuditState" Type="Int32" />
+          <Property Name="IsConsolidated" Type="Int32" />
+          <Property Name="CodeSheets" Type="Int32" />
+          <Property Name="SequenceSheets" Type="Int32" />
+          <Property Name="TitleEnSheets" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="TitleFaSheets" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="AliasNameSheets" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="VersionNoSheets" Type="Int32" />
+          <Property Name="CodeTables" Type="Int32" />
+          <Property Name="SequenceTables" Type="Int32" />
+          <Property Name="TitleEnTables" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="TitleFaTables" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="AliasNameTables" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="SheetCodeTable" Type="Int32" />
+          <Property Name="VersionNoTables" Type="Int32" />
+          <Property Name="DescriptionTables" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="MetaTableIdTables" Type="Int32" />
+          <Property Name="ColSpanCells" Type="Int32" />
+          <Property Name="RowSpanCells" Type="Int32" />
+          <Property Name="CategoryCells" Type="Int32" />
+          <Property Name="RowCodeCells" Type="Int32" />
+          <Property Name="ColumnCodeCells" Type="Int32" />
+          <Property Name="MetaTableIdCells" Type="Int32" />
+          <Property Name="CellGroupNameCells" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="RowSequenceCells" Type="Int32" />
+          <Property Name="MetaTableCodeCells" Type="Int32" />
+          <Property Name="ValueTypeNameCells" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="YearEndToDateCells" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ColumnSequenceCells" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Company">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="list_page_number" Type="Double" />
+          <Property Name="list_row_number" Type="Double" />
+          <Property Name="list_symbol" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="list_company_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="list_isic" Type="Double" />
+          <Property Name="company_name_fa" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="symbol_fa" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="display_symbol_en" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="registered_capital" Type="Double" />
+          <Property Name="unregistered_capital" Type="Double" />
+          <Property Name="isic" Type="Double" />
+          <Property Name="isin" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="national_code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="status_fa" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="financial_year_end" Type="DateTime" Precision="3" />
+          <Property Name="reporting_type_fa" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="hdfReportingType" Type="Double" />
+          <Property Name="hdfState" Type="Double" />
+          <Property Name="hdfCompanyAuditorSerial" Type="Double" />
+        </EntityType>
+        <EntityType Name="CompanyIsic">
+          <Key>
+            <PropertyRef Name="i" />
+          </Key>
+          <Property Name="i" Type="Double" Nullable="false" />
+          <Property Name="ig" Type="Int32" />
+          <Property Name="n" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="rt" Type="Int32" />
+          <Property Name="st" Type="Int32" />
+          <Property Name="sy" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="t" Type="Int32" />
+        </EntityType>
+        <EntityType Name="EtlMappingRules01">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Version_From" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="VersionTo" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="StandardTitleEn" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Formula" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Priority" Type="Int32" />
+          <Property Name="RowSequence" Type="Int32" />
+          <Property Name="IsActive" Type="String" MaxLength="2" FixedLength="false" Unicode="true" />
+          <Property Name="CreationDate" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="PreMapping">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Type" Type="Int32" />
+          <Property Name="TitleEn" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="CodeSheets" Type="Int32" />
+          <Property Name="CodeTables" Type="Int32" />
+          <Property Name="TitleEnTables" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="SheetCodeTables" Type="Int32" />
+          <Property Name="MetaTableIdTables" Type="Int32" />
+          <Property Name="Row_Code_Cells" Type="Int32" />
+          <Property Name="ColumnCodeCells" Type="Int32" />
+          <Property Name="MetaTableIdCells" Type="Int32" />
+          <Property Name="RowSequenceCells" Type="Int32" />
+          <Property Name="MetaTableCodeCells" Type="Int32" />
+          <Property Name="ColumnSequenceCells" Type="Int32" />
+          <Property Name="MapTitle" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Version" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="TracingNoCompany">
+          <Key>
+            <PropertyRef Name="TracingNo" />
+          </Key>
+          <Property Name="TracingNo" Type="Int32" Nullable="false" />
+          <Property Name="CompanyName" Type="String" MaxLength="1500" FixedLength="false" Unicode="true" />
+          <Property Name="Symbol" Type="String" MaxLength="1500" FixedLength="false" Unicode="true" />
+          <Property Name="Title" Type="String" MaxLength="1500" FixedLength="false" Unicode="true" />
+          <Property Name="SentDate" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CompanyId" Type="Int32" />
+        </EntityType>
+        <EntityType Name="header">
+          <Key>
+            <PropertyRef Name="tracingno" />
+          </Key>
+          <Property Name="tracingno" Type="Int32" Nullable="false" />
+          <Property Name="name" Type="String" MaxLength="1500" FixedLength="false" Unicode="true" />
+          <Property Name="registeredcapital" Type="Double" />
+          <Property Name="unregisteredcapital" Type="Double" />
+          <Property Name="symbol" Type="String" MaxLength="1500" FixedLength="false" Unicode="true" />
+          <Property Name="isic" Type="Double" />
+          <Property Name="type" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="period" Type="Int32" />
+          <Property Name="auditstatus" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="financialyear" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="entitystatus" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+        </EntityType>
+        </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BCR_CodalModelStoreContainer" CdmEntityContainer="BCR_CodalEntities">
+          <EntitySetMapping Name="CodalFS">
+            <EntityTypeMapping TypeName="BCR_CodalModel.CodalF">
+              <MappingFragment StoreEntitySet="CodalFS">
+                <ScalarProperty Name="ColumnSequenceCells" ColumnName="ColumnSequenceCells" />
+                <ScalarProperty Name="YearEndToDateCells" ColumnName="YearEndToDateCells" />
+                <ScalarProperty Name="ValueTypeNameCells" ColumnName="ValueTypeNameCells" />
+                <ScalarProperty Name="MetaTableCodeCells" ColumnName="MetaTableCodeCells" />
+                <ScalarProperty Name="RowSequenceCells" ColumnName="RowSequenceCells" />
+                <ScalarProperty Name="CellGroupNameCells" ColumnName="CellGroupNameCells" />
+                <ScalarProperty Name="MetaTableIdCells" ColumnName="MetaTableIdCells" />
+                <ScalarProperty Name="ColumnCodeCells" ColumnName="ColumnCodeCells" />
+                <ScalarProperty Name="RowCodeCells" ColumnName="RowCodeCells" />
+                <ScalarProperty Name="CategoryCells" ColumnName="CategoryCells" />
+                <ScalarProperty Name="RowSpanCells" ColumnName="RowSpanCells" />
+                <ScalarProperty Name="ColSpanCells" ColumnName="ColSpanCells" />
+                <ScalarProperty Name="MetaTableIdTables" ColumnName="MetaTableIdTables" />
+                <ScalarProperty Name="DescriptionTables" ColumnName="DescriptionTables" />
+                <ScalarProperty Name="VersionNoTables" ColumnName="VersionNoTables" />
+                <ScalarProperty Name="SheetCodeTable" ColumnName="SheetCodeTable" />
+                <ScalarProperty Name="AliasNameTables" ColumnName="AliasNameTables" />
+                <ScalarProperty Name="TitleFaTables" ColumnName="TitleFaTables" />
+                <ScalarProperty Name="TitleEnTables" ColumnName="TitleEnTables" />
+                <ScalarProperty Name="SequenceTables" ColumnName="SequenceTables" />
+                <ScalarProperty Name="CodeTables" ColumnName="CodeTables" />
+                <ScalarProperty Name="VersionNoSheets" ColumnName="VersionNoSheets" />
+                <ScalarProperty Name="AliasNameSheets" ColumnName="AliasNameSheets" />
+                <ScalarProperty Name="TitleFaSheets" ColumnName="TitleFaSheets" />
+                <ScalarProperty Name="TitleEnSheets" ColumnName="TitleEnSheets" />
+                <ScalarProperty Name="SequenceSheets" ColumnName="SequenceSheets" />
+                <ScalarProperty Name="CodeSheets" ColumnName="CodeSheets" />
+                <ScalarProperty Name="IsConsolidated" ColumnName="IsConsolidated" />
+                <ScalarProperty Name="AuditState" ColumnName="AuditState" />
+                <ScalarProperty Name="TitleFa" ColumnName="TitleFa" />
+                <ScalarProperty Name="TitleEn" ColumnName="TitleEn" />
+                <ScalarProperty Name="State" ColumnName="State" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Kind" ColumnName="Kind" />
+                <ScalarProperty Name="LetterId" ColumnName="LetterId" />
+                <ScalarProperty Name="IsAudited" ColumnName="IsAudited" />
+                <ScalarProperty Name="FormullaCell" ColumnName="FormullaCell" />
+                <ScalarProperty Name="ValueNumberType" ColumnName="ValueNumberType" />
+                <ScalarProperty Name="ColumnNo" ColumnName="ColumnNo" />
+                <ScalarProperty Name="RowNo" ColumnName="RowNo" />
+                <ScalarProperty Name="Cell" ColumnName="Cell" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="FSCode" ColumnName="FSCode" />
+                <ScalarProperty Name="Period" ColumnName="Period" />
+                <ScalarProperty Name="EndingTo" ColumnName="EndingTo" />
+                <ScalarProperty Name="TracingNo" ColumnName="TracingNo" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Companies">
+            <EntityTypeMapping TypeName="BCR_CodalModel.Company">
+              <MappingFragment StoreEntitySet="Company">
+                <ScalarProperty Name="hdfCompanyAuditorSerial" ColumnName="hdfCompanyAuditorSerial" />
+                <ScalarProperty Name="hdfState" ColumnName="hdfState" />
+                <ScalarProperty Name="hdfReportingType" ColumnName="hdfReportingType" />
+                <ScalarProperty Name="reporting_type_fa" ColumnName="reporting_type_fa" />
+                <ScalarProperty Name="financial_year_end" ColumnName="financial_year_end" />
+                <ScalarProperty Name="status_fa" ColumnName="status_fa" />
+                <ScalarProperty Name="national_code" ColumnName="national_code" />
+                <ScalarProperty Name="isin" ColumnName="isin" />
+                <ScalarProperty Name="isic" ColumnName="isic" />
+                <ScalarProperty Name="unregistered_capital" ColumnName="unregistered_capital" />
+                <ScalarProperty Name="registered_capital" ColumnName="registered_capital" />
+                <ScalarProperty Name="display_symbol_en" ColumnName="display_symbol_en" />
+                <ScalarProperty Name="symbol_fa" ColumnName="symbol_fa" />
+                <ScalarProperty Name="company_name_fa" ColumnName="company_name_fa" />
+                <ScalarProperty Name="list_isic" ColumnName="list_isic" />
+                <ScalarProperty Name="list_company_name" ColumnName="list_company_name" />
+                <ScalarProperty Name="list_symbol" ColumnName="list_symbol" />
+                <ScalarProperty Name="list_row_number" ColumnName="list_row_number" />
+                <ScalarProperty Name="list_page_number" ColumnName="list_page_number" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CompanyIsics">
+            <EntityTypeMapping TypeName="BCR_CodalModel.CompanyIsic">
+              <MappingFragment StoreEntitySet="CompanyIsic">
+                <ScalarProperty Name="t" ColumnName="t" />
+                <ScalarProperty Name="sy" ColumnName="sy" />
+                <ScalarProperty Name="st" ColumnName="st" />
+                <ScalarProperty Name="rt" ColumnName="rt" />
+                <ScalarProperty Name="n" ColumnName="n" />
+                <ScalarProperty Name="ig" ColumnName="ig" />
+                <ScalarProperty Name="i" ColumnName="i" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EtlMappingRules01">
+            <EntityTypeMapping TypeName="BCR_CodalModel.EtlMappingRules01">
+              <MappingFragment StoreEntitySet="EtlMappingRules01">
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="RowSequence" ColumnName="RowSequence" />
+                <ScalarProperty Name="Priority" ColumnName="Priority" />
+                <ScalarProperty Name="Formula" ColumnName="Formula" />
+                <ScalarProperty Name="StandardTitleEn" ColumnName="StandardTitleEn" />
+                <ScalarProperty Name="VersionTo" ColumnName="VersionTo" />
+                <ScalarProperty Name="Version_From" ColumnName="Version_From" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PreMappings">
+            <EntityTypeMapping TypeName="BCR_CodalModel.PreMapping">
+              <MappingFragment StoreEntitySet="PreMapping">
+                <ScalarProperty Name="Version" ColumnName="Version" />
+                <ScalarProperty Name="MapTitle" ColumnName="MapTitle" />
+                <ScalarProperty Name="ColumnSequenceCells" ColumnName="ColumnSequenceCells" />
+                <ScalarProperty Name="MetaTableCodeCells" ColumnName="MetaTableCodeCells" />
+                <ScalarProperty Name="RowSequenceCells" ColumnName="RowSequenceCells" />
+                <ScalarProperty Name="MetaTableIdCells" ColumnName="MetaTableIdCells" />
+                <ScalarProperty Name="ColumnCodeCells" ColumnName="ColumnCodeCells" />
+                <ScalarProperty Name="Row_Code_Cells" ColumnName="Row_Code_Cells" />
+                <ScalarProperty Name="MetaTableIdTables" ColumnName="MetaTableIdTables" />
+                <ScalarProperty Name="SheetCodeTables" ColumnName="SheetCodeTables" />
+                <ScalarProperty Name="TitleEnTables" ColumnName="TitleEnTables" />
+                <ScalarProperty Name="CodeTables" ColumnName="CodeTables" />
+                <ScalarProperty Name="CodeSheets" ColumnName="CodeSheets" />
+                <ScalarProperty Name="TitleEn" ColumnName="TitleEn" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TracingNoCompanies">
+            <EntityTypeMapping TypeName="BCR_CodalModel.TracingNoCompany">
+              <MappingFragment StoreEntitySet="TracingNoCompany">
+                <ScalarProperty Name="CompanyId" ColumnName="CompanyId" />
+                <ScalarProperty Name="SentDate" ColumnName="SentDate" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Symbol" ColumnName="Symbol" />
+                <ScalarProperty Name="CompanyName" ColumnName="CompanyName" />
+                <ScalarProperty Name="TracingNo" ColumnName="TracingNo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="headers">
+            <EntityTypeMapping TypeName="BCR_CodalModel.header">
+              <MappingFragment StoreEntitySet="header">
+                <ScalarProperty Name="entitystatus" ColumnName="entitystatus" />
+                <ScalarProperty Name="financialyear" ColumnName="financialyear" />
+                <ScalarProperty Name="auditstatus" ColumnName="auditstatus" />
+                <ScalarProperty Name="period" ColumnName="period" />
+                <ScalarProperty Name="type" ColumnName="type" />
+                <ScalarProperty Name="isic" ColumnName="isic" />
+                <ScalarProperty Name="symbol" ColumnName="symbol" />
+                <ScalarProperty Name="unregisteredcapital" ColumnName="unregisteredcapital" />
+                <ScalarProperty Name="registeredcapital" ColumnName="registeredcapital" />
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="tracingno" ColumnName="tracingno" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
